@@ -101,3 +101,12 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added responsive sizing, matching light/dark theme styling, and reduced-motion support.
 - Preserved all existing hero content, header controls, and navigation. No JavaScript changes.
 - Next: visually review the animation on desktop and mobile; adjust word selection, speed, or contrast only if requested.
+
+
+[2026-12-15] Made the interests stream seamless and kept it within the first desktop viewport
+- Expanded each lane from two repeated content groups to four identical groups, so the loop has enough repeated content to cover wide viewports without exposing empty gaps.
+- Changed the loop distance to exactly one quarter of the track width; left- and right-moving lanes now wrap at equivalent visual positions.
+- Reduced lane height to 25 px, text to 10 px, and vertical padding to 5 px (with slightly smaller mobile values).
+- Reduced the desktop hero minimum height by the stream's reserved height so the five compact lanes fit beneath the hero within a typical first desktop viewport rather than forcing an extra page scroll.
+- Preserved the five lanes, alternating directions, progressive opacity, word content, header, theme behavior, and mobile hero layout.
+- Next: visually verify the loop at wide and narrow viewport sizes; tune reserved height only if a scrollbar remains at the user's display dimensions.
