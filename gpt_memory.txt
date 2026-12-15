@@ -14,15 +14,21 @@ PROJECT MEMORY — Zakat's Little Universe
 - Added index.html with hero section, navigation, selected project cards, about strip, and footer.
 - Added style.css with responsive Fluent-inspired styling, soft blue palette, glass-like cards, abstract orbit illustration, and dark theme styles.
 - Added script.js for light/dark theme toggle (saved in localStorage), mobile navigation, and active section navigation.
-- Project cards currently feature Socket:Overflow (in development), Min Drag & Drop Fix (links to its known repository), and a general experiments placeholder.
+- Project cards featured Socket:Overflow (in development), Min Drag & Drop Fix, and a general experiments placeholder.
 - External dependency: Google Fonts (DM Sans and Manrope); system fallbacks remain defined.
-- Next: inspect the page in a browser, refine visual details/content, and enable GitHub Pages when ready.
+
+[2026-12-15] Homepage simplified to hero-only layout
+- Updated index.html: removed the Projects cards section, About section, footer, navigation links, mobile menu control, and hero buttons that pointed to removed sections.
+- Kept the top header with brand, theme toggle, and GitHub profile link.
+- Kept the hero text and digital-universe illustration as the only main page content.
+- CSS and JavaScript still contain some unused styling/logic for removed sections; this is harmless and can be cleaned up in a later pass if requested.
+- Next: inspect the shortened page in a browser and adjust hero spacing if needed; publish through GitHub Pages when ready.
 
 CURRENT FILES / IMPLEMENTATION
 ------------------------------
-- index.html — homepage structure and content.
-- style.css — all layout, responsive styling, illustrations, and themes.
-- script.js — theme and navigation interactions.
+- index.html — homepage structure and content (header + hero only).
+- style.css — layout, responsive styling, illustrations, and themes; includes some now-unused styles from removed sections.
+- script.js — theme toggle plus legacy navigation code that safely does nothing when removed elements are absent.
 
 CODE
 ----
