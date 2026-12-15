@@ -168,3 +168,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - The five tracks still use the same linear CSS transform animations, durations, directions, repeated content, and layout.
 - Reason: forced layer promotion for five very wide animated tracks may increase graphics/compositor memory pressure on low-end hardware; allow the browser to manage promotion instead.
 - This is a targeted first test for mid-animation stutter, not a guaranteed fix; check whether the movement becomes smoother before making further changes.
+
+[2026-12-15] Restored missing team names in the animated interests stream
+- Updated only the first source group and its three loop copies in two existing rows of index.html.
+- Restored Werty (Tester) and CoolG (Sound Maker); retained Zakat (Developer) and Dark Assasin (Tester).
+- Re-fetched index.html from GitHub and verified all four names occur exactly four times each (one source entry plus three repeated loop copies); 20 word-stream groups remain.
+- No CSS or JavaScript changes. Visual rendering and deployed GitHub Pages state were not checked.
