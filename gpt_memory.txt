@@ -64,3 +64,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added `border-radius: inherit` to the image itself so the avatar is clipped to the rounded shape.
 - Preserved the avatar source, brand text, header layout, navigation, and all other page elements.
 - Next: check the published page after GitHub Pages updates; make no additional header changes unless requested.
+
+
+[2026-12-15] Increased header avatar size slightly
+- Changed only the `.brand-mark` dimensions in `style.css` from 22×22 px to 24×24 px.
+- Kept the 7 px corner radius, image clipping, avatar source, and all other header elements unchanged.
+- Next: visually check the published header after GitHub Pages updates.
