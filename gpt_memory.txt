@@ -70,3 +70,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Changed only the `.brand-mark` dimensions in `style.css` from 22×22 px to 24×24 px.
 - Kept the 7 px corner radius, image clipping, avatar source, and all other header elements unchanged.
 - Next: visually check the published header after GitHub Pages updates.
+
+
+[2026-12-15] Vertically centered homepage hero on desktop
+- Changed the base `.hero` minimum height to `calc(100vh - 82px)`, allowing the hero text and illustration to center within the viewport area below the 82 px header.
+- Kept the existing grid, alignment, spacing, text, illustration, and header unchanged.
+- Added `min-height:0` to the mobile `.hero` override so the existing mobile layout and spacing remain unaffected.
+- Next: check the published page at desktop viewport sizes; adjust only if the vertical balance needs refinement.
