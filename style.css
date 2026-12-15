@@ -34,3 +34,9 @@ body.dark .planet-small{background:linear-gradient(140deg,#f5d2b0,#bb794e)}
 body.dark .moon{background:#d9b99c}
 body.dark .star{color:#e4a875}
 body.dark .art-label{color:#c6a184}
+
+
+/* Warm accents for status indicator and hero footnote */
+.status-dot{background:#f0c45e;box-shadow:0 0 0 4px rgba(240,196,94,.22)}
+.hero-footnote{color:#ad8057}
+body.dark .hero-footnote{color:#d2ad82}
