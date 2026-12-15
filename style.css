@@ -65,15 +65,16 @@ body.dark .hero-footnote{color:#d2ad82}
 .word-stream-group{
   display:flex;
   align-items:center;
-  justify-content:space-around;
+  justify-content:flex-start;
+  gap:18px;
   flex:0 0 auto;
-  min-width:100vw;
+  width:max-content;
   white-space:nowrap;
 }
 .word-stream-group span{
   display:inline-flex;
   align-items:center;
-  padding:0 6px;
+  padding:0;
   color:var(--blue-deep);
   font-family:Manrope,sans-serif;
   font-size:10px;
@@ -82,7 +83,7 @@ body.dark .hero-footnote{color:#d2ad82}
 }
 .word-stream-group span+span::before{
   content:"|";
-  margin-right:12px;
+  margin-right:0;
   color:currentColor;
   font-weight:400;
   opacity:.72;
@@ -122,8 +123,8 @@ body.dark .word-stream{background:transparent}
 @media(max-width:620px){
   .word-stream{padding:4px 0}
   .word-stream-row{height:21px}
-  .word-stream-group span{font-size:9px;padding:0 5px}
-  .word-stream-group span+span::before{margin-right:9px}
+  .word-stream-group{gap:14px}
+  .word-stream-group span{font-size:9px;padding:0}
 }
 @media(prefers-reduced-motion:reduce){
   .word-stream-track{animation:none}
