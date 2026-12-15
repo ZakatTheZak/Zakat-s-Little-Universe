@@ -91,3 +91,13 @@ No source code is stored in this memory file; implementation lives in the files 
 - Changed the green status dot to a warm yellow (`#f0c45e`) with a matching soft glow.
 - Changed the `Built with curiosity, one project at a time.` footnote from blue-gray to a warm muted brown in light mode and a lighter warm beige in dark mode.
 - No layout, text, or other colors were changed.
+
+
+[2026-12-15] Added animated interests word stream below the hero
+- Added a full-width section immediately below the hero, without changing the hero layout or the three header navigation links.
+- Added five horizontal text lanes featuring coding, JavaScript, HTML/CSS, GitHub, PICO-8, Picotron, Socket:Overflow, game development, pixel art, UI design, Windows customization, and related creative/technical interests.
+- Alternated movement direction left / right / left / right / left; each lane loops continuously at a slightly different speed.
+- Separated the lanes with thin warm-toned rules and spacing. Set row opacity progressively to 50%, 40%, 30%, 20%, and 10%.
+- Added responsive sizing, matching light/dark theme styling, and reduced-motion support.
+- Preserved all existing hero content, header controls, and navigation. No JavaScript changes.
+- Next: visually review the animation on desktop and mobile; adjust word selection, speed, or contrast only if requested.
