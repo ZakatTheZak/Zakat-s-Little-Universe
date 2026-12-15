@@ -110,3 +110,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Reduced the desktop hero minimum height by the stream's reserved height so the five compact lanes fit beneath the hero within a typical first desktop viewport rather than forcing an extra page scroll.
 - Preserved the five lanes, alternating directions, progressive opacity, word content, header, theme behavior, and mobile hero layout.
 - Next: visually verify the loop at wide and narrow viewport sizes; tune reserved height only if a scrollbar remains at the user's display dimensions.
+
+
+[2026-12-15] Restyled the animated interests stream beneath the hero artwork label
+- Kept the five animated rows directly after the hero section, visually beneath the illustration's “EST. 2026 · ONLINE” label.
+- Removed all divider lines: no outer top/bottom borders, no borders between rows, and no separators between words.
+- Reduced the stream typography to 8 px on desktop and 7 px on mobile; slightly tightened mobile row height.
+- Preserved all words, alternating scroll directions, continuous animation, row opacity levels, and existing hero layout reservation.
+- Next: check the published page to confirm the stream sits beneath the label as intended and remains legible at the user's viewport size.
