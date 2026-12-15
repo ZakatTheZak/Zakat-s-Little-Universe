@@ -77,3 +77,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the existing grid, alignment, spacing, text, illustration, and header unchanged.
 - Added `min-height:0` to the mobile `.hero` override so the existing mobile layout and spacing remain unaffected.
 - Next: check the published page at desktop viewport sizes; adjust only if the vertical balance needs refinement.
+
+
+[2026-12-15] Applied warm orange website color theme
+- Added a warm cream, peach, and orange palette through CSS theme variables for the light theme.
+- Added a matching dark espresso-and-amber palette for `body.dark`.
+- Recolored the active hero illustration (planet, rings, glow, orbit lines, stars) and updated navigation/surface accents to match.
+- Preserved page structure, text, layout, avatar, and controls; only visual colors were changed.
+- Next: review the published page in both light and dark modes and refine the orange intensity if requested.
