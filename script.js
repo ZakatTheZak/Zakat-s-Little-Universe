@@ -1,3 +1,23 @@
+// Shuffle the complete interests list on every full page load.
+const wordRows=[...document.querySelectorAll(".word-stream-row")];
+if(wordRows.length){
+  const wordItems=wordRows.flatMap(row=>{
+    const source=row.querySelector(".word-stream-group");
+    return source?[...source.children].map(item=>item.outerHTML):[];
+  });
+  for(let i=wordItems.length-1;i>0;i--){
+    const j=Math.floor(Math.random()*(i+1));
+    [wordItems[i],wordItems[j]]=[wordItems[j],wordItems[i]];
+  }
+  const itemsPerRow=Math.ceil(wordItems.length/wordRows.length);
+  wordRows.forEach((row,index)=>{
+    const groupItems=wordItems.slice(index*itemsPerRow,(index+1)*itemsPerRow);
+    row.querySelectorAll(".word-stream-group").forEach(group=>{
+      group.innerHTML=groupItems.join("");
+    });
+  });
+}
+
 const themeToggle=document.getElementById("themeToggle");
 const menuToggle=document.getElementById("menuToggle");
 const nav=document.querySelector(".main-nav");
