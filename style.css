@@ -81,12 +81,20 @@ body.dark .hero-footnote{color:#d2ad82}
   font-weight:600;
   letter-spacing:.15px;
 }
+.word-stream-group span+span{
+  position:relative;
+}
 .word-stream-group span+span::before{
-  content:"|";
-  margin-right:0;
-  color:currentColor;
-  font-weight:400;
-  opacity:.72;
+  content:"";
+  position:absolute;
+  left:-9px;
+  top:50%;
+  width:1px;
+  height:9px;
+  border-radius:1px;
+  background:currentColor;
+  transform:translateY(-50%);
+  opacity:.48;
 }
 .word-stream-group .crew-name{
   color:#a94f20;
@@ -124,6 +132,7 @@ body.dark .word-stream{background:transparent}
   .word-stream{padding:4px 0}
   .word-stream-row{height:21px}
   .word-stream-group{gap:14px}
+  .word-stream-group span+span::before{left:-7px;height:8px}
   .word-stream-group span{font-size:9px;padding:0}
 }
 @media(prefers-reduced-motion:reduce){
