@@ -85,3 +85,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Recolored the active hero illustration (planet, rings, glow, orbit lines, stars) and updated navigation/surface accents to match.
 - Preserved page structure, text, layout, avatar, and controls; only visual colors were changed.
 - Next: review the published page in both light and dark modes and refine the orange intensity if requested.
+
+
+[2026-12-15] Adjusted status dot and hero footnote colors
+- Changed the green status dot to a warm yellow (`#f0c45e`) with a matching soft glow.
+- Changed the `Built with curiosity, one project at a time.` footnote from blue-gray to a warm muted brown in light mode and a lighter warm beige in dark mode.
+- No layout, text, or other colors were changed.
