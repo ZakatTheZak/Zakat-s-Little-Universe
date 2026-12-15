@@ -154,3 +154,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Distributed the four highlighted team names among different rows; preserved their emphasis styling.
 - Kept each row's four identical repeated groups, alternating movement directions, and existing CSS animation behavior.
 - No labels were added or removed; hero, navigation, styling, spacing, and speeds were not changed.
+
+
+[2026-12-15] Actually applied the mixed word order to the homepage
+- Corrected a mismatch: an earlier memory entry claimed the rows had been randomized, but the live index.html still contained the original thematic grouping.
+- Rebuilt all five rows in index.html with a genuinely mixed distribution of the existing 34 labels (7/7/7/7/6), preserving every label exactly once in the source set.
+- Repeated each new row four times for the existing seamless loop; preserved crew-name emphasis classes and alternating row directions.
+- No CSS, JavaScript, hero, navigation, or animation settings changed.
