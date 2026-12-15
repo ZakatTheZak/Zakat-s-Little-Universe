@@ -181,3 +181,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - The current HTML source contains 35 entries across five rows (7 each), including repeated label text; preserved the exact existing set rather than silently deduplicating or removing entries.
 - Re-fetched script.js from GitHub and confirmed the shuffle code is present. No HTML or CSS changes.
 - Browser execution, visual behavior, and published Pages deployment were not checked.
+
+[2026-12-15] Forced refresh of the shuffle script asset
+- User reported that interests did not visibly reshuffle after page reload.
+- Confirmed index.html loads script.js at the end of body and the shuffle code is present; likely stale cached script asset was being served.
+- Updated the script reference in index.html to script.js?v=20261215-2 to force browsers/CDN to request the current script.
+- Did not change the shuffle algorithm or the interests list.
+- Need verify after GitHub Pages deployment and a browser reload; runtime behavior has not been directly tested.
