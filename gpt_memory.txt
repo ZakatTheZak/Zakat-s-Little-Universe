@@ -50,3 +50,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - The element was absolutely positioned at `top: 620px` with a 440px height and could extend the page's scrollable area despite not occupying normal layout space.
 - Preserved the header, Home / Projects / About navigation, hero copy, and planet illustration.
 - Next: visually verify the page in the browser; make no further layout changes unless another source of whitespace is observed.
+
+
+[2026-12-15] Replaced header brand mark with GitHub profile avatar
+- Updated the brand mark in `index.html` to load the public avatar from `https://github.com/ZakatTheZak.png`.
+- Updated `.brand-mark` styling in `style.css` to keep the existing 29×29 px size and 10 px corner radius, with the image cropped using `object-fit: cover`.
+- Preserved the brand text, header layout, navigation, and other controls.
+- Next: verify the avatar loads on the published page; no fallback or other branding changes planned.
