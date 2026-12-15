@@ -118,3 +118,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Reduced the stream typography to 8 px on desktop and 7 px on mobile; slightly tightened mobile row height.
 - Preserved all words, alternating scroll directions, continuous animation, row opacity levels, and existing hero layout reservation.
 - Next: check the published page to confirm the stream sits beneath the label as intended and remains legible at the user's viewport size.
+
+
+[2026-12-15] Increased word-stream density and highlighted team nicknames
+- Increased animated stream text from 8 px to 10 px on desktop and from 7 px to 9 px on mobile.
+- Tightened horizontal spacing and added a visible vertical bar separator (|) between every item, without adding divider lines.
+- Added Zakat (Developer), CoolG (Sound Maker), Werty (Tester), and Dark Assasin (Tester) to the first animated lane; included the same entries in its repeated groups to preserve the loop.
+- Styled the four names in bold with a brighter warm accent in both light and dark themes.
+- Preserved the five lanes, movement directions, animation speeds, and row opacity levels.
