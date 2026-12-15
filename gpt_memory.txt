@@ -6,11 +6,24 @@ PROJECT MEMORY — Zakat's Little Universe
 - Purpose: personal website hosted with GitHub Pages; showcase personal projects, experiments, and tools.
 - Visual direction: Windows 11 / Fluent-inspired ("mixed"), minimal layout.
 - Design intent: clean spacious layout, soft blue accent, rounded surfaces, subtle translucent/glass details; responsive and lightweight.
-- First task: create the homepage based on the agreed visual concept.
 - Implementation constraints: static HTML/CSS/vanilla JS; no build tools, frameworks, package installs, or backend required.
 - Before every future code change, read this file first and append a concise dated note describing completed/planned work.
 - Keep implementation code separate from these memory notes; if code snippets are ever recorded here, put them after a clearly marked CODE section.
 
+[2026-12-15] First homepage implementation committed to main
+- Added index.html with hero section, navigation, selected project cards, about strip, and footer.
+- Added style.css with responsive Fluent-inspired styling, soft blue palette, glass-like cards, abstract orbit illustration, and dark theme styles.
+- Added script.js for light/dark theme toggle (saved in localStorage), mobile navigation, and active section navigation.
+- Project cards currently feature Socket:Overflow (in development), Min Drag & Drop Fix (links to its known repository), and a general experiments placeholder.
+- External dependency: Google Fonts (DM Sans and Manrope); system fallbacks remain defined.
+- Next: inspect the page in a browser, refine visual details/content, and enable GitHub Pages when ready.
+
 CURRENT FILES / IMPLEMENTATION
 ------------------------------
-No website source files have been added yet.
+- index.html — homepage structure and content.
+- style.css — all layout, responsive styling, illustrations, and themes.
+- script.js — theme and navigation interactions.
+
+CODE
+----
+No source code is stored in this memory file; implementation lives in the files listed above.
