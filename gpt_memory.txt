@@ -39,3 +39,7 @@ No source code is stored in this memory file; implementation lives in the files 
 - Restored only the three header navigation links: Home, Projects, About.
 - Kept the homepage in its hero-only layout; did not restore the removed project cards, About section, footer, or hero buttons.
 - The Projects and About links currently point to section anchors whose sections are absent; preserve this as requested unless the user asks to change navigation behavior or restore those sections.
+
+[2026-12-15] Reduced excess vertical space on the hero-only homepage
+- Updated only the desktop/base .hero rule in style.css: removed the 510px minimum height and reduced vertical padding from 35px/55px to 20px/20px.
+- Kept header, three navigation links, hero content, illustration dimensions, and mobile-specific hero rules unchanged.
