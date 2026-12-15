@@ -147,3 +147,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added right-side padding to each repeated group (18 px desktop, 14 px mobile), preserving the exact repeated-group loop distance so the animation remains aligned.
 - Added the same thin graphic separator before the first label of each repeated group, so the boundary matches the separators between ordinary labels.
 - No HTML, JavaScript, wording, row order, speeds, or other site elements changed.
+
+
+[2026-12-15] Mixed topics randomly across the animated stream rows
+- Reorganized the 34 existing labels into five mixed rows (7/7/7/7/6), rather than grouping similar topics together.
+- Distributed the four highlighted team names among different rows; preserved their emphasis styling.
+- Kept each row's four identical repeated groups, alternating movement directions, and existing CSS animation behavior.
+- No labels were added or removed; hero, navigation, styling, spacing, and speeds were not changed.
