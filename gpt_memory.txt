@@ -33,3 +33,9 @@ CURRENT FILES / IMPLEMENTATION
 CODE
 ----
 No source code is stored in this memory file; implementation lives in the files listed above.
+
+
+[2026-12-15] Restored top navigation after clarification
+- Restored only the three header navigation links: Home, Projects, About.
+- Kept the homepage in its hero-only layout; did not restore the removed project cards, About section, footer, or hero buttons.
+- The Projects and About links currently point to section anchors whose sections are absent; preserve this as requested unless the user asks to change navigation behavior or restore those sections.
