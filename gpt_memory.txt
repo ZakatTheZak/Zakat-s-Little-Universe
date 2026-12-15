@@ -126,3 +126,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added Zakat (Developer), CoolG (Sound Maker), Werty (Tester), and Dark Assasin (Tester) to the first animated lane; included the same entries in its repeated groups to preserve the loop.
 - Styled the four names in bold with a brighter warm accent in both light and dark themes.
 - Preserved the five lanes, movement directions, animation speeds, and row opacity levels.
+
+
+[2026-12-15] Randomized and balanced the animated interest stream; fixed item spacing
+- Rebuilt the five stream rows from one mixed pool of interests and team names, distributing 34 entries as 7/7/7/7/6 rather than keeping separate thematic categories.
+- Kept four identical copies of each row for seamless looping, preserved the alternating left/right directions, row opacity, and highlighted team names.
+- Changed row groups from viewport-distributed spacing to a fixed flex gap (18 px desktop, 14 px mobile), so the distance between labels no longer expands or contracts with the browser window width.
+- The groups now use content-based width; the animation still travels exactly one repeated group per cycle.
+- Next: visually review the published stream at narrow and wide viewport sizes; adjust only if the fixed spacing or loop needs refinement.
