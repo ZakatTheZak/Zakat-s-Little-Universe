@@ -60,7 +60,6 @@ body.dark .hero-footnote{color:#d2ad82}
   width:max-content;
   flex:0 0 auto;
   animation:word-stream-left 48s linear infinite;
-  will-change:transform;
 }
 .word-stream-group{
   display:flex;
