@@ -140,3 +140,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Changed only the interest-stream separator styling in `style.css`: removed the literal text pipe and drew a thin 1 px vertical CSS line between labels using a pseudo-element.
 - Centered the line within the fixed item gap; desktop line height is 9 px and mobile line height is 8 px, with soft current-text coloring and reduced opacity.
 - Preserved label order, row distribution, fixed spacing, animation, and all other site elements.
+
+
+[2026-12-15] Added spacing at animated stream loop boundaries
+- Fixed the missing gap where the last label of one repeated group met the first label of the next.
+- Added right-side padding to each repeated group (18 px desktop, 14 px mobile), preserving the exact repeated-group loop distance so the animation remains aligned.
+- Added the same thin graphic separator before the first label of each repeated group, so the boundary matches the separators between ordinary labels.
+- No HTML, JavaScript, wording, row order, speeds, or other site elements changed.
