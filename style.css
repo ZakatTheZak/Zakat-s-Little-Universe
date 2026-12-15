@@ -40,3 +40,78 @@ body.dark .art-label{color:#c6a184}
 .status-dot{background:#f0c45e;box-shadow:0 0 0 4px rgba(240,196,94,.22)}
 .hero-footnote{color:#ad8057}
 body.dark .hero-footnote{color:#d2ad82}
+
+
+/* Animated interest word stream below the hero */
+.word-stream{
+  width:100%;
+  padding:24px 0 30px;
+  overflow:hidden;
+  border-top:1px solid rgba(189,112,64,.13);
+  border-bottom:1px solid rgba(189,112,64,.13);
+  background:linear-gradient(90deg,rgba(244,193,151,.08),rgba(255,250,246,.38),rgba(244,193,151,.08));
+}
+.word-stream-row{
+  height:48px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  border-bottom:1px solid rgba(189,112,64,.13);
+}
+.word-stream-row:last-child{border-bottom:0}
+.word-stream-track{
+  display:flex;
+  width:max-content;
+  flex:0 0 auto;
+  animation:word-stream-left 42s linear infinite;
+  will-change:transform;
+}
+.word-stream-group{
+  display:flex;
+  align-items:center;
+  flex:0 0 auto;
+  white-space:nowrap;
+}
+.word-stream-group span{
+  display:inline-flex;
+  align-items:center;
+  padding:0 25px;
+  color:var(--blue-deep);
+  font-family:Manrope,sans-serif;
+  font-size:13px;
+  font-weight:700;
+  letter-spacing:.35px;
+}
+.word-stream-group span+span{border-left:1px solid currentColor}
+.word-stream-row:nth-child(1){opacity:.5}
+.word-stream-row:nth-child(2){opacity:.4}
+.word-stream-row:nth-child(3){opacity:.3}
+.word-stream-row:nth-child(4){opacity:.2}
+.word-stream-row:nth-child(5){opacity:.1}
+.word-stream-row.row-right .word-stream-track{animation-name:word-stream-right}
+.word-stream-row:nth-child(2) .word-stream-track{animation-duration:48s}
+.word-stream-row:nth-child(3) .word-stream-track{animation-duration:54s}
+.word-stream-row:nth-child(4) .word-stream-track{animation-duration:46s}
+.word-stream-row:nth-child(5) .word-stream-track{animation-duration:58s}
+@keyframes word-stream-left{
+  from{transform:translateX(0)}
+  to{transform:translateX(-50%)}
+}
+@keyframes word-stream-right{
+  from{transform:translateX(-50%)}
+  to{transform:translateX(0)}
+}
+body.dark .word-stream{
+  border-color:rgba(239,195,158,.12);
+  background:linear-gradient(90deg,rgba(101,64,42,.08),rgba(58,40,29,.25),rgba(101,64,42,.08));
+}
+body.dark .word-stream-row{border-color:rgba(239,195,158,.12)}
+@media(max-width:620px){
+  .word-stream{padding:15px 0 19px}
+  .word-stream-row{height:40px}
+  .word-stream-group span{font-size:11px;padding:0 18px}
+}
+@media(prefers-reduced-motion:reduce){
+  .word-stream-track{animation:none}
+  .word-stream{overflow:hidden}
+}
