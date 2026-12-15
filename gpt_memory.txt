@@ -161,3 +161,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Rebuilt all five rows in index.html with a genuinely mixed distribution of the existing 34 labels (7/7/7/7/6), preserving every label exactly once in the source set.
 - Repeated each new row four times for the existing seamless loop; preserved crew-name emphasis classes and alternating row directions.
 - No CSS, JavaScript, hero, navigation, or animation settings changed.
+
+
+[2026-12-15] Reduced forced compositor-layer pressure on animated word stream
+- Removed only `will-change: transform` from `.word-stream-track`.
+- The five tracks still use the same linear CSS transform animations, durations, directions, repeated content, and layout.
+- Reason: forced layer promotion for five very wide animated tracks may increase graphics/compositor memory pressure on low-end hardware; allow the browser to manage promotion instead.
+- This is a targeted first test for mid-animation stutter, not a guaranteed fix; check whether the movement becomes smoother before making further changes.
