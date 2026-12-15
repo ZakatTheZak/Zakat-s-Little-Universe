@@ -57,3 +57,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Updated `.brand-mark` styling in `style.css` to keep the existing 29×29 px size and 10 px corner radius, with the image cropped using `object-fit: cover`.
 - Preserved the brand text, header layout, navigation, and other controls.
 - Next: verify the avatar loads on the published page; no fallback or other branding changes planned.
+
+
+[2026-12-15] Reduced and rounded header avatar
+- Updated only the `.brand-mark` avatar styling in `style.css`: reduced its box from 29×29 px to 22×22 px and corner radius from 10 px to 7 px.
+- Added `border-radius: inherit` to the image itself so the avatar is clipped to the rounded shape.
+- Preserved the avatar source, brand text, header layout, navigation, and all other page elements.
+- Next: check the published page after GitHub Pages updates; make no additional header changes unless requested.
