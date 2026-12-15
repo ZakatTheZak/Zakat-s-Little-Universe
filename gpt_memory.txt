@@ -1,0 +1,16 @@
+PROJECT MEMORY — Zakat's Little Universe
+========================================
+
+[2026-12-15] Project initialized
+- Repository: https://github.com/ZakatTheZak/Zakat-s-Little-Universe
+- Purpose: personal website hosted with GitHub Pages; showcase personal projects, experiments, and tools.
+- Visual direction: Windows 11 / Fluent-inspired ("mixed"), minimal layout.
+- Design intent: clean spacious layout, soft blue accent, rounded surfaces, subtle translucent/glass details; responsive and lightweight.
+- First task: create the homepage based on the agreed visual concept.
+- Implementation constraints: static HTML/CSS/vanilla JS; no build tools, frameworks, package installs, or backend required.
+- Before every future code change, read this file first and append a concise dated note describing completed/planned work.
+- Keep implementation code separate from these memory notes; if code snippets are ever recorded here, put them after a clearly marked CODE section.
+
+CURRENT FILES / IMPLEMENTATION
+------------------------------
+No website source files have been added yet.
