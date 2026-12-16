@@ -272,3 +272,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Reduced the ambient layer's oversized bounds and movement distance, and slowed its drift from 16 to 24 seconds.
 - Preserved the orange gradient colors, light/dark opacity difference, background animation, and reduced-motion handling.
 - Re-fetched style.css and verified the body transition and blur filter are absent and the smaller/slower ambient animation is present. Browser runtime and actual performance improvement have not been measured.
+
+
+[2026-12-16] Restored ambient background character and theme transition
+- Restored the orange background drift to its previous 16-second cycle and larger movement range.
+- Increased gradient opacity and expanded the ambient layer bounds to make the orange blur visually denser, while keeping the costly 58px blur filter removed.
+- Restored the 0.3-second body background/color transition for animated light/dark theme switching.
+- Re-fetched style.css and verified the restored transition, 16-second animation, stronger gradients, and absence of the 58px blur filter. Browser runtime and performance were not visually measured.
