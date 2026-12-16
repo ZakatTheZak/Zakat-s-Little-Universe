@@ -377,7 +377,7 @@ body.dark .showcase-arrow{border-color:rgba(255,235,216,.18);color:#f4dfcb}
   width:58px;height:58px;
   object-fit:contain;
   filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(130,68,38,.16));
-  animation:activity-icon-cycle 3s ease-in-out infinite;
+  animation:activity-icon-cycle 3s linear infinite;
 }
 @keyframes blob-rotate-clockwise{
   from{transform:rotate(0deg)}
@@ -388,9 +388,10 @@ body.dark .showcase-arrow{border-color:rgba(255,235,216,.18);color:#f4dfcb}
   to{transform:rotate(0deg)}
 }
 @keyframes activity-icon-cycle{
-  0%{transform:scale(.08);opacity:0}
+  0%{transform:scale(.12);opacity:0;animation-timing-function:ease}
   16.67%,83.33%{transform:scale(1);opacity:1}
-  100%{transform:scale(.08);opacity:0}
+  83.33%{animation-timing-function:ease}
+  100%{transform:scale(.12);opacity:0}
 }
 body.dark .blob-surface path{filter:brightness(.78) saturate(.9)}
 body.dark .blob-glow{
