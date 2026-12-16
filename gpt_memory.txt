@@ -194,3 +194,8 @@ No source code is stored in this memory file; implementation lives in the files 
 - All four team names are shuffled into the first three rows only; the remaining entries fill the rest of those rows and the final two rows.
 - Preserved the existing total item set, five rows, four identical loop groups per row, and per-load randomization.
 - Re-fetched script.js and verified the saved code detects `class="crew-name"` and places the team entries within the first three rows. Runtime/browser behavior and GitHub Pages deployment were not directly tested.
+
+[2026-12-16] Fixed stale cache reference after team-name row restriction did not appear
+- Rechecked current index.html and script.js. The shuffle logic was present and correctly detected `class="crew-name"`, but index.html still referenced the previous cache key `script.js?v=20261215-2`.
+- Updated only the script URL cache key in index.html to `script.js?v=20261216-1`, so browsers/CDN should request the latest shuffle logic instead of a cached asset.
+- Re-fetched index.html and verified the new script reference. Runtime behavior and Pages deployment are still not directly verified.
