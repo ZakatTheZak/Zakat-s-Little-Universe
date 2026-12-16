@@ -250,3 +250,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Re-listed icons/ from the live main branch. Current image assets are code.png, controller.png, image.png, joystick.png, terminal.png, and text.png; the folder also contains a non-image file named a.
 - Updated script.js to cycle through all six actual PNG assets and removed the stale/nonexistent icons/file.png path.
 - Re-fetched script.js after update and verified all six current image paths are present and the stale path is absent. Icon appearance and browser runtime were not visually checked.
+
+
+[2026-12-16] Added a drifting orange blurred background
+- Added a fixed, pointer-events-free background layer using several soft orange radial gradients and a 28-second slow drifting animation.
+- Kept the effect behind page content; reduced its opacity in dark mode and disabled movement for users who prefer reduced motion.
+- Changed only style.css for the visual effect; no HTML or JavaScript changes.
+- Re-fetched style.css and verified the fixed background layer, drift animation, dark-mode opacity, and reduced-motion rule. Browser rendering and live GitHub Pages appearance were not visually checked.
