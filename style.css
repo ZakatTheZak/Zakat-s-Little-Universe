@@ -415,7 +415,7 @@ body.dark .blob-glow{
 }
 
 
-/* Seamlessly drifting orange ambient background */
+/* Compositor-friendly seamless orange ambient drift */
 body{
   position:relative;
   isolation:isolate;
@@ -424,7 +424,7 @@ body::before{
   content:"";
   position:fixed;
   z-index:-1;
-  inset:0;
+  inset:-900px -1200px;
   pointer-events:none;
   opacity:.92;
   background-image:
@@ -433,13 +433,12 @@ body::before{
     radial-gradient(ellipse 18% 18% at 52% 28%,rgba(255,194,130,.64) 0%,rgba(255,194,130,.26) 42%,transparent 100%);
   background-size:1200px 900px;
   background-repeat:repeat;
-  background-position:0 0;
   animation:orange-ambient-drift 36s linear infinite;
 }
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
-  from{background-position:0 0}
-  to{background-position:1200px 900px}
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(1200px,900px,0)}
 }
 /* Keep the old stationary halo behind the rotating shapes removed. */
 .hero-art:before{display:none}
