@@ -413,3 +413,34 @@ body.dark .blob-glow{
 @media(prefers-reduced-motion:reduce){
   .blob-surface,.activity-icon{animation:none!important}
 }
+
+
+/* Slowly drifting soft orange ambient background */
+body{
+  position:relative;
+  isolation:isolate;
+}
+body::before{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:-32%;
+  pointer-events:none;
+  opacity:.52;
+  background:
+    radial-gradient(ellipse at 24% 38%,rgba(244,151,83,.42) 0%,transparent 34%),
+    radial-gradient(ellipse at 73% 58%,rgba(231,116,54,.32) 0%,transparent 36%),
+    radial-gradient(ellipse at 52% 18%,rgba(255,194,130,.3) 0%,transparent 32%);
+  filter:blur(48px);
+  transform:translate3d(-3%,0,0) scale(1);
+  animation:orange-ambient-drift 28s ease-in-out infinite alternate;
+}
+body.dark::before{opacity:.3}
+@keyframes orange-ambient-drift{
+  0%{transform:translate3d(-3%,-2%,0) scale(1)}
+  50%{transform:translate3d(2%,2%,0) scale(1.04)}
+  100%{transform:translate3d(-1%,3%,0) scale(1.01)}
+}
+@media(prefers-reduced-motion:reduce){
+  body::before{animation:none}
+}
