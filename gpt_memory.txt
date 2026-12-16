@@ -339,3 +339,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the three-second cycle and existing script.js swap interval, so the next image is assigned at the cycle boundary after the previous icon disappears.
 - Updated only the stylesheet cache key in index.html to style.css?v=20261216-4.
 - Re-fetched style.css and index.html and verified the animation keyframes, duration, and cache key. Browser/runtime appearance and GitHub Pages deployment were not visually checked.
+
+
+[2026-12-16] Synchronized activity-icon replacement to the exact animation end
+- Replaced the independent 3-second JavaScript interval with an `animationiteration` listener on the animated image.
+- The next icon is now assigned only when the CSS animation reaches the end of its shrink/fade cycle, avoiding timer drift between CSS startup and JavaScript startup.
+- Re-fetched script.js after the change and verified the animationiteration listener is present and the old setInterval swap is absent. Browser/runtime behavior and GitHub Pages deployment have not been visually tested.
