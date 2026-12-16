@@ -59,3 +59,25 @@ if("IntersectionObserver" in window){
   },{rootMargin:"-35% 0px -55% 0px"});
   sections.forEach(section=>observer.observe(section));
 }
+
+// Cycle the creative activity symbol in both rotating hero shapes.
+const activityIcons=[
+  "m23 20-13 12 13 12M41 20l13 12-13 12M37 13 27 51",
+  "M15 25h34a7 7 0 0 1 6.7 9l-3 11a6 6 0 0 1-9.5 3.2L36 41H28l-7.2 7.2a6 6 0 0 1-9.5-3.2l-3-11A7 7 0 0 1 15 25ZM19 32v9m-4.5-4.5h9M43 34h.1M48 39h.1",
+  "M12 15h40v34H12zM12 23h40M20 19h.1M26 19h.1M21 31l-5 4 5 4m10-8 5 4-5 4m10-1 4-7",
+  "M14 18h36v28H14zM21 25h6v6h-6zM37 25h6v6h-6zM21 35h6v6h-6zM37 35h6v6h-6z"
+];
+const activityNodes=[...document.querySelectorAll(".activity-icon path")];
+if(activityNodes.length){
+  let activityIndex=0;
+  window.setInterval(()=>{
+    activityIndex=(activityIndex+1)%activityIcons.length;
+    activityNodes.forEach(path=>{
+      const icon=path.closest(".activity-icon");
+      icon.classList.remove("is-changing");
+      path.setAttribute("d",activityIcons[activityIndex]);
+      void icon.getBoundingClientRect();
+      icon.classList.add("is-changing");
+    });
+  },2600);
+}
