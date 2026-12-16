@@ -1,17 +1,31 @@
-// Shuffle the complete interests list on every full page load.
+// Shuffle interests on every full page load; team names stay in the first three rows.
 const wordRows=[...document.querySelectorAll(".word-stream-row")];
 if(wordRows.length){
   const wordItems=wordRows.flatMap(row=>{
     const source=row.querySelector(".word-stream-group");
     return source?[...source.children].map(item=>item.outerHTML):[];
   });
-  for(let i=wordItems.length-1;i>0;i--){
-    const j=Math.floor(Math.random()*(i+1));
-    [wordItems[i],wordItems[j]]=[wordItems[j],wordItems[i]];
-  }
+  const crewItems=wordItems.filter(item=>/class=["'][^"']*\\bcrew-name\\b/.test(item));
+  const regularItems=wordItems.filter(item=>!/class=["'][^"']*\\bcrew-name\\b/.test(item));
+  const shuffle=items=>{
+    for(let i=items.length-1;i>0;i--){
+      const j=Math.floor(Math.random()*(i+1));
+      [items[i],items[j]]=[items[j],items[i]];
+    }
+    return items;
+  };
+  shuffle(crewItems);
+  shuffle(regularItems);
+  const firstRows=Math.min(3,wordRows.length);
+  const firstRowsCapacity=Math.ceil(wordItems.length/wordRows.length)*firstRows;
+  const firstRowsRegularCount=firstRowsCapacity-crewItems.length;
+  const arrangedItems=[
+    ...shuffle([...crewItems,...regularItems.slice(0,firstRowsRegularCount)]),
+    ...regularItems.slice(firstRowsRegularCount)
+  ];
   const itemsPerRow=Math.ceil(wordItems.length/wordRows.length);
   wordRows.forEach((row,index)=>{
-    const groupItems=wordItems.slice(index*itemsPerRow,(index+1)*itemsPerRow);
+    const groupItems=arrangedItems.slice(index*itemsPerRow,(index+1)*itemsPerRow);
     row.querySelectorAll(".word-stream-group").forEach(group=>{
       group.innerHTML=groupItems.join("");
     });
