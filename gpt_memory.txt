@@ -221,3 +221,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added four cycling line icons (coding, gamepad, terminal, pixel-art grid). Both icons change together with a shrink/fade/grow transition every 2.6 seconds.
 - Added responsive sizing, light/dark theme colors, and reduced-motion handling. Updated the script cache key.
 - Re-fetched index.html, style.css, and script.js after their updates and verified the new markup, rotation/glow/icon CSS, icon cycle logic, and cache key are present. Browser rendering, animation runtime, and GitHub Pages deployment were not visually checked.
+
+
+[2026-12-16] Refined hero shapes to stacked starburst circles
+- Changed both shapes to round starburst/cog-like circles with orange gradients.
+- Stacked the larger shape above the smaller one with a slight overlap.
+- Moved rotation onto each shape's surface layer, leaving the upper activity icon and central glow stationary; the two surfaces rotate in opposite directions.
+- Removed the icon from the lower shape; only the upper shape contains the cycling icon.
+- Re-fetched index.html and style.css and verified exactly one activity icon, two independently rotating surface layers, vertical stacking positions, and opposite rotation animations. Visual browser rendering and deployed Pages state were not checked.
