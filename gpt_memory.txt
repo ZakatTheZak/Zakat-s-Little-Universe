@@ -199,3 +199,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Rechecked current index.html and script.js. The shuffle logic was present and correctly detected `class="crew-name"`, but index.html still referenced the previous cache key `script.js?v=20261215-2`.
 - Updated only the script URL cache key in index.html to `script.js?v=20261216-1`, so browsers/CDN should request the latest shuffle logic instead of a cached asset.
 - Re-fetched index.html and verified the new script reference. Runtime behavior and Pages deployment are still not directly verified.
+
+
+[2026-12-16] Replaced the hero planet illustration with three image-ready showcase buttons
+- Replaced only the hero-art illustration markup in index.html with three large button elements labeled Create, Play, and Explore.
+- Added numbered markers, compact captions, arrow accents, and separate decorative image placeholders inside each button; no image assets or click destinations have been assigned yet.
+- Kept the existing hero container so its overall placement and responsive sizing can be styled to match the former illustration area.
+- Re-fetched index.html and verified exactly three showcase buttons are present and the old planet markup is absent. Styling and browser rendering are not yet verified.
