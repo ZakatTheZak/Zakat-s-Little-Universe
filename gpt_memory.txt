@@ -292,3 +292,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Restored a fixed oversized background layer and set a one-direction linear transform animation from upper-left toward lower-right, looping every 28 seconds.
 - Kept the stronger layered orange gradients, dark-mode opacity, removed hero halo, and existing body theme color transition. No large blur filter was added.
 - Re-fetched style.css and verified the fixed layer, linear right/down keyframes, dark-mode opacity, and reduced-motion fallback. Browser rendering and live Pages behavior were not directly tested.
+
+
+[2026-12-16] Made ambient orange background drift right/down without a loop jump
+- Replaced the oversized translated pseudo-element with a fixed, repeating 1200×900 px gradient tile.
+- Animated background-position from (0, 0) to (1200px, 900px); because the tile repeats at exactly those dimensions, the cycle returns to an equivalent visual position instead of snapping the glow layer back.
+- Reduced the size and opacity of the individual radial glow areas, leaving more of the base page background visible between them.
+- Preserved the light/dark opacity values, body theme transition, and reduced-motion behavior; did not add a blur filter.
+- Re-fetched style.css after the update. Visual direction, seamlessness, and performance still require browser verification.
