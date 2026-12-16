@@ -306,3 +306,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Replaced the ambient layer's animated background-position (which can repaint the gradient repeatedly) with a transform animation on an oversized fixed pseudo-element.
 - Kept the same three radial gradients, colors, 1200×900 px repeat tile, 36-second linear cycle, and light/dark opacity. The element moves by exactly one tile, so the repeated pattern should loop without a visible jump.
 - This targets continuous paint work while preserving the intended right/down drift. Browser performance and visual equivalence have not yet been measured.
+
+
+[2026-12-16] Removed a forced synchronous layout from the activity icon cycle
+- Replaced the icon animation's getBoundingClientRect() layout flush with requestAnimationFrame() before re-adding the transition class.
+- Kept the same six icon assets, 2.6-second interval, image update, and shrink/fade/grow animation.
+- Re-fetched script.js and verified the forced layout read is absent and the animation class is restored on the next frame. Runtime behavior was not browser-tested.
