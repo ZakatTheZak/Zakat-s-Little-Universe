@@ -389,13 +389,7 @@ body.dark .showcase-arrow{border-color:rgba(255,235,216,.18);color:#f4dfcb}
 }
 @keyframes activity-icon-pulse{
   0%,100%{transform:scale(.78);opacity:.55}
-  50%{transform:scale(1);opacity:1}
-}
-.activity-icon.is-changing{animation:icon-change .48s ease both}
-@keyframes icon-change{
-  0%{transform:scale(1);opacity:1}
-  45%{transform:scale(.12);opacity:0}
-  100%{transform:scale(1);opacity:1}
+  50%{transform:scale(.08);opacity:0}
 }
 body.dark .blob-surface path{filter:brightness(.78) saturate(.9)}
 body.dark .blob-glow{
