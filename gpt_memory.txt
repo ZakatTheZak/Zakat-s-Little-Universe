@@ -229,3 +229,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Moved rotation onto each shape's surface layer, leaving the upper activity icon and central glow stationary; the two surfaces rotate in opposite directions.
 - Removed the icon from the lower shape; only the upper shape contains the cycling icon.
 - Re-fetched index.html and style.css and verified exactly one activity icon, two independently rotating surface layers, vertical stacking positions, and opposite rotation animations. Visual browser rendering and deployed Pages state were not checked.
+
+
+[2026-12-16] Smoothed and restacked hero starbursts; switched to repository icon assets
+- Replaced the angular CSS polygon silhouette with a smooth cubic Bézier starburst path in SVG, keeping rounded lobes and orange gradients.
+- Repositioned the smaller shape above the larger shape with a slight overlap; only each SVG surface rotates, while the upper icon and glow remain stationary.
+- Replaced the inline SVG symbol with the user's repository image assets: icons/code.png, icons/controller.png, icons/file.png, icons/joystick.png, and icons/terminal.png. The upper shape cycles through these images with the existing shrink/fade/grow transition; the lower shape remains icon-free.
+- Updated script cache key in index.html.
+- Re-fetched index.html, style.css, script.js, and gpt_memory.txt after updates. Verified SVG starburst markup, exactly one activity image, smaller-above-larger CSS positions, opposite surface rotations, all five asset paths in the cycling script, and updated cache key. Actual image appearance, browser rendering, and GitHub Pages deployment were not visually verified.
