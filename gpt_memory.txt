@@ -257,3 +257,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the effect behind page content; reduced its opacity in dark mode and disabled movement for users who prefer reduced motion.
 - Changed only style.css for the visual effect; no HTML or JavaScript changes.
 - Re-fetched style.css and verified the fixed background layer, drift animation, dark-mode opacity, and reduced-motion rule. Browser rendering and live GitHub Pages appearance were not visually checked.
+
+
+[2026-12-16] Increased orange background movement and removed the old static hero halo
+- Made the ambient orange gradients brighter and more saturated, increased their travel distance, and shortened the animation cycle from 28 to 16 seconds.
+- Reduced the ambient effect in dark mode while keeping it visible.
+- Hid the old static .hero-art:before halo behind the rotating nested shapes.
+- Re-fetched style.css and verified the stronger animation settings and static halo removal. Browser rendering and live GitHub Pages appearance were not visually checked.
