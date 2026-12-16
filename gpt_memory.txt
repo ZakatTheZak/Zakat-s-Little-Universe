@@ -332,3 +332,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - JavaScript now changes the image only at the 3-second cycle boundary, after the previous icon has fully disappeared; the CSS animation restarts naturally for the new image.
 - Updated cache keys to `style.css?v=20261216-3` and `script.js?v=20261216-7`.
 - Re-fetched all changed files and verified the entrance, 2-second visible hold, exit, 3-second source-swap interval, and both cache keys. Browser rendering and live GitHub Pages behavior have not been visually tested.
+
+
+[2026-12-16] Restored the original activity-icon motion with a two-second visible hold
+- Reworked only the activity icon cycle in style.css to use the earlier smooth ease-style scale/fade motion: icons enter from near-transparent and small, remain fully visible and still for two seconds, then shrink/fade out.
+- Kept the three-second cycle and existing script.js swap interval, so the next image is assigned at the cycle boundary after the previous icon disappears.
+- Updated only the stylesheet cache key in index.html to style.css?v=20261216-4.
+- Re-fetched style.css and index.html and verified the animation keyframes, duration, and cache key. Browser/runtime appearance and GitHub Pages deployment were not visually checked.
