@@ -5,8 +5,8 @@ if(wordRows.length){
     const source=row.querySelector(".word-stream-group");
     return source?[...source.children].map(item=>item.outerHTML):[];
   });
-  const crewItems=wordItems.filter(item=>/class=["'][^"']*\\bcrew-name\\b/.test(item));
-  const regularItems=wordItems.filter(item=>!/class=["'][^"']*\\bcrew-name\\b/.test(item));
+  const crewItems=wordItems.filter(item=>item.includes('class="crew-name"'));
+  const regularItems=wordItems.filter(item=>!item.includes('class="crew-name"'));
   const shuffle=items=>{
     for(let i=items.length-1;i>0;i--){
       const j=Math.floor(Math.random()*(i+1));
