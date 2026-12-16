@@ -333,13 +333,15 @@ body.dark .showcase-arrow{border-color:rgba(255,235,216,.18);color:#f4dfcb}
 }
 .blob-large{
   width:226px;height:226px;
-  top:43%;
+  top:50%;
   z-index:1;
+  transform:translate(-50%,-50%);
 }
 .blob-small{
-  width:176px;height:176px;
-  top:2%;
+  width:148px;height:148px;
+  top:50%;
   z-index:2;
+  transform:translate(-50%,-50%);
 }
 .blob-surface{
   position:absolute;
@@ -405,8 +407,8 @@ body.dark .blob-glow{
 }
 @media(max-width:620px){
   .blob-stage{height:282px;transform:scale(.78);margin:-5px 0}
-  .blob-large{width:196px;height:196px;top:42%}
-  .blob-small{width:150px;height:150px;top:1%}
+  .blob-large{width:196px;height:196px;top:50%;transform:translate(-50%,-50%)}
+  .blob-small{width:128px;height:128px;top:50%;transform:translate(-50%,-50%)}
 }
 @media(prefers-reduced-motion:reduce){
   .blob-surface,.activity-icon{animation:none!important}
