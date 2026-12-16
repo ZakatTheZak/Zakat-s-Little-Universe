@@ -72,12 +72,15 @@ const activityIcons=[
 const activityImages=[...document.querySelectorAll(".activity-icon")];
 if(activityImages.length){
   let activityIndex=0;
-  window.setInterval(()=>{
+  const changeActivityIcon=()=>{
     activityIndex=(activityIndex+1)%activityIcons.length;
     activityImages.forEach(icon=>{
-      icon.classList.remove("is-changing");
       icon.src=activityIcons[activityIndex];
-      window.requestAnimationFrame(()=>icon.classList.add("is-changing"));
     });
-  },2600);
+  };
+  // Swap only at the fully transparent midpoint of the 2.6-second pulse.
+  window.setTimeout(()=>{
+    changeActivityIcon();
+    window.setInterval(changeActivityIcon,2600);
+  },1300);
 }
