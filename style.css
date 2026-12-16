@@ -424,7 +424,7 @@ body::before{
   content:"";
   position:fixed;
   z-index:-1;
-  inset:-900px -1200px;
+  inset:-900px 0 0 -1200px;
   pointer-events:none;
   opacity:.92;
   background-image:
