@@ -237,3 +237,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Replaced the inline SVG symbol with the user's repository image assets: icons/code.png, icons/controller.png, icons/file.png, icons/joystick.png, and icons/terminal.png. The upper shape cycles through these images with the existing shrink/fade/grow transition; the lower shape remains icon-free.
 - Updated script cache key in index.html.
 - Re-fetched index.html, style.css, script.js, and gpt_memory.txt after updates. Verified SVG starburst markup, exactly one activity image, smaller-above-larger CSS positions, opposite surface rotations, all five asset paths in the cycling script, and updated cache key. Actual image appearance, browser rendering, and GitHub Pages deployment were not visually verified.
+
+
+[2026-12-16] Corrected hero artwork to a true nested figure-in-figure composition
+- Reinterpreted the user's confirmed clarification: the small starburst must sit inside the larger starburst, not above/below it.
+- Centered both shapes on the same point; outer shape is 226 px and inner shape is 148 px (mobile sizes 196 px and 128 px).
+- Moved the single cycling image icon into the smaller inner shape. The outer shape has no icon. Each SVG surface retains its own rotation animation; the image remains unrotated.
+- Re-fetched index.html and style.css after updates and verified the two nested shape elements, exactly one activity image, shared center positioning, and independent rotation rules. Script icon cycling remains unchanged. Browser rendering and Pages deployment were not visually checked.
