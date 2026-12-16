@@ -64,9 +64,10 @@ if("IntersectionObserver" in window){
 const activityIcons=[
   "icons/code.png",
   "icons/controller.png",
-  "icons/file.png",
+  "icons/image.png",
   "icons/joystick.png",
-  "icons/terminal.png"
+  "icons/terminal.png",
+  "icons/text.png"
 ];
 const activityImages=[...document.querySelectorAll(".activity-icon")];
 if(activityImages.length){
