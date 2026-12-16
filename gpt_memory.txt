@@ -188,3 +188,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Updated the script reference in index.html to script.js?v=20261215-2 to force browsers/CDN to request the current script.
 - Did not change the shuffle algorithm or the interests list.
 - Need verify after GitHub Pages deployment and a browser reload; runtime behavior has not been directly tested.
+
+[2026-12-16] Restricted team-name placement in the randomized interests stream
+- Updated only the shuffle logic in script.js: entries marked with the `crew-name` class are separated before distribution.
+- All four team names are shuffled into the first three rows only; the remaining entries fill the rest of those rows and the final two rows.
+- Preserved the existing total item set, five rows, four identical loop groups per row, and per-load randomization.
+- Re-fetched script.js and verified the saved code detects `class="crew-name"` and places the team entries within the first three rows. Runtime/browser behavior and GitHub Pages deployment were not directly tested.
