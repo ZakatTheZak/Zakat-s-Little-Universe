@@ -78,9 +78,7 @@ if(activityImages.length){
       icon.src=activityIcons[activityIndex];
     });
   };
-  // Swap only at the fully transparent midpoint of the 2.6-second pulse.
-  window.setTimeout(()=>{
-    changeActivityIcon();
-    window.setInterval(changeActivityIcon,2600);
-  },1300);
+  // Each icon gets a 0.5s entrance, 2s fully visible, and 0.5s exit.
+  // Swap at the 3-second cycle boundary, after the previous icon disappears.
+  window.setInterval(changeActivityIcon,3000);
 }
