@@ -286,3 +286,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the stronger layered orange gradient appearance, dark-mode opacity, and removal of the old hero halo. Did not add a costly large blur filter.
 - Preserved the existing 0.3-second body background/color transition used for light/dark theme changes.
 - Re-fetched the changed files and verified the scroll-positioned layer, vertical gradient placements, and theme transition declaration. Browser rendering and live Pages behavior were not directly tested.
+
+[2026-12-16] Changed orange background motion to a constant diagonal drift
+- Clarified the intended effect: the orange glow should continuously travel toward the right and downward, rather than follow document scrolling or oscillate left/right.
+- Restored a fixed oversized background layer and set a one-direction linear transform animation from upper-left toward lower-right, looping every 28 seconds.
+- Kept the stronger layered orange gradients, dark-mode opacity, removed hero halo, and existing body theme color transition. No large blur filter was added.
+- Re-fetched style.css and verified the fixed layer, linear right/down keyframes, dark-mode opacity, and reduced-motion fallback. Browser rendering and live Pages behavior were not directly tested.
