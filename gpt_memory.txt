@@ -206,3 +206,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added numbered markers, compact captions, arrow accents, and separate decorative image placeholders inside each button; no image assets or click destinations have been assigned yet.
 - Kept the existing hero container so its overall placement and responsive sizing can be styled to match the former illustration area.
 - Re-fetched index.html and verified exactly three showcase buttons are present and the old planet markup is absent. Styling and browser rendering are not yet verified.
+
+
+[2026-12-16] Styled the three hero showcase buttons
+- Added responsive CSS for three tall, strongly rounded cards sized to occupy the former illustration area.
+- Added warm layered gradients, inset image wells, abstract placeholder shapes, numbered labels, captions, subtle arrow details, hover lift, and matching dark-theme styling.
+- Added tablet/mobile sizing and reduced-motion handling. The buttons are visual placeholders only; no image backgrounds or click actions are connected.
+- Re-fetched style.css and verified the desktop grid, dark-theme rules, and mobile overrides are present. Browser rendering and deployed Pages state were not directly checked.
