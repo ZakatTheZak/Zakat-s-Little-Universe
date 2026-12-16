@@ -415,7 +415,7 @@ body.dark .blob-glow{
 }
 
 
-/* Continuously drifting orange ambient background */
+/* Seamlessly drifting orange ambient background */
 body{
   position:relative;
   isolation:isolate;
@@ -424,20 +424,22 @@ body::before{
   content:"";
   position:fixed;
   z-index:-1;
-  inset:-32%;
+  inset:0;
   pointer-events:none;
   opacity:.92;
-  background:
-    radial-gradient(ellipse at 24% 38%,rgba(244,151,83,.78) 0%,rgba(244,151,83,.38) 24%,transparent 42%),
-    radial-gradient(ellipse at 73% 58%,rgba(231,116,54,.72) 0%,rgba(231,116,54,.34) 27%,transparent 46%),
-    radial-gradient(ellipse at 52% 18%,rgba(255,194,130,.72) 0%,rgba(255,194,130,.34) 24%,transparent 42%);
-  transform:translate3d(-12%,-12%,0);
-  animation:orange-ambient-drift 28s linear infinite;
+  background-image:
+    radial-gradient(ellipse 22% 22% at 24% 30%,rgba(244,151,83,.72) 0%,rgba(244,151,83,.30) 42%,transparent 100%),
+    radial-gradient(ellipse 20% 20% at 76% 68%,rgba(231,116,54,.68) 0%,rgba(231,116,54,.28) 44%,transparent 100%),
+    radial-gradient(ellipse 18% 18% at 52% 28%,rgba(255,194,130,.64) 0%,rgba(255,194,130,.26) 42%,transparent 100%);
+  background-size:1200px 900px;
+  background-repeat:repeat;
+  background-position:0 0;
+  animation:orange-ambient-drift 36s linear infinite;
 }
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
-  from{transform:translate3d(-12%,-12%,0)}
-  to{transform:translate3d(12%,12%,0)}
+  from{background-position:0 0}
+  to{background-position:1200px 900px}
 }
 /* Keep the old stationary halo behind the rotating shapes removed. */
 .hero-art:before{display:none}
