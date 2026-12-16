@@ -279,3 +279,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Increased gradient opacity and expanded the ambient layer bounds to make the orange blur visually denser, while keeping the costly 58px blur filter removed.
 - Restored the 0.3-second body background/color transition for animated light/dark theme switching.
 - Re-fetched style.css and verified the restored transition, 16-second animation, stronger gradients, and absence of the 58px blur filter. Browser runtime and performance were not visually measured.
+
+[2026-12-16] Changed the orange ambient background to follow page scrolling
+- Replaced the fixed, horizontally drifting orange background with a tall document-positioned gradient layer (190vh) containing several vertically distributed orange glow areas.
+- The glow now moves through the viewport naturally as the user scrolls the page; removed its autonomous left/right animation.
+- Kept the stronger layered orange gradient appearance, dark-mode opacity, and removal of the old hero halo. Did not add a costly large blur filter.
+- Preserved the existing 0.3-second body background/color transition used for light/dark theme changes.
+- Re-fetched the changed files and verified the scroll-positioned layer, vertical gradient placements, and theme transition declaration. Browser rendering and live Pages behavior were not directly tested.
