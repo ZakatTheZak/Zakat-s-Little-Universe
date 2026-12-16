@@ -78,7 +78,6 @@ if(activityImages.length){
       icon.src=activityIcons[activityIndex];
     });
   };
-  // Each icon gets a 0.5s entrance, 2s fully visible, and 0.5s exit.
-  // Swap at the 3-second cycle boundary, after the previous icon disappears.
-  window.setInterval(changeActivityIcon,3000);
+  // Change the image only after the CSS animation has completed its exit.
+  activityImages[0].addEventListener("animationiteration",changeActivityIcon);
 }
