@@ -264,3 +264,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Reduced the ambient effect in dark mode while keeping it visible.
 - Hid the old static .hero-art:before halo behind the rotating nested shapes.
 - Re-fetched style.css and verified the stronger animation settings and static halo removal. Browser rendering and live GitHub Pages appearance were not visually checked.
+
+
+[2026-12-16] Reduced page-load and theme-switch rendering cost
+- Removed the body's animated background/color transition so theme changes do not cross-fade the entire page background.
+- Removed the expensive 58px blur filter from the fixed orange ambient layer; kept the soft radial-gradient appearance.
+- Reduced the ambient layer's oversized bounds and movement distance, and slowed its drift from 16 to 24 seconds.
+- Preserved the orange gradient colors, light/dark opacity difference, background animation, and reduced-motion handling.
+- Re-fetched style.css and verified the body transition and blur filter are absent and the smaller/slower ambient animation is present. Browser runtime and actual performance improvement have not been measured.
