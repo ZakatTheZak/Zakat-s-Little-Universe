@@ -244,3 +244,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Centered both shapes on the same point; outer shape is 226 px and inner shape is 148 px (mobile sizes 196 px and 128 px).
 - Moved the single cycling image icon into the smaller inner shape. The outer shape has no icon. Each SVG surface retains its own rotation animation; the image remains unrotated.
 - Re-fetched index.html and style.css after updates and verified the two nested shape elements, exactly one activity image, shared center positioning, and independent rotation rules. Script icon cycling remains unchanged. Browser rendering and Pages deployment were not visually checked.
+
+
+[2026-12-16] Updated hero icon rotation list to match the current icons folder
+- Re-listed icons/ from the live main branch. Current image assets are code.png, controller.png, image.png, joystick.png, terminal.png, and text.png; the folder also contains a non-image file named a.
+- Updated script.js to cycle through all six actual PNG assets and removed the stale/nonexistent icons/file.png path.
+- Re-fetched script.js after update and verified all six current image paths are present and the stale path is absent. Icon appearance and browser runtime were not visually checked.
