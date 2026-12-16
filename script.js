@@ -77,8 +77,7 @@ if(activityImages.length){
     activityImages.forEach(icon=>{
       icon.classList.remove("is-changing");
       icon.src=activityIcons[activityIndex];
-      void icon.getBoundingClientRect();
-      icon.classList.add("is-changing");
+      window.requestAnimationFrame(()=>icon.classList.add("is-changing"));
     });
   },2600);
 }
