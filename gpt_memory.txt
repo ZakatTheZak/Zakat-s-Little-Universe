@@ -517,3 +517,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the three radial gradients, their colors/falloffs, the expanded layer bounds, light/dark opacity, no-blur approach, and reduced-motion behavior.
 - Updated the stylesheet cache key in index.html to `20261217-24`.
 - GitHub source was re-fetched after the CSS update; the tile size, repeat mode, diagonal endpoint, duration, gradient count, and absence of ambient blur were checked. Actual browser rendering and visual continuity still require user testing.
+
+[2026-12-17] Corrected ambient drift direction and reduced animation repaint cost
+- Replaced animated background-position (which moved the texture left/up and can trigger repeated background painting) with a transform-only animation from (0,0) to (+100vw,+100vh), so the visible texture travels right/down.
+- Expanded the fixed pseudo-element to `inset:-100%` and retained a repeating `100vw × 100vh` gradient tile. The layer remains larger than the viewport throughout its translation; because the texture repeats at exactly the translation distance, the loop should restart on an identical pattern phase without a visible jump.
+- Added `will-change:transform` so the browser can prepare the single ambient layer for compositor movement; reduced-motion resets this hint.
+- Kept the same three gradient definitions, colors/falloffs, opacity values, no-blur setup, and all unrelated site elements unchanged.
+- Updated index.html stylesheet cache key to `20261217-25`.
+- Source verification confirms transform moves positive X/Y, tile and travel distances match, gradient count remains three, and ambient animation no longer animates background-position. Actual browser smoothness and visual continuity still need user testing.
