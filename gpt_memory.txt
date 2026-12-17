@@ -539,3 +539,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept their center positions, color stops, opacity, fixed viewport anchoring, static behavior, and three-gradient count unchanged. The gradient silhouettes no longer stretch with the screen's aspect ratio.
 - Updated the stylesheet cache key in index.html so browsers request the revised CSS.
 - Browser rendering has not yet been visually tested.
+
+
+[2026-12-17] Restored ambient background movement while keeping it viewport-fixed
+- Restored a 36-second linear transform animation on the fixed ambient pseudo-element. It moves diagonally right/down while remaining anchored to the viewport, so page scrolling does not carry the background with the document.
+- Enlarged the fixed layer and made the three-gradient tile repeat at viewport dimensions; the transform advances by one tile in each axis so the loop should align at its boundary.
+- Preserved circular radial gradients, all color stops/opacity, three-gradient count, no-blur rendering, dark-mode opacity, and reduced-motion support.
+- Updated the stylesheet cache key to style.css?v=20261217-28. Source verification is required; actual motion, seamlessness, and performance need browser testing.
