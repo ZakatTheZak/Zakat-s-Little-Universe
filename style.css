@@ -417,7 +417,7 @@ body.dark .blob-glow{
 }
 
 
-/* Soft orange ambient background built entirely from layered gradients; no blur filters */
+/* Soft orange ambient background built entirely from three layered gradients; no blur filters */
 body{
   position:relative;
   isolation:isolate;
@@ -432,12 +432,7 @@ body::before{
   background-image:
     radial-gradient(ellipse 46% 40% at 13% 17%,rgba(244,151,83,.25) 0%,rgba(244,151,83,.23) 14%,rgba(225,125,68,.18) 32%,rgba(179,83,43,.11) 54%,rgba(179,83,43,.055) 73%,rgba(179,83,43,.018) 90%,transparent 100%),
     radial-gradient(ellipse 42% 49% at 83% 29%,rgba(231,116,54,.23) 0%,rgba(231,116,54,.21) 15%,rgba(202,91,48,.16) 34%,rgba(160,67,35,.10) 56%,rgba(160,67,35,.045) 76%,rgba(160,67,35,.015) 91%,transparent 100%),
-    radial-gradient(ellipse 40% 44% at 37% 81%,rgba(255,194,130,.24) 0%,rgba(246,171,112,.21) 16%,rgba(235,151,91,.16) 35%,rgba(166,83,47,.095) 57%,rgba(166,83,47,.04) 77%,rgba(166,83,47,.014) 92%,transparent 100%),
-    radial-gradient(ellipse 49% 38% at 71% 88%,rgba(224,126,69,.22) 0%,rgba(214,112,61,.20) 15%,rgba(204,104,55,.15) 34%,rgba(147,63,35,.085) 57%,rgba(147,63,35,.038) 78%,rgba(147,63,35,.012) 92%,transparent 100%),
-    radial-gradient(ellipse 34% 46% at 56% 53%,rgba(247,174,112,.22) 0%,rgba(235,151,91,.19) 16%,rgba(219,126,70,.14) 36%,rgba(153,69,38,.08) 58%,rgba(153,69,38,.035) 79%,rgba(153,69,38,.012) 93%,transparent 100%),
-    radial-gradient(ellipse 25% 23% at 19% 23%,rgba(255,224,190,.13) 0%,rgba(255,224,190,.105) 22%,rgba(255,214,174,.07) 48%,rgba(255,214,174,.025) 78%,transparent 100%),
-    radial-gradient(ellipse 24% 27% at 79% 36%,rgba(255,210,166,.11) 0%,rgba(255,210,166,.09) 22%,rgba(255,198,145,.06) 49%,rgba(255,198,145,.022) 79%,transparent 100%),
-    radial-gradient(ellipse 28% 22% at 43% 75%,rgba(255,220,184,.12) 0%,rgba(255,220,184,.095) 22%,rgba(255,205,162,.06) 49%,rgba(255,205,162,.02) 80%,transparent 100%);
+    radial-gradient(ellipse 52% 43% at 55% 84%,rgba(241,157,100,.23) 0%,rgba(231,143,87,.20) 16%,rgba(218,126,72,.15) 36%,rgba(153,69,38,.085) 58%,rgba(153,69,38,.038) 79%,rgba(153,69,38,.012) 93%,transparent 100%);
   background-size:1200px 900px;
   background-repeat:repeat;
   animation:orange-ambient-drift 36s linear infinite;
