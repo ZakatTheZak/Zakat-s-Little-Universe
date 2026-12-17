@@ -441,6 +441,8 @@ body::before{
     radial-gradient(ellipse 17% 11% at 43% 75%,rgba(255,220,184,.17),transparent 100%);
   background-size:1200px 900px;
   background-repeat:repeat;
+  will-change:transform;
+  backface-visibility:hidden;
   animation:orange-ambient-drift 36s linear infinite;
 }
 body.dark::before{opacity:.48}
