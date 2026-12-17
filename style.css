@@ -426,7 +426,7 @@ body::before{
   content:"";
   position:fixed;
   z-index:-2;
-  inset:-600px 0 0 -800px;
+  inset:-50%;
   pointer-events:none;
   opacity:.88;
   background-image:
@@ -440,7 +440,7 @@ body::before{
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
   from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(800px,600px,0)}
+  to{transform:translate3d(12%,8%,0)}
 }
 /* Keep the old stationary halo behind the rotating shapes removed. */
 .hero-art:before{display:none}
