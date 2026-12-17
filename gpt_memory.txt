@@ -352,3 +352,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Updated the activity icon's 3-second keyframes: starts at 90° clockwise, rotates another 80° during the 0.5-second entrance, 20° slowly during the 2-second visible hold, then 80° during the 0.5-second exit (ending at 270°).
 - Preserved the 3-second icon cycle and animationiteration-based image replacement. Updated the stylesheet cache key to `style.css?v=20261217-1`.
 - Re-fetch and verify all changed files after the update; browser rendering and GitHub Pages deployment are not visually tested.
+
+[2026-12-17] Reversed the activity icon's staged rotation direction
+- Kept the initial 90° orientation, then changed the entrance rotation from 90° to 10°, the slow visible phase from 10° to -10°, and the exit rotation from -10° to -90° so every animated movement proceeds counterclockwise (left).
+- Preserved the 3-second cycle, scale/opacity timing, icon replacement synchronization, and all other animations.
+- Updated the stylesheet cache key to `style.css?v=20261217-2`.
+- Re-fetched style.css and index.html after the edits; verify the exact keyframes and cache key. Browser rendering and GitHub Pages deployment are not visually tested.
