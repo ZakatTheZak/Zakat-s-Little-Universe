@@ -372,3 +372,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Large shape: light stop changed from #ffd9b8 to #ffe8d5 and dark stop from #d97943 to #bd572c. Small shape: light stop changed from #ffe4ca to #fff0df and dark stop from #c96b3d to #ad4f2b.
 - Preserved both masks, silhouettes, rotation animations, glow, icon behavior, and layout. Updated the stylesheet cache key to style.css?v=20261217-4.
 - Re-fetched index.html and verified both updated gradients, both stationary masked rectangles, both masks, and the cache key. Browser rendering and GitHub Pages deployment were not visually tested.
+
+
+[2026-12-17] Softened and reshaped the ambient background objects
+- Reworked only the orange ambient background layer in style.css: expanded it to eight layered radial gradients with irregular, asymmetrical positions and varied ellipse sizes; reduced the central intensity and added subtle warm highlights and deeper edge tones for a more volumetric appearance.
+- Applied a 54px blur to soften visible gradient centers and transitions. Preserved the existing 36-second seamless drift, dark-mode opacity behavior, and reduced-motion handling.
+- Updated the stylesheet cache key in index.html to style.css?v=20261217-5.
+- Re-fetched style.css and index.html and verified the eight gradient layers, irregular coordinates, blur, preserved drift, and cache key. Browser rendering and GitHub Pages deployment were not visually tested.
