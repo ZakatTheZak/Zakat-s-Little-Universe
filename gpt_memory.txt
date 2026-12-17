@@ -358,3 +358,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the 3-second cycle, scale/opacity timing, icon replacement synchronization, and all other animations.
 - Updated the stylesheet cache key to `style.css?v=20261217-2`.
 - Re-fetched style.css and index.html after the edits; verify the exact keyframes and cache key. Browser rendering and GitHub Pages deployment are not visually tested.
+
+
+[2026-12-17] Separated the starburst gradients from their rotating silhouettes
+- Rebuilt both starburst SVGs so each gradient fills a stationary rectangle clipped by an independently rotating SVG mask; the mask and outline rotate in opposite directions while the gradient coordinate space stays fixed.
+- Kept the existing gradient colors, starburst geometry, rotation directions/speeds, glow, icon animation, and reduced-motion behavior.
+- Updated the stylesheet cache key to `style.css?v=20261217-3`.
+- Re-fetched and verified the changed files and SVG structure. Browser rendering and GitHub Pages deployment are not visually tested.
