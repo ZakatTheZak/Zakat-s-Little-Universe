@@ -455,3 +455,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the orange palette, diffuse gradient-only falloffs (no blur filters), oversized fixed layer, 1200×900px repeating tile, 36-second drift, light/dark opacity, and reduced-motion handling.
 - Updated index.html stylesheet cache key to style.css?v=20261217-16.
 - This isolates gradient layer count as the next performance test; the user's browser test is still required. No hero shapes, word-stream animation, or other page elements were changed.
+
+
+[2026-12-17] Reduced the ambient background layer's oversized extent
+- Changed only the ambient body::before bounds from inset:-900px 0 0 -1200px to inset:-600px 0 0 -800px, reducing the oversized layer by one third on its top/left margins.
+- Adjusted the drift endpoint from translate3d(1200px,900px,0) to translate3d(800px,600px,0) so the moving layer still reaches the viewport edges without exposing gaps.
+- Preserved the three gradient definitions, their colors and 1200×900px tile size, 36-second animation duration, light/dark opacity, and reduced-motion behavior.
+- Updated index.html stylesheet cache key to style.css?v=20261217-17.
+- This is a user-requested performance test; visual appearance and actual stutter level must be checked in the user's browser.
