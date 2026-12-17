@@ -345,3 +345,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Replaced the independent 3-second JavaScript interval with an `animationiteration` listener on the animated image.
 - The next icon is now assigned only when the CSS animation reaches the end of its shrink/fade cycle, avoiding timer drift between CSS startup and JavaScript startup.
 - Re-fetched script.js after the change and verified the animationiteration listener is present and the old setInterval swap is absent. Browser/runtime behavior and GitHub Pages deployment have not been visually tested.
+
+
+[2026-12-17] Kept starburst shape gradients stationary and added staged icon rotation
+- Moved the opposing rotation animations from each complete SVG to its starburst path, leaving the SVG gradient coordinate space stationary while the silhouettes rotate in opposite directions.
+- Updated the activity icon's 3-second keyframes: starts at 90° clockwise, rotates another 80° during the 0.5-second entrance, 20° slowly during the 2-second visible hold, then 80° during the 0.5-second exit (ending at 270°).
+- Preserved the 3-second icon cycle and animationiteration-based image replacement. Updated the stylesheet cache key to `style.css?v=20261217-1`.
+- Re-fetch and verify all changed files after the update; browser rendering and GitHub Pages deployment are not visually tested.
