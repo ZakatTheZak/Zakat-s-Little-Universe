@@ -442,6 +442,7 @@ body::before{
   background-repeat:repeat;
   will-change:transform;
   backface-visibility:hidden;
+  filter:blur(54px);
   animation:orange-ambient-drift 36s linear infinite;
 }
 body.dark::before{opacity:.48}
