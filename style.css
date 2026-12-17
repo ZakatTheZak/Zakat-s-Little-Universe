@@ -435,7 +435,7 @@ body::before{
     radial-gradient(ellipse 52% 43% at 52% 72%,rgba(241,157,100,.23) 0%,rgba(231,143,87,.20) 16%,rgba(218,126,72,.15) 36%,rgba(153,69,38,.085) 58%,rgba(153,69,38,.038) 79%,rgba(153,69,38,.012) 93%,transparent 100%);
   background-size:100% 100%;
   background-repeat:no-repeat;
-  animation:orange-ambient-drift 12s ease-in-out infinite alternate;
+  animation:orange-ambient-drift 12s linear infinite;
 }
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
