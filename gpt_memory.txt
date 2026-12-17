@@ -423,3 +423,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the ambient background test unchanged: body::before remains oversized (inset:-900px 0 0 -1200px), static (animation:none), and blurred by 54px with all eight gradients.
 - Updated the stylesheet cache key to style.css?v=20261217-12.
 - Re-fetched all changed files and verified the SVG inset, ambient inset, animation state, gradient count, and cache key. Browser rendering still requires user-side confirmation.
+
+[2026-12-17] Restored ambient background motion and replaced per-background blur with one fixed viewport overlay
+- Restored the ambient gradient layer's 36-second linear drift while retaining its oversized extent and all eight existing gradients.
+- Removed the blur filter from the moving gradient layer and added one stationary, viewport-sized body::after overlay using backdrop-filter:blur(54px) (plus the WebKit-prefixed property).
+- Layer order: moving gradients at z-index:-2, fixed blur overlay at z-index:-1, with body isolation preserving page content above both layers.
+- Preserved light/dark opacity and reduced-motion handling; the blur overlay itself does not move.
+- Updated the stylesheet cache key after the CSS change. Browser rendering and performance still require user-side testing, especially because backdrop-filter support and cost vary by browser/device.
