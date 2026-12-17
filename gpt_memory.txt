@@ -479,3 +479,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Changed the animation endpoint to translate3d(12%,8%,0), creating a visible diagonal drift across the enlarged layer while retaining continuous movement.
 - Updated index.html stylesheet cache key to style.css?v=20261217-19.
 - Re-fetched changed files and verified the three gradients, no-repeat full-field sizing, animation, enlarged bounds, cache key, and balanced CSS braces. Browser appearance/performance still require user-side testing.
+
+
+[2026-12-17] Repositioned ambient gradients and restored visible back-and-forth drift
+- Corrected the oversized-layer positioning that placed the three gradient centers near/outside the viewport edges: reduced bounds from inset:-50% to inset:-12% and repositioned the gradient centers into the visible central area.
+- Changed the 36-second animation to a smooth alternating drift between translate3d(-4%,-3%,0) and translate3d(4%,3%,0), avoiding a hard reset while keeping the background field larger than the viewport.
+- Preserved the three gradient layers, colors/falloffs, no-repeat full-field sizing, no blur filters, light/dark opacity, and reduced-motion handling.
+- Updated index.html stylesheet cache key to style.css?v=20261217-20.
+- Browser rendering and performance still require user-side testing.
