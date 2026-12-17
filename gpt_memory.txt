@@ -510,3 +510,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the three radial gradient definitions/colors, no blur, layer bounds, light/dark opacity, and reduced-motion handling.
 - Updated index.html stylesheet cache key to style.css?v=20261217-23.
 - CSS values and file structure require re-fetch verification; actual rendering/performance still require user-side testing.
+
+[2026-12-17] Reworked ambient background loop to avoid reverse teleport
+- Replaced percentage-based background sizing/offsets with an explicit viewport-sized repeat tile (`100vw 100vh`).
+- The background now travels diagonally right/down by exactly one full repeat tile over 6 seconds (`0 0` to `-100vw -100vh`), so the repeating texture should line up at the loop boundary instead of jumping back to its prior position.
+- Preserved the three radial gradients, their colors/falloffs, the expanded layer bounds, light/dark opacity, no-blur approach, and reduced-motion behavior.
+- Updated the stylesheet cache key in index.html to `20261217-24`.
+- GitHub source was re-fetched after the CSS update; the tile size, repeat mode, diagonal endpoint, duration, gradient count, and absence of ambient blur were checked. Actual browser rendering and visual continuity still require user testing.
