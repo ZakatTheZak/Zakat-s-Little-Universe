@@ -417,7 +417,7 @@ body.dark .blob-glow{
 }
 
 
-/* Static oversized orange ambient background for layer-size performance test */
+/* Moving orange ambient background with one viewport-wide blur overlay */
 body{
   position:relative;
   isolation:isolate;
@@ -425,7 +425,7 @@ body{
 body::before{
   content:"";
   position:fixed;
-  z-index:-1;
+  z-index:-2;
   inset:-900px 0 0 -1200px;
   pointer-events:none;
   opacity:.88;
@@ -440,8 +440,16 @@ body::before{
     radial-gradient(ellipse 23% 17% at 43% 75%,rgba(255,220,184,.13) 0%,rgba(255,220,184,.06) 46%,transparent 100%);
   background-size:1200px 900px;
   background-repeat:repeat;
-  filter:blur(54px);
-  animation:none;
+  animation:orange-ambient-drift 36s linear infinite;
+}
+body::after{
+  content:"";
+  position:fixed;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  -webkit-backdrop-filter:blur(54px);
+  backdrop-filter:blur(54px);
 }
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
