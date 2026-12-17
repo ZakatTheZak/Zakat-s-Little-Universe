@@ -393,3 +393,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the irregular placement, 36-second seamless drift, light/dark opacity behavior, and reduced-motion handling; left the separate central glow on the hero illustration unchanged.
 - Updated the stylesheet cache key to style.css?v=20261217-7.
 - Re-fetch and verify style.css, index.html, and this memory entry. Actual performance and visual similarity still require checking in the user's browser.
+
+
+[2026-12-17] Restored the ambient background's previous 54px blur
+- Restored `filter:blur(54px)` on the existing animated `body::before` layer, without changing the current eight gradient definitions, colors, positions, dimensions, opacity, or 36-second drift.
+- Updated the stylesheet cache key in index.html to `style.css?v=20261217-8`.
+- Re-fetched style.css and index.html and verified the blur and cache key. Browser rendering and actual performance still require user-side testing.
+- Performance analysis: the filter is applied to a large fixed pseudo-element with an oversized top/left extent and eight layered gradients, while the entire layer is continuously transformed. A 54px blur requires sampling neighboring pixels and can enlarge raster/compositing work; low-end GPUs and browsers may incur costly texture allocation, upload, or rerasterization. The 36-second animation itself is not a five-second timer; periodic stutter may instead come from browser/GPU memory pressure, layer recreation, or unrelated page animations. This is a plausible explanation, not a confirmed diagnosis without profiling on the affected browser/device.
