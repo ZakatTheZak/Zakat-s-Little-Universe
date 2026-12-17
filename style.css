@@ -417,7 +417,7 @@ body.dark .blob-glow{
 }
 
 
-/* Seamless orange ambient drift with gradient-softened edges (no filter blur) */
+/* Static viewport-sized orange ambient background for performance testing */
 body{
   position:relative;
   isolation:isolate;
@@ -426,7 +426,7 @@ body::before{
   content:"";
   position:fixed;
   z-index:-1;
-  inset:-900px 0 0 -1200px;
+  inset:0;
   pointer-events:none;
   opacity:.88;
   background-image:
@@ -440,10 +440,8 @@ body::before{
     radial-gradient(ellipse 23% 17% at 43% 75%,rgba(255,220,184,.13) 0%,rgba(255,220,184,.06) 46%,transparent 100%);
   background-size:1200px 900px;
   background-repeat:repeat;
-  will-change:transform;
-  backface-visibility:hidden;
   filter:blur(54px);
-  animation:orange-ambient-drift 36s linear infinite;
+  animation:none;
 }
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
