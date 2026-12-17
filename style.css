@@ -345,7 +345,7 @@ body.dark .showcase-arrow{border-color:rgba(255,235,216,.18);color:#f4dfcb}
 }
 .blob-surface{
   position:absolute;
-  inset:0;
+  inset:-900px 0 0 -1200px;
   width:100%;height:100%;
   overflow:visible;
   filter:drop-shadow(0 18px 24px rgba(155,75,34,.18));
@@ -417,7 +417,7 @@ body.dark .blob-glow{
 }
 
 
-/* Static viewport-sized orange ambient background for performance testing */
+/* Static oversized orange ambient background for layer-size performance test */
 body{
   position:relative;
   isolation:isolate;
