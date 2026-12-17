@@ -525,3 +525,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the same three gradient definitions, colors/falloffs, opacity values, no-blur setup, and all unrelated site elements unchanged.
 - Updated index.html stylesheet cache key to `20261217-25`.
 - Source verification confirms transform moves positive X/Y, tile and travel distances match, gradient count remains three, and ambient animation no longer animates background-position. Actual browser smoothness and visual continuity still need user testing.
+
+
+[2026-12-17] Anchored the ambient background to the viewport and made it stationary
+- Changed only the ambient body::before layer in style.css: fixed it to inset:0, sized the gradient field to the viewport, disabled repeating and all movement/transform animation.
+- Preserved the three radial gradients, their colors/falloffs, light/dark opacity, and no-blur approach. The background should now remain in the same screen position while the page content scrolls.
+- Updated index.html stylesheet cache key to style.css?v=20261217-26.
+- Re-fetch and verify style.css, index.html, and this memory entry. Actual scroll behavior still requires testing in the user's browser.
