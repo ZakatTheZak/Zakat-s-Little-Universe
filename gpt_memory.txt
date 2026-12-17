@@ -495,3 +495,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved three gradients, their colors/falloffs, inset:-12%, no-repeat sizing, no blur filters, light/dark opacity, and reduced-motion handling.
 - Updated index.html stylesheet cache key to style.css?v=20261217-21.
 - Browser appearance and performance still require user-side testing.
+
+
+[2026-12-17] Set ambient background drift direction to right and down
+- Changed the ambient background animation from eased back-and-forth movement to a steady linear diagonal drift from the upper-left offset toward the lower-right offset (translate3d(-7%,-5%,0) to translate3d(7%,5%,0)).
+- Kept the 12-second duration, three gradients, colors/falloffs, layer bounds, no-repeat sizing, no blur, theme opacity, and reduced-motion behavior.
+- Updated index.html stylesheet cache key to style.css?v=20261217-22.
+- Browser rendering and motion behavior still require user-side testing.
