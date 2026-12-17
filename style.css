@@ -428,11 +428,17 @@ body::before{
   z-index:-1;
   inset:-900px 0 0 -1200px;
   pointer-events:none;
-  opacity:.92;
+  opacity:.88;
+  filter:blur(54px);
   background-image:
-    radial-gradient(ellipse 22% 22% at 24% 30%,rgba(244,151,83,.72) 0%,rgba(244,151,83,.30) 42%,transparent 100%),
-    radial-gradient(ellipse 20% 20% at 76% 68%,rgba(231,116,54,.68) 0%,rgba(231,116,54,.28) 44%,transparent 100%),
-    radial-gradient(ellipse 18% 18% at 52% 28%,rgba(255,194,130,.64) 0%,rgba(255,194,130,.26) 42%,transparent 100%);
+    radial-gradient(ellipse 31% 25% at 13% 17%,rgba(244,151,83,.38) 0%,rgba(244,151,83,.25) 38%,rgba(179,83,43,.13) 70%,transparent 100%),
+    radial-gradient(ellipse 25% 34% at 83% 29%,rgba(231,116,54,.34) 0%,rgba(231,116,54,.23) 42%,rgba(160,67,35,.12) 72%,transparent 100%),
+    radial-gradient(ellipse 23% 28% at 37% 81%,rgba(255,194,130,.34) 0%,rgba(235,151,91,.22) 43%,rgba(166,83,47,.11) 73%,transparent 100%),
+    radial-gradient(ellipse 35% 22% at 71% 88%,rgba(224,126,69,.31) 0%,rgba(204,104,55,.2) 45%,rgba(147,63,35,.1) 74%,transparent 100%),
+    radial-gradient(ellipse 19% 31% at 56% 53%,rgba(247,174,112,.3) 0%,rgba(219,126,70,.19) 46%,rgba(153,69,38,.1) 75%,transparent 100%),
+    radial-gradient(ellipse 14% 12% at 19% 23%,rgba(255,224,190,.2),transparent 100%),
+    radial-gradient(ellipse 13% 16% at 79% 36%,rgba(255,210,166,.16),transparent 100%),
+    radial-gradient(ellipse 17% 11% at 43% 75%,rgba(255,220,184,.17),transparent 100%);
   background-size:1200px 900px;
   background-repeat:repeat;
   animation:orange-ambient-drift 36s linear infinite;
