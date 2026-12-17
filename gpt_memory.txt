@@ -386,3 +386,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added explicit transform-layer hints (`will-change: transform` and `backface-visibility: hidden`) to the animated ambient pseudo-element, aiming to avoid repeated rasterization during its transform animation without changing the rendered design.
 - Updated the stylesheet cache key to `style.css?v=20261217-6`.
 - Re-fetch and verify style.css, index.html, and this memory entry after the changes. Actual stutter reduction and visual equivalence still require testing in the user's browser/device; the hints may not help on every GPU/browser.
+
+[2026-12-17] Removed the ambient background blur and recreated its softness with gradients
+- Removed the 54px CSS blur from the large animated ambient background layer.
+- Reworked the eight radial gradients with broader ellipses and additional low-opacity transition stops so their edges fade smoothly without a filter.
+- Preserved the irregular placement, 36-second seamless drift, light/dark opacity behavior, and reduced-motion handling; left the separate central glow on the hero illustration unchanged.
+- Updated the stylesheet cache key to style.css?v=20261217-7.
+- Re-fetch and verify style.css, index.html, and this memory entry. Actual performance and visual similarity still require checking in the user's browser.
