@@ -379,3 +379,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Applied a 54px blur to soften visible gradient centers and transitions. Preserved the existing 36-second seamless drift, dark-mode opacity behavior, and reduced-motion handling.
 - Updated the stylesheet cache key in index.html to style.css?v=20261217-5.
 - Re-fetched style.css and index.html and verified the eight gradient layers, irregular coordinates, blur, preserved drift, and cache key. Browser rendering and GitHub Pages deployment were not visually tested.
+
+
+[2026-12-17] Reduced ambient background animation compositing overhead
+- Kept all eight radial gradients, their colors and positions, the 54px blur, opacity, repeating tile dimensions, and the 36-second diagonal drift unchanged.
+- Added explicit transform-layer hints (`will-change: transform` and `backface-visibility: hidden`) to the animated ambient pseudo-element, aiming to avoid repeated rasterization during its transform animation without changing the rendered design.
+- Updated the stylesheet cache key to `style.css?v=20261217-6`.
+- Re-fetch and verify style.css, index.html, and this memory entry after the changes. Actual stutter reduction and visual equivalence still require testing in the user's browser/device; the hints may not help on every GPU/browser.
