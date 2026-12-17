@@ -441,3 +441,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Browser rendering and performance must be checked by the user on the target device.
 
 - Updated index.html stylesheet cache key to style.css?v=20261217-14 for the test build.
+
+[2026-12-17] Recreated the ambient background's soft blur appearance with gradients only
+- Reworked the eight radial gradients in the moving body::before background: enlarged their spread and added gradual multi-stop opacity/color falloffs to create a softer, more diffuse appearance without CSS blur filters.
+- Kept the eight-layer count, overall orange palette, gradient positions, background dimensions, 36-second drift, dark-mode opacity, and reduced-motion behavior.
+- The shared viewport backdrop-filter remains disabled from the previous performance test. No background filter is used in this ambient block.
+- Updated index.html to style.css?v=20261217-15.
+- Browser appearance and performance remain to be tested by the user.
