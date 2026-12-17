@@ -365,3 +365,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the existing gradient colors, starburst geometry, rotation directions/speeds, glow, icon animation, and reduced-motion behavior.
 - Updated the stylesheet cache key to `style.css?v=20261217-3`.
 - Re-fetched and verified the changed files and SVG structure. Browser rendering and GitHub Pages deployment are not visually tested.
+
+
+[2026-12-17] Increased contrast of the stationary starburst gradients
+- Strengthened the light and dark endpoints of both SVG gradients while keeping their middle orange stops unchanged, increasing visible tonal contrast without changing the stationary-gradient / rotating-mask structure.
+- Large shape: light stop changed from #ffd9b8 to #ffe8d5 and dark stop from #d97943 to #bd572c. Small shape: light stop changed from #ffe4ca to #fff0df and dark stop from #c96b3d to #ad4f2b.
+- Preserved both masks, silhouettes, rotation animations, glow, icon behavior, and layout. Updated the stylesheet cache key to style.css?v=20261217-4.
+- Re-fetched index.html and verified both updated gradients, both stationary masked rectangles, both masks, and the cache key. Browser rendering and GitHub Pages deployment were not visually tested.
