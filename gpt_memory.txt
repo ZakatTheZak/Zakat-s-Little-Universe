@@ -448,3 +448,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - The shared viewport backdrop-filter remains disabled from the previous performance test. No background filter is used in this ambient block.
 - Updated index.html to style.css?v=20261217-15.
 - Browser appearance and performance remain to be tested by the user.
+
+
+[2026-12-17] Reduced ambient background gradients from eight to three for performance testing
+- Replaced the eight-layer ambient background with three broader radial gradients: upper-left, upper-right, and a merged lower area.
+- Preserved the orange palette, diffuse gradient-only falloffs (no blur filters), oversized fixed layer, 1200×900px repeating tile, 36-second drift, light/dark opacity, and reduced-motion handling.
+- Updated index.html stylesheet cache key to style.css?v=20261217-16.
+- This isolates gradient layer count as the next performance test; the user's browser test is still required. No hero shapes, word-stream animation, or other page elements were changed.
