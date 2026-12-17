@@ -393,9 +393,9 @@ body.dark .showcase-arrow{border-color:rgba(255,235,216,.18);color:#f4dfcb}
 }
 @keyframes activity-icon-cycle{
   0%{transform:rotate(90deg) scale(.12);opacity:0;animation-timing-function:ease}
-  16.67%{transform:rotate(170deg) scale(1);opacity:1}
-  83.33%{transform:rotate(190deg) scale(1);opacity:1;animation-timing-function:ease}
-  100%{transform:rotate(270deg) scale(.12);opacity:0}
+  16.67%{transform:rotate(10deg) scale(1);opacity:1}
+  83.33%{transform:rotate(-10deg) scale(1);opacity:1;animation-timing-function:ease}
+  100%{transform:rotate(-90deg) scale(.12);opacity:0}
 }
 body.dark .blob-surface path{filter:brightness(.78) saturate(.9)}
 body.dark .blob-glow{
