@@ -502,3 +502,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the 12-second duration, three gradients, colors/falloffs, layer bounds, no-repeat sizing, no blur, theme opacity, and reduced-motion behavior.
 - Updated index.html stylesheet cache key to style.css?v=20261217-22.
 - Browser rendering and motion behavior still require user-side testing.
+
+
+[2026-12-17] Made ambient gradient movement seamless and faster
+- Replaced the finite transform sweep (which visibly snapped back at the end) with a repeating gradient field whose background-position advances by exactly one full repeat tile, so the loop returns to an identical visual phase without reversing direction.
+- Changed the gradient tile to 200% × 200%, enabled repeat, and set continuous linear right/down movement over 6 seconds.
+- Preserved the three radial gradient definitions/colors, no blur, layer bounds, light/dark opacity, and reduced-motion handling.
+- Updated index.html stylesheet cache key to style.css?v=20261217-23.
+- CSS values and file structure require re-fetch verification; actual rendering/performance still require user-side testing.
