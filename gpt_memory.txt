@@ -487,3 +487,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the three gradient layers, colors/falloffs, no-repeat full-field sizing, no blur filters, light/dark opacity, and reduced-motion handling.
 - Updated index.html stylesheet cache key to style.css?v=20261217-20.
 - Browser rendering and performance still require user-side testing.
+
+
+[2026-12-17] Increased ambient background movement speed and travel distance
+- Increased the alternating ambient drift from 36 seconds per direction to 12 seconds per direction.
+- Increased the movement range from ±4% horizontal / ±3% vertical to ±7% horizontal / ±5% vertical so the gradient motion is easier to notice.
+- Preserved three gradients, their colors/falloffs, inset:-12%, no-repeat sizing, no blur filters, light/dark opacity, and reduced-motion handling.
+- Updated index.html stylesheet cache key to style.css?v=20261217-21.
+- Browser appearance and performance still require user-side testing.
