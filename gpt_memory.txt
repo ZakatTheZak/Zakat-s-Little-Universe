@@ -400,3 +400,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Updated the stylesheet cache key in index.html to `style.css?v=20261217-8`.
 - Re-fetched style.css and index.html and verified the blur and cache key. Browser rendering and actual performance still require user-side testing.
 - Performance analysis: the filter is applied to a large fixed pseudo-element with an oversized top/left extent and eight layered gradients, while the entire layer is continuously transformed. A 54px blur requires sampling neighboring pixels and can enlarge raster/compositing work; low-end GPUs and browsers may incur costly texture allocation, upload, or rerasterization. The 36-second animation itself is not a five-second timer; periodic stutter may instead come from browser/GPU memory pressure, layer recreation, or unrelated page animations. This is a plausible explanation, not a confirmed diagnosis without profiling on the affected browser/device.
+
+
+[2026-12-17] Temporarily disabled ambient background movement and constrained it to the viewport for performance testing
+- Changed only body::before in style.css: constrained the fixed background layer to inset:0, disabled its 36-second drift, and removed transform-layer hints that are no longer needed while static.
+- Preserved all eight radial gradients, their colors and positions, the 1200×900px repeating tile, blur(54px), light/dark opacity, and the existing drift keyframes for easy restoration.
+- Updated the stylesheet cache key to style.css?v=20261217-9.
+- This is a temporary diagnostic state; restore the previous oversized layer and 36-second animation after the user's test. Source files must be re-fetched and checked after the edits. Actual visual equivalence and performance require user-side testing.
