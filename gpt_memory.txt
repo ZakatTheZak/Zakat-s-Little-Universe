@@ -414,3 +414,5 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved all eight gradients, colors, positions, 1200×900px repeating tile, blur(54px), and light/dark opacity. The 36-second keyframes remain available but are not running.
 - Updated the stylesheet cache key to style.css?v=20261217-10.
 - User previously confirmed the viewport-sized static version stopped stuttering. This second test isolates layer extent while movement remains disabled; actual result awaits user testing. Restore or proceed based on the user's report.
+
+- Correction during post-edit verification: the first inset replacement matched an earlier unrelated CSS declaration, so the ambient block remained viewport-sized in that commit. Corrected the replacement by targeting the ambient block explicitly; this commit sets its inset to -900px 0 0 -1200px. Re-fetched and verified the exact block and cache key. No visual or runtime test performed by the assistant.
