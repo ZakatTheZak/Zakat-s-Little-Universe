@@ -442,15 +442,6 @@ body::before{
   background-repeat:repeat;
   animation:orange-ambient-drift 36s linear infinite;
 }
-body::after{
-  content:"";
-  position:fixed;
-  z-index:-1;
-  inset:0;
-  pointer-events:none;
-  -webkit-backdrop-filter:blur(54px);
-  backdrop-filter:blur(54px);
-}
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
   from{transform:translate3d(0,0,0)}
