@@ -417,7 +417,7 @@ body.dark .blob-glow{
 }
 
 
-/* Soft orange ambient background built entirely from three layered gradients; no blur filters */
+/* Soft orange ambient background built from three repeating gradients; move on the compositor */
 body{
   position:relative;
   isolation:isolate;
@@ -426,7 +426,7 @@ body::before{
   content:"";
   position:fixed;
   z-index:-2;
-  inset:-12%;
+  inset:-100%;
   pointer-events:none;
   opacity:.88;
   background-image:
@@ -436,14 +436,15 @@ body::before{
   background-size:100vw 100vh;
   background-repeat:repeat;
   animation:orange-ambient-drift 6s linear infinite;
+  will-change:transform;
 }
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
-  from{background-position:0 0}
-  to{background-position:-100vw -100vh}
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(100vw,100vh,0)}
 }
 /* Keep the old stationary halo behind the rotating shapes removed. */
 .hero-art:before{display:none}
 @media(prefers-reduced-motion:reduce){
-  body::before{animation:none}
+  body::before{animation:none;will-change:auto}
 }
