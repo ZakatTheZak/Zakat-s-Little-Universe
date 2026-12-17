@@ -426,21 +426,21 @@ body::before{
   content:"";
   position:fixed;
   z-index:-2;
-  inset:-50%;
+  inset:-12%;
   pointer-events:none;
   opacity:.88;
   background-image:
-    radial-gradient(ellipse 46% 40% at 13% 17%,rgba(244,151,83,.25) 0%,rgba(244,151,83,.23) 14%,rgba(225,125,68,.18) 32%,rgba(179,83,43,.11) 54%,rgba(179,83,43,.055) 73%,rgba(179,83,43,.018) 90%,transparent 100%),
-    radial-gradient(ellipse 42% 49% at 83% 29%,rgba(231,116,54,.23) 0%,rgba(231,116,54,.21) 15%,rgba(202,91,48,.16) 34%,rgba(160,67,35,.10) 56%,rgba(160,67,35,.045) 76%,rgba(160,67,35,.015) 91%,transparent 100%),
-    radial-gradient(ellipse 52% 43% at 55% 84%,rgba(241,157,100,.23) 0%,rgba(231,143,87,.20) 16%,rgba(218,126,72,.15) 36%,rgba(153,69,38,.085) 58%,rgba(153,69,38,.038) 79%,rgba(153,69,38,.012) 93%,transparent 100%);
+    radial-gradient(ellipse 46% 40% at 30% 28%,rgba(244,151,83,.25) 0%,rgba(244,151,83,.23) 14%,rgba(225,125,68,.18) 32%,rgba(179,83,43,.11) 54%,rgba(179,83,43,.055) 73%,rgba(179,83,43,.018) 90%,transparent 100%),
+    radial-gradient(ellipse 42% 49% at 72% 34%,rgba(231,116,54,.23) 0%,rgba(231,116,54,.21) 15%,rgba(202,91,48,.16) 34%,rgba(160,67,35,.10) 56%,rgba(160,67,35,.045) 76%,rgba(160,67,35,.015) 91%,transparent 100%),
+    radial-gradient(ellipse 52% 43% at 52% 72%,rgba(241,157,100,.23) 0%,rgba(231,143,87,.20) 16%,rgba(218,126,72,.15) 36%,rgba(153,69,38,.085) 58%,rgba(153,69,38,.038) 79%,rgba(153,69,38,.012) 93%,transparent 100%);
   background-size:100% 100%;
   background-repeat:no-repeat;
-  animation:orange-ambient-drift 36s linear infinite;
+  animation:orange-ambient-drift 36s ease-in-out infinite alternate;
 }
 body.dark::before{opacity:.48}
 @keyframes orange-ambient-drift{
-  from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(12%,8%,0)}
+  from{transform:translate3d(-4%,-3%,0)}
+  to{transform:translate3d(4%,3%,0)}
 }
 /* Keep the old stationary halo behind the rotating shapes removed. */
 .hero-art:before{display:none}
