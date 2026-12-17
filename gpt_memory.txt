@@ -532,3 +532,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the three radial gradients, their colors/falloffs, light/dark opacity, and no-blur approach. The background should now remain in the same screen position while the page content scrolls.
 - Updated index.html stylesheet cache key to style.css?v=20261217-26.
 - Re-fetch and verify style.css, index.html, and this memory entry. Actual scroll behavior still requires testing in the user's browser.
+
+
+[2026-12-17] Made ambient background gradients perfectly circular
+- Changed only the three ambient background gradients in style.css from independently sized ellipses to circular radial gradients.
+- Kept their center positions, color stops, opacity, fixed viewport anchoring, static behavior, and three-gradient count unchanged. The gradient silhouettes no longer stretch with the screen's aspect ratio.
+- Updated the stylesheet cache key in index.html so browsers request the revised CSS.
+- Browser rendering has not yet been visually tested.
