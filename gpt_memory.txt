@@ -439,3 +439,5 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the oversized ambient layer, all eight gradients, 36-second background drift, light/dark opacity, and reduced-motion behavior unchanged.
 - This test isolates the cost of the shared screen-wide blur while background movement remains active. Restore the overlay only if the user requests it or the test outcome calls for it.
 - Browser rendering and performance must be checked by the user on the target device.
+
+- Updated index.html stylesheet cache key to style.css?v=20261217-14 for the test build.
