@@ -416,3 +416,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - User previously confirmed the viewport-sized static version stopped stuttering. This second test isolates layer extent while movement remains disabled; actual result awaits user testing. Restore or proceed based on the user's report.
 
 - Correction during post-edit verification: the first inset replacement matched an earlier unrelated CSS declaration, so the ambient block remained viewport-sized in that commit. Corrected the replacement by targeting the ambient block explicitly; this commit sets its inset to -900px 0 0 -1200px. Re-fetched and verified the exact block and cache key. No visual or runtime test performed by the assistant.
+
+
+[2026-12-17] Restored the missing hero starburst circles after the background-size test
+- Fixed an unintended collateral edit in the first .blob-surface rule: restored its inset from -900px 0 0 -1200px to inset:0, so both SVG surfaces remain aligned inside their starburst elements.
+- Kept the ambient background test unchanged: body::before remains oversized (inset:-900px 0 0 -1200px), static (animation:none), and blurred by 54px with all eight gradients.
+- Updated the stylesheet cache key to style.css?v=20261217-12.
+- Re-fetched all changed files and verified the SVG inset, ambient inset, animation state, gradient count, and cache key. Browser rendering still requires user-side confirmation.
