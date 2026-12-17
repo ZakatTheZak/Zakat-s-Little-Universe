@@ -407,3 +407,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved all eight radial gradients, their colors and positions, the 1200×900px repeating tile, blur(54px), light/dark opacity, and the existing drift keyframes for easy restoration.
 - Updated the stylesheet cache key to style.css?v=20261217-9.
 - This is a temporary diagnostic state; restore the previous oversized layer and 36-second animation after the user's test. Source files must be re-fetched and checked after the edits. Actual visual equivalence and performance require user-side testing.
+
+
+[2026-12-17] Expanded the static ambient layer for the second performance test
+- Changed only the body::before extent in style.css from inset:0 to the previous oversized inset:-900px 0 0 -1200px, leaving the layer stationary with animation:none.
+- Preserved all eight gradients, colors, positions, 1200×900px repeating tile, blur(54px), and light/dark opacity. The 36-second keyframes remain available but are not running.
+- Updated the stylesheet cache key to style.css?v=20261217-10.
+- User previously confirmed the viewport-sized static version stopped stuttering. This second test isolates layer extent while movement remains disabled; actual result awaits user testing. Restore or proceed based on the user's report.
