@@ -578,3 +578,8 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added a short rotating sequence of welcome phrases: the cursor blinks alone for two seconds, text types character-by-character, remains visible for five seconds, then erases with a deliberate first-character pause followed by rapid deletion.
 - Cursor and prompt use the active light/dark theme colors with a restrained orange accent. Added a reduced-motion fallback that displays the first phrase without typing animation.
 - Updated CSS and JS cache keys. Re-fetched all four files and verified the requested markup, styles, phrase sequence, timing, reduced-motion fallback, and saved memory entry. Browser rendering and live GitHub Pages behavior were not directly tested.
+
+
+[2026-12-18] Corrected stylesheet cache key for terminal line update
+- Updated index.html to reference style.css?v=20261218-3 so the browser requests the new terminal-line styles.
+- Re-fetched index.html and gpt_memory.txt before the edit; the index.html cache-key change was committed. Follow-up fetch verification is recorded after the update.
