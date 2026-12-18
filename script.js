@@ -81,3 +81,30 @@ if(activityImages.length){
   // Change the image only after the CSS animation has completed its exit.
   activityImages[0].addEventListener("animationiteration",changeActivityIcon);
 }
+
+
+// Rotate the highlighted word in the hero headline.
+const rotatingWord=document.getElementById("rotatingWord");
+if(rotatingWord&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  const rotatingWords=["good","great","bold","cool","big","fresh"];
+  let rotatingIndex=0;
+  const rotateHeroWord=()=>{
+    rotatingWord.classList.add("is-leaving");
+    window.setTimeout(()=>{
+      rotatingIndex=(rotatingIndex+1)%rotatingWords.length;
+      rotatingWord.textContent=rotatingWords[rotatingIndex];
+      rotatingWord.classList.remove("is-leaving");
+      rotatingWord.classList.add("is-entering");
+      requestAnimationFrame(()=>requestAnimationFrame(()=>{
+        rotatingWord.classList.remove("is-entering");
+      }));
+    },650);
+  };
+  const scheduleHeroWord=()=>{
+    window.setTimeout(()=>{
+      rotateHeroWord();
+      scheduleHeroWord();
+    },2650);
+  };
+  scheduleHeroWord();
+}
