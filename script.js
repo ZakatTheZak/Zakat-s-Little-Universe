@@ -83,28 +83,36 @@ if(activityImages.length){
 }
 
 
-// Rotate the highlighted word in the hero headline.
+// Rotate the highlighted word; let the following word track its measured width.
 const rotatingWord=document.getElementById("rotatingWord");
-if(rotatingWord&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+const rotatingWindow=rotatingWord?.parentElement;
+if(rotatingWord&&rotatingWindow){
   const rotatingWords=["good","great","bold","cool","big","fresh"];
   let rotatingIndex=0;
-  const rotateHeroWord=()=>{
-    rotatingWord.classList.add("is-leaving");
-    window.setTimeout(()=>{
-      rotatingIndex=(rotatingIndex+1)%rotatingWords.length;
-      rotatingWord.textContent=rotatingWords[rotatingIndex];
-      rotatingWord.classList.remove("is-leaving");
-      rotatingWord.classList.add("is-entering");
-      requestAnimationFrame(()=>requestAnimationFrame(()=>{
-        rotatingWord.classList.remove("is-entering");
-      }));
-    },650);
+  const setWordWidth=()=>{
+    rotatingWindow.style.width=rotatingWord.scrollWidth+"px";
   };
-  const scheduleHeroWord=()=>{
-    window.setTimeout(()=>{
-      rotateHeroWord();
-      scheduleHeroWord();
-    },2650);
-  };
-  scheduleHeroWord();
+  setWordWidth();
+  if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    const rotateHeroWord=()=>{
+      rotatingWord.classList.add("is-leaving");
+      window.setTimeout(()=>{
+        rotatingIndex=(rotatingIndex+1)%rotatingWords.length;
+        rotatingWord.textContent=rotatingWords[rotatingIndex];
+        setWordWidth();
+        rotatingWord.classList.remove("is-leaving");
+        rotatingWord.classList.add("is-entering");
+        requestAnimationFrame(()=>requestAnimationFrame(()=>{
+          rotatingWord.classList.remove("is-entering");
+        }));
+      },650);
+    };
+    const scheduleHeroWord=()=>{
+      window.setTimeout(()=>{
+        rotateHeroWord();
+        scheduleHeroWord();
+      },2650);
+    };
+    scheduleHeroWord();
+  }
 }
