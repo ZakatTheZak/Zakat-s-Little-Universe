@@ -35,6 +35,7 @@
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Warm orange color theme */
+.ambient-one{background:radial-gradient(circle,rgba(244,193,151,.48),transparent 68%)}
 .brand-mark{box-shadow:0 5px 12px rgba(177,105,54,.24)}
 .ambient-one{opacity:.25}
 .main-nav{background:rgba(58,40,29,.78)}
@@ -414,7 +415,7 @@
   83.33%{transform:rotate(-10deg) scale(1);opacity:1;animation-timing-function:ease}
   100%{transform:rotate(-90deg) scale(.12);opacity:0}
 }
-.blob-surface{filter:brightness(.78) saturate(.9)}
+.blob-surface,.blob-small .blob-surface{filter:brightness(.78) saturate(.9)}
 .blob-glow{
   background:rgba(255,244,232,.23);
   box-shadow:0 0 48px 24px rgba(255,231,209,.1);
