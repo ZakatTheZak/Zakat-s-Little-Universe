@@ -116,3 +116,44 @@ if(rotatingWord&&rotatingWindow){
     scheduleHeroWord();
   }
 }
+
+// Type and erase short welcome messages in the hero terminal line.
+const terminalOutput=document.getElementById("terminalOutput");
+if(terminalOutput){
+  const terminalMessages=[
+    "have a nice day",
+    "welcome back",
+    "enjoy your stay",
+    "stay curious",
+    "make something cool"
+  ];
+  const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reducedMotion){
+    terminalOutput.textContent=terminalMessages[0];
+  }else{
+    const typeTerminalMessages=async()=>{
+      await wait(2000);
+      let messageIndex=0;
+      while(true){
+        const message=terminalMessages[messageIndex];
+        for(let i=1;i<=message.length;i++){
+          terminalOutput.textContent=message.slice(0,i);
+          await wait(92);
+        }
+        await wait(5000);
+        if(message.length){
+          terminalOutput.textContent=message.slice(0,-1);
+          await wait(500);
+          for(let i=message.length-2;i>=0;i--){
+            terminalOutput.textContent=message.slice(0,i);
+            await wait(48);
+          }
+        }
+        await wait(700);
+        messageIndex=(messageIndex+1)%terminalMessages.length;
+      }
+    };
+    typeTerminalMessages();
+  }
+}
