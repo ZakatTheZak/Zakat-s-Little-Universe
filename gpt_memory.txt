@@ -562,3 +562,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - The word remains inside a clipped fixed-width window: it holds for about two seconds, exits downward, and the next word enters from above. Reduced-motion preferences disable the rotation.
 - Updated stylesheet and script cache keys to 20261218-1. No other page copy, illustration, background, navigation, or layout was intentionally changed.
 - Source files were re-fetched after edits and require post-update verification; browser rendering and animation timing still need user-side testing.
+
+
+[2026-12-18] Tightened and corrected the rotating hero headline spacing
+- Changed the second headline line to an inline-flex layout so the word “projects.” follows the rotating descriptor instead of sitting after a fixed-width empty slot.
+- The JavaScript measures each descriptor and animates the word window width, so “projects.” shifts smoothly according to the current word length.
+- Increased the clipping window height and added bottom breathing room; the outgoing word now travels farther down, reducing the chance of clipping descenders such as “g”.
+- Preserved the word sequence, colors, first headline line, and reduced-motion behavior. Updated both CSS and JS cache keys.
+- Re-fetched all changed files after committing and checked the expected CSS/JS/HTML structures and cache keys. Browser rendering and live GitHub Pages behavior were not directly tested.
