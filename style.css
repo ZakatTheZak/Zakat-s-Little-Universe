@@ -26,9 +26,8 @@
   width:2px;
   height:1.05em;
   margin-left:3px;
-  border-radius:2px;
   vertical-align:middle;
-  background:linear-gradient(180deg,var(--text) 0%,#df9560 100%);
+  background:var(--blue-deep);
   animation:terminal-cursor-blink 1s steps(2,start) infinite;
 }
 @keyframes terminal-cursor-blink{
