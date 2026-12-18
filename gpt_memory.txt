@@ -597,3 +597,12 @@ No source code is stored in this memory file; implementation lives in the files 
 - Removed fixed dimensions and background styling from .terminal-cursor; the character now inherits the terminal text font and uses the same solid orange theme accent, with the existing blink animation and spacing preserved.
 - Updated the stylesheet cache key to style.css?v=20261218-5.
 - Re-fetched all changed files and verified the literal cursor character, text-based styling, blink animation, cache key, and memory entry. Browser appearance was not directly tested.
+
+
+[2026-12-18] Removed the light theme and theme switcher
+- Removed the theme-toggle button from index.html and updated the browser theme-color to the existing dark background.
+- Promoted the existing warm dark palette to the only :root palette; removed the light palette and obsolete alternate blue dark-theme block.
+- Converted the retained dark-theme styling into the default styling and removed the theme-toggle/localStorage logic from script.js.
+- Removed CSS used only by the theme-toggle button; preserved the GitHub link, navigation, page content, and existing dark appearance rules.
+- Updated stylesheet and script cache keys in index.html.
+- Next: verify the changed files from GitHub and check that no theme-toggle, light-theme, or body.dark switching references remain.
