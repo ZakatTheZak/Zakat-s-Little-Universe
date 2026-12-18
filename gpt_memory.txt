@@ -590,3 +590,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept its width, height, spacing, blink animation, terminal text, timing, and layout unchanged.
 - Updated index.html stylesheet cache key to style.css?v=20261218-4.
 - Re-fetched the changed files after committing and verified the cursor rule, cache key, and memory entry. Browser appearance and live GitHub Pages behavior were not directly tested.
+
+
+[2026-12-18] Replaced the drawn terminal cursor with a text character
+- Changed the terminal cursor markup in index.html to contain the ordinary vertical bar character (|), rather than rendering an empty CSS-drawn rectangle.
+- Removed fixed dimensions and background styling from .terminal-cursor; the character now inherits the terminal text font and uses the same solid orange theme accent, with the existing blink animation and spacing preserved.
+- Updated the stylesheet cache key to style.css?v=20261218-5.
+- Re-fetched all changed files and verified the literal cursor character, text-based styling, blink animation, cache key, and memory entry. Browser appearance was not directly tested.
