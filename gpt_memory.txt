@@ -553,3 +553,12 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the existing gradient colors, stops, positions, light/dark opacity, and no-blur rendering. No other visual elements or animations were changed.
 - Updated index.html stylesheet cache key to style.css?v=20261217-29.
 - Source files were re-fetched after the edits; browser appearance and performance still require user testing.
+
+
+[2026-12-18] Renamed the site and refreshed the homepage headline
+- Changed the header brand label and browser tab title from “Zakat's Little Universe” to “Zakat Workshop”; preserved the avatar, header layout, navigation, and theme controls.
+- Replaced the hero headline with “Good place for” on the first line and a second line containing a rotating descriptor followed by “projects.” The initial word is “good”; the sequence cycles through good, great, bold, cool, big, and fresh.
+- Styled only the rotating word with a subtle orange accent; the rest of the headline uses the existing main text color.
+- The word remains inside a clipped fixed-width window: it holds for about two seconds, exits downward, and the next word enters from above. Reduced-motion preferences disable the rotation.
+- Updated stylesheet and script cache keys to 20261218-1. No other page copy, illustration, background, navigation, or layout was intentionally changed.
+- Source files were re-fetched after edits and require post-update verification; browser rendering and animation timing still need user-side testing.
