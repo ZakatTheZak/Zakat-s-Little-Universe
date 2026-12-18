@@ -583,3 +583,10 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-18] Corrected stylesheet cache key for terminal line update
 - Updated index.html to reference style.css?v=20261218-3 so the browser requests the new terminal-line styles.
 - Re-fetched index.html and gpt_memory.txt before the edit; the index.html cache-key change was committed. Follow-up fetch verification is recorded after the update.
+
+
+[2026-12-18] Simplified the terminal typing cursor
+- Changed only the terminal cursor styling in style.css: removed its rounded corners and gradient, replacing them with a solid orange theme accent matching the terminal prompt color.
+- Kept its width, height, spacing, blink animation, terminal text, timing, and layout unchanged.
+- Updated index.html stylesheet cache key to style.css?v=20261218-4.
+- Re-fetched the changed files after committing and verified the cursor rule, cache key, and memory entry. Browser appearance and live GitHub Pages behavior were not directly tested.
