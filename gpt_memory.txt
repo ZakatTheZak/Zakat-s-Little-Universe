@@ -570,3 +570,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Increased the clipping window height and added bottom breathing room; the outgoing word now travels farther down, reducing the chance of clipping descenders such as “g”.
 - Preserved the word sequence, colors, first headline line, and reduced-motion behavior. Updated both CSS and JS cache keys.
 - Re-fetched all changed files after committing and checked the expected CSS/JS/HTML structures and cache keys. Browser rendering and live GitHub Pages behavior were not directly tested.
+
+
+[2026-12-18] Replaced hero eyebrow and footnote with an animated terminal welcome line
+- Removed the “A PERSONAL CORNER OF THE INTERNET” eyebrow and its status dot without changing hero positioning.
+- Replaced the lower sparkle and static tagline with a compact terminal prompt (>_), typed-message area, and rounded blinking cursor.
+- Added a short rotating sequence of welcome phrases: the cursor blinks alone for two seconds, text types character-by-character, remains visible for five seconds, then erases with a deliberate first-character pause followed by rapid deletion.
+- Cursor and prompt use the active light/dark theme colors with a restrained orange accent. Added a reduced-motion fallback that displays the first phrase without typing animation.
+- Updated CSS and JS cache keys. Re-fetched all four files and verified the requested markup, styles, phrase sequence, timing, reduced-motion fallback, and saved memory entry. Browser rendering and live GitHub Pages behavior were not directly tested.
