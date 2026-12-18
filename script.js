@@ -32,6 +32,8 @@ if(wordRows.length){
   });
 }
 
+const menuToggle=document.querySelector(".menu-toggle");
+const nav=document.querySelector(".main-nav");
 menuToggle?.addEventListener("click",()=>{
   const open=nav.classList.toggle("show");
   menuToggle.setAttribute("aria-expanded",String(open));
