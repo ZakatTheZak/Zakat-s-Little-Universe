@@ -606,3 +606,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Removed CSS used only by the theme-toggle button; preserved the GitHub link, navigation, page content, and existing dark appearance rules.
 - Updated stylesheet and script cache keys in index.html.
 - Next: verify the changed files from GitHub and check that no theme-toggle, light-theme, or body.dark switching references remain.
+
+
+[2026-12-18] Restored dark-theme ambient and starburst styling after removing theme switching
+- Restored the warm peach ambient gradient on .ambient-one; the earlier cleanup had accidentally left its light-blue base gradient active.
+- Applied the existing dark starburst brightness/saturation filter to both the large and small SVG surfaces. The small surface had a more-specific drop-shadow selector that prevented the simplified dark-only selector from overriding it.
+- Kept the existing dark glow values and all geometry, animation, layout, and other colors unchanged.
+- Next: visually verify the top ambient glow and both rotating starburst circles on the published page.
