@@ -439,3 +439,40 @@ body::before{
 body.dark::before{opacity:.48}
 /* Keep the old stationary halo behind the rotating shapes removed. */
 .hero-art:before{display:none}
+
+
+/* Hero headline: rotating descriptor word */
+.hero h1 .hero-second-line{
+  color:var(--text);
+}
+.hero h1 .hero-word-window{
+  display:inline-block;
+  width:3.55em;
+  height:1.09em;
+  overflow:hidden;
+  vertical-align:bottom;
+  color:#c97843;
+}
+.hero-word-window #rotatingWord{
+  display:block;
+  width:100%;
+  transform:translateY(0);
+  transition:transform .62s cubic-bezier(.22,.72,.2,1);
+  white-space:nowrap;
+}
+.hero-word-window #rotatingWord.is-leaving{
+  transform:translateY(110%);
+}
+.hero-word-window #rotatingWord.is-entering{
+  transform:translateY(-110%);
+  transition:none;
+}
+body.dark .hero h1 .hero-word-window{
+  color:#e9a16c;
+}
+@media(max-width:620px){
+  .hero h1 .hero-word-window{width:3.55em}
+}
+@media(prefers-reduced-motion:reduce){
+  .hero-word-window #rotatingWord{transition:none}
+}
