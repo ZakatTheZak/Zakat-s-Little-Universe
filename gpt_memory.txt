@@ -613,3 +613,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Applied the existing dark starburst brightness/saturation filter to both the large and small SVG surfaces. The small surface had a more-specific drop-shadow selector that prevented the simplified dark-only selector from overriding it.
 - Kept the existing dark glow values and all geometry, animation, layout, and other colors unchanged.
 - Next: visually verify the top ambient glow and both rotating starburst circles on the published page.
+
+
+[2026-12-18] Fixed stopped homepage JavaScript and stale stylesheet cache
+- Declared the optional mobile-menu and navigation DOM references before their event-handler code. Previously, `menuToggle` and `nav` were undeclared identifiers, causing a ReferenceError that stopped all later JavaScript, including hero-word rotation, activity-icon cycling, and terminal typing.
+- Bumped the stylesheet cache key to 20261218-7 so the browser requests the already-restored warm ambient gradient instead of the earlier cached CSS; bumped the script cache key to 20261218-5 so the corrected JavaScript is requested.
+- No animation timing, markup, layout, SVG artwork, gradient values, or other visual properties were changed.
+- Verify the updated files from GitHub and run a JavaScript syntax check; live browser rendering and GitHub Pages deployment still require confirmation.
