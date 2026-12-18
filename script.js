@@ -32,15 +32,6 @@ if(wordRows.length){
   });
 }
 
-const themeToggle=document.getElementById("themeToggle");
-const menuToggle=document.getElementById("menuToggle");
-const nav=document.querySelector(".main-nav");
-const savedTheme=localStorage.getItem("zlu-theme");
-if(savedTheme==="dark")document.body.classList.add("dark");
-themeToggle?.addEventListener("click",()=>{
-  document.body.classList.toggle("dark");
-  localStorage.setItem("zlu-theme",document.body.classList.contains("dark")?"dark":"light");
-});
 menuToggle?.addEventListener("click",()=>{
   const open=nav.classList.toggle("show");
   menuToggle.setAttribute("aria-expanded",String(open));
