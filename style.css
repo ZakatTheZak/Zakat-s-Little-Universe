@@ -22,12 +22,8 @@
 .terminal-output{white-space:pre}
 .terminal-cursor{
   display:inline-block;
-  flex:0 0 2px;
-  width:2px;
-  height:1.05em;
   margin-left:3px;
-  vertical-align:middle;
-  background:var(--blue-deep);
+  color:var(--blue-deep);
   animation:terminal-cursor-blink 1s steps(2,start) infinite;
 }
 @keyframes terminal-cursor-blink{
