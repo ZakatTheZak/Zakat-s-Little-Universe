@@ -443,36 +443,40 @@ body.dark::before{opacity:.48}
 
 /* Hero headline: rotating descriptor word */
 .hero h1 .hero-second-line{
+  display:inline-flex;
+  align-items:baseline;
+  gap:.18em;
   color:var(--text);
 }
 .hero h1 .hero-word-window{
   display:inline-block;
-  width:3.55em;
-  height:1.09em;
+  width:auto;
+  height:1.24em;
+  padding-bottom:.12em;
+  margin-bottom:-.12em;
   overflow:hidden;
   vertical-align:bottom;
   color:#c97843;
+  transition:width .62s cubic-bezier(.22,.72,.2,1);
 }
 .hero-word-window #rotatingWord{
   display:block;
-  width:100%;
+  width:max-content;
   transform:translateY(0);
   transition:transform .62s cubic-bezier(.22,.72,.2,1);
   white-space:nowrap;
 }
 .hero-word-window #rotatingWord.is-leaving{
-  transform:translateY(110%);
+  transform:translateY(120%);
 }
 .hero-word-window #rotatingWord.is-entering{
-  transform:translateY(-110%);
+  transform:translateY(-120%);
   transition:none;
 }
 body.dark .hero h1 .hero-word-window{
   color:#e9a16c;
 }
-@media(max-width:620px){
-  .hero h1 .hero-word-window{width:3.55em}
-}
 @media(prefers-reduced-motion:reduce){
+  .hero h1 .hero-word-window{transition:none}
   .hero-word-window #rotatingWord{transition:none}
 }
