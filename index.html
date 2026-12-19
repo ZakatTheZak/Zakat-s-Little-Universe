@@ -15,14 +15,20 @@
   <link rel="preload" as="image" href="icons/joystick.png">
   <link rel="preload" as="image" href="icons/terminal.png">
   <link rel="preload" as="image" href="icons/text.png">
-  <link rel="stylesheet" href="style.css?v=20261219-5">
+  <link rel="stylesheet" href="style.css?v=20261219-6">
 </head>
 <body>
   <div class="ambient ambient-one"></div>
   <header class="topbar">
-    <a class="brand" href="#home" aria-label="Zakat Workshop home">
-      <span class="brand-mark"><img src="https://github.com/ZakatTheZak.png" alt="" /></span>
-      <span><b>Zakat Workshop</b></span>
+    <a class="brand" id="brandControl" href="#home" aria-label="Zakat Workshop home">
+      <span class="brand-home">
+        <span class="brand-mark"><img src="https://github.com/ZakatTheZak.png" alt="" /></span>
+        <span><b>Zakat Workshop</b></span>
+      </span>
+      <span class="brand-back" aria-hidden="true">
+        <span class="brand-back-arrow">←</span>
+        <b>Back</b>
+      </span>
     </a>
     <div class="top-actions">
       <a class="github-button" href="https://github.com/ZakatTheZak" target="_blank" rel="noreferrer">
@@ -32,12 +38,13 @@
     </div>
   </header>
 
-  <main id="home">
+  <main id="home" class="home-page">
     <section class="hero page-width">
       <div class="hero-copy">
         
-        <h1>Good place for<br><span class="hero-second-line"><span class="hero-word-window"><span id="rotatingWord">good</span></span><span class="hero-projects">projects.</span></span></h1>
+        <h1><span class="hero-first-line">Good place for</span><br><span class="hero-second-line"><span class="hero-word-window"><span id="rotatingWord">good</span></span><span class="hero-projects">projects.</span></span></h1>
         <p class="hero-text">A place where I collect things I build, ideas I explore, and experiments that turn into something more.</p>
+        <button class="discover-button" id="discoverButton" type="button">Discover <span aria-hidden="true">↗</span></button>
         <div class="hero-footnote" aria-label="A terminal-style welcome message"><span class="terminal-prefix" aria-hidden="true">&gt;_</span><span class="terminal-output" id="terminalOutput"></span><span class="terminal-cursor" aria-hidden="true">|</span></div>
       </div>
       <div class="hero-art blob-stage" aria-label="Two stacked rotating orange starburst circles">
@@ -105,6 +112,7 @@
       </div>
     </section>
   </main>
-  <script src="script.js?v=20261219-4"></script>
+  <main id="projectsPage" class="projects-page" aria-hidden="true" inert></main>
+  <script src="script.js?v=20261219-5"></script>
 </body>
 </html>
