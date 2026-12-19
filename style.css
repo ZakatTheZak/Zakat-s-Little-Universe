@@ -480,7 +480,13 @@ body::before{opacity:.48}
   overflow:hidden;
   vertical-align:bottom;
   color:#c97843;
-  transition:width .62s cubic-bezier(.22,.72,.2,1);
+  transition:none;
+}
+.hero h1 .hero-projects{
+  display:inline-block;
+  color:var(--text);
+  transform:translateX(0);
+  transition:transform .62s cubic-bezier(.22,.72,.2,1);
 }
 .hero-word-window #rotatingWord{
   display:block;
@@ -501,5 +507,6 @@ body::before{opacity:.48}
 }
 @media(prefers-reduced-motion:reduce){
   .hero h1 .hero-word-window{transition:none}
+  .hero h1 .hero-projects{transition:none}
   .hero-word-window #rotatingWord{transition:none}
 }
