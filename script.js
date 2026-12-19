@@ -140,3 +140,121 @@ if(terminalOutput){
     typeTerminalMessages();
   }
 }
+
+
+// Switch between the homepage and the reserved Projects view without reloading.
+(()=>{
+  const body=document.body;
+  const discover=document.getElementById("discoverButton");
+  const brand=document.getElementById("brandControl");
+  const brandHome=brand?.querySelector(".brand-home");
+  const brandBack=brand?.querySelector(".brand-back");
+  const github=document.querySelector(".github-button");
+  const home=document.getElementById("home");
+  const wordStream=document.querySelector(".word-stream");
+  const projects=document.getElementById("projectsPage");
+  const firstLine=document.querySelector(".hero-first-line");
+  const secondLine=document.querySelector(".hero-second-line");
+  const heroText=document.querySelector(".hero-text");
+  const terminal=document.querySelector(".hero-footnote");
+  const heroArt=document.querySelector(".hero-art");
+  const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let busy=false;
+
+  if(!discover||!brand||!home||!wordStream||!projects)return;
+
+  const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
+  const setInactive=(element,inactive)=>{
+    if(!element)return;
+    element.inert=inactive;
+    element.setAttribute("aria-hidden",String(inactive));
+  };
+  const rampWordStreams=(targetRate,duration)=>{
+    if(reducedMotion)return Promise.resolve();
+    const animations=[...wordStream.querySelectorAll(".word-stream-track")]
+      .flatMap(track=>track.getAnimations())
+      .filter(animation=>animation.effect?.target);
+    if(!animations.length)return Promise.resolve();
+    const initialRates=animations.map(animation=>animation.playbackRate||1);
+    return new Promise(resolve=>{
+      const started=performance.now();
+      const step=now=>{
+        const progress=Math.min(1,(now-started)/duration);
+        const eased=progress*progress*(3-2*progress);
+        animations.forEach((animation,index)=>{
+          const rate=initialRates[index]+(targetRate-initialRates[index])*eased;
+          if(typeof animation.updatePlaybackRate==="function")animation.updatePlaybackRate(rate);
+          else animation.playbackRate=rate;
+        });
+        if(progress<1)requestAnimationFrame(step);
+        else resolve();
+      };
+      requestAnimationFrame(step);
+    });
+  };
+
+  const showProjects=async()=>{
+    if(busy||body.classList.contains("projects-active"))return;
+    busy=true;
+    discover.disabled=true;
+    body.classList.add("is-leaving-home");
+    const speedUp=rampWordStreams(3,900);
+    if(!reducedMotion){
+      await wait(920);
+      body.classList.add("is-stream-fading");
+      await wait(1900);
+    }
+    await speedUp;
+    setInactive(home,true);
+    setInactive(wordStream,true);
+    setInactive(projects,false);
+    brandHome?.setAttribute("aria-hidden","true");
+    brandBack?.setAttribute("aria-hidden","false");
+    body.classList.remove("is-leaving-home","is-stream-fading");
+    body.classList.add("projects-active");
+    busy=false;
+  };
+
+  const returnHome=async()=>{
+    if(busy||!body.classList.contains("projects-active"))return;
+    busy=true;
+    const returnDelays=[
+      [brandHome,0],[brandBack,0],[github,0],[wordStream,160],
+      [firstLine,380],[secondLine,540],[heroText,700],
+      [discover,820],[terminal,960],[heroArt,1100]
+    ];
+    returnDelays.forEach(([element,delay])=>{
+      if(element)element.style.transitionDelay=delay+"ms";
+    });
+    body.classList.add("is-returning-home");
+    setInactive(home,false);
+    setInactive(wordStream,false);
+    setInactive(projects,true);
+    brandHome?.setAttribute("aria-hidden","false");
+    brandBack?.setAttribute("aria-hidden","true");
+    body.classList.remove("projects-active");
+    const slowDown=rampWordStreams(1,900);
+    if(!reducedMotion){
+      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+      body.classList.remove("is-returning-home");
+      await wait(2100);
+    }else{
+      body.classList.remove("is-returning-home");
+    }
+    await slowDown;
+    returnDelays.forEach(([element])=>{
+      if(element)element.style.transitionDelay="";
+    });
+    body.classList.remove("is-leaving-home","is-stream-fading");
+    discover.disabled=false;
+    busy=false;
+  };
+
+  discover.addEventListener("click",showProjects);
+  brand.addEventListener("click",event=>{
+    if(body.classList.contains("projects-active")){
+      event.preventDefault();
+      returnHome();
+    }
+  });
+})();
