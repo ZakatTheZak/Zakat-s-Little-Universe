@@ -654,3 +654,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved all five rows, their alternating directions, individual durations, repeated text groups, opacity, spacing, and visual styling. No labels or shuffle behavior changed.
 - Updated cache keys to `style.css?v=20261219-4` and `script.js?v=20261219-3`.
 - Source-level checks and syntax validation are required; smooth looping still needs confirmation in the user's browser.
+
+
+[2026-12-19] Removed the three header navigation buttons
+- Removed the Home, Projects, and About navigation block from index.html, including the surrounding navigation container and its frame.
+- Removed navigation/menu CSS, mobile navigation styling, and unused active-section/mobile-menu JavaScript handlers.
+- Preserved the topbar itself and its bottom separator line, along with the brand, GitHub link, hero, animations, and all other page content.
+- Bumped style.css and script.js cache keys so browsers request the updated files.
+- Source-level checks and post-update GitHub fetch verification are required; visual rendering and GitHub Pages deployment have not been checked.
