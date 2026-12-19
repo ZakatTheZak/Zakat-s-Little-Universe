@@ -196,13 +196,14 @@ if(terminalOutput){
   const showProjects=async()=>{
     if(busy||body.classList.contains("projects-active"))return;
     busy=true;
+    discover.blur();
     discover.disabled=true;
     body.classList.add("is-leaving-home");
     const speedUp=rampWordStreams(12,1100);
     if(!reducedMotion){
       await wait(920);
       body.classList.add("is-stream-fading");
-      await wait(1900);
+      await wait(800);
     }
     await speedUp;
     setInactive(home,true);
