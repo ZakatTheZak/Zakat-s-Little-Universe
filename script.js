@@ -219,9 +219,9 @@ if(terminalOutput){
     if(busy||!body.classList.contains("projects-active"))return;
     busy=true;
     const returnDelays=[
-      [brandHome,0],[brandBack,0],[github,0],[wordStream,160],
-      [firstLine,380],[secondLine,540],[heroText,700],
-      [discover,820],[terminal,960],[heroArt,1100]
+      [heroArt,0],[terminal,180],[discover,340],[heroText,480],
+      [secondLine,640],[firstLine,800],[wordStream,980],
+      [brandHome,1160],[brandBack,1160],[github,1160]
     ];
     returnDelays.forEach(([element,delay])=>{
       if(element)element.style.transitionDelay=delay+"ms";
