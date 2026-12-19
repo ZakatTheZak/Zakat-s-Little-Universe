@@ -76,7 +76,9 @@
   width:max-content;
   flex:0 0 auto;
   animation:word-stream-left 48s linear infinite;
+  animation-play-state:paused;
 }
+.word-stream-track.is-ready{animation-play-state:running}
 .word-stream-group{
   display:flex;
   align-items:center;
@@ -146,10 +148,10 @@
 .word-stream-row:nth-child(5) .word-stream-track{animation-duration:64s}
 @keyframes word-stream-left{
   from{transform:translateX(0)}
-  to{transform:translateX(-25%)}
+  to{transform:translateX(calc(0px - var(--word-stream-distance)))}
 }
 @keyframes word-stream-right{
-  from{transform:translateX(-25%)}
+  from{transform:translateX(calc(0px - var(--word-stream-distance)))}
   to{transform:translateX(0)}
 }
 .word-stream{background:transparent}
