@@ -53,28 +53,7 @@ if("IntersectionObserver" in window){
   sections.forEach(section=>observer.observe(section));
 }
 
-// Cycle through the user's own activity icon assets in the upper hero shape.
-const activityIcons=[
-  "icons/code.png",
-  "icons/controller.png",
-  "icons/image.png",
-  "icons/joystick.png",
-  "icons/terminal.png",
-  "icons/text.png"
-];
-const activityImages=[...document.querySelectorAll(".activity-icon")];
-if(activityImages.length){
-  let activityIndex=0;
-  const changeActivityIcon=()=>{
-    activityIndex=(activityIndex+1)%activityIcons.length;
-    activityImages.forEach(icon=>{
-      icon.src=activityIcons[activityIndex];
-    });
-  };
-  // Change the image only after the CSS animation has completed its exit.
-  activityImages[0].addEventListener("animationiteration",changeActivityIcon);
-}
-
+// Activity icons are sequenced entirely by CSS; no JavaScript timer or animation event is required.
 
 // Rotate the highlighted word; let the following word track its measured width.
 const rotatingWord=document.getElementById("rotatingWord");
