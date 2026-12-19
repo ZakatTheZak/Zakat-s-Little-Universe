@@ -486,13 +486,13 @@ body::before{opacity:.48}
   display:inline-block;
   color:var(--text);
   transform:translateX(0);
-  transition:transform .62s cubic-bezier(.22,.72,.2,1);
+  transition:transform .62s cubic-bezier(.7,0,.2,1);
 }
 .hero-word-window #rotatingWord{
   display:block;
   width:max-content;
   transform:translateY(0);
-  transition:transform .62s cubic-bezier(.22,.72,.2,1);
+  transition:transform .62s cubic-bezier(.7,0,.2,1);
   white-space:nowrap;
 }
 .hero-word-window #rotatingWord.is-leaving{
@@ -726,7 +726,7 @@ body.is-returning-home #projectsPage{opacity:0}
 .discover-button span{transition:transform .13s ease-out}
 
 .brand-home,.brand-back{
-  transition:transform .82s cubic-bezier(.22,.72,.2,1),visibility 0s linear .82s;
+  transition:transform .82s cubic-bezier(.7,0,.2,1),visibility 0s linear .82s;
 }
 .brand-home{opacity:1}
 .brand-back{
@@ -742,7 +742,7 @@ body.is-leaving-home .github-button{
   transform:translateX(140vw);
   opacity:1;
   visibility:hidden;
-  transition:transform .82s cubic-bezier(.22,.72,.2,1),visibility 0s linear .82s;
+  transition:transform .82s cubic-bezier(.7,0,.2,1),visibility 0s linear .82s;
 }
 body.projects-active .brand-home{
   visibility:hidden;
@@ -782,25 +782,25 @@ body.is-returning-home .github-button{
 }
 body.is-leaving-home .word-stream{
   opacity:0;
-  transition-delay:850ms;
+  transition-delay:.92s;
 }
 body.is-leaving-home .hero-first-line{
-  transition-delay:120ms;
+  transition-delay:1.12s;
 }
 body.is-leaving-home .hero-second-line{
-  transition-delay:300ms;
+  transition-delay:1.3s;
 }
 body.is-leaving-home .hero-text{
-  transition-delay:500ms;
+  transition-delay:1.5s;
 }
 body.is-leaving-home .discover-button{
-  transition-delay:640ms;
+  transition-delay:1.64s;
 }
 body.is-leaving-home .hero-footnote{
-  transition-delay:800ms;
+  transition-delay:1.8s;
 }
 body.is-leaving-home .hero-art{
-  transition-delay:880ms;
+  transition-delay:1.88s;
 }
 body.is-returning-home .hero-art{transition-delay:0ms}
 body.is-returning-home .hero-footnote{transition-delay:180ms}
