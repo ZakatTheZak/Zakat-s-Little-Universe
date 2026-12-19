@@ -375,7 +375,7 @@
   animation:blob-rotate-clockwise 23s linear infinite;
 }
 .blob-outline{
-  stroke:rgba(255,245,232,.65);
+  stroke:rgba(198,191,182,.65);
   stroke-width:.65;
   stroke-linejoin:round;
 }
@@ -421,7 +421,7 @@
   13.89%{transform:rotate(-10deg) scale(1);opacity:1;animation-timing-function:ease}
   16.67%,100%{transform:rotate(-90deg) scale(.12);opacity:0}
 }
-.blob-surface,.blob-small .blob-surface{filter:brightness(.78) saturate(.9)}
+
 .blob-glow{
   background:rgba(255,244,232,.23);
   box-shadow:0 0 48px 24px rgba(255,231,209,.1);
