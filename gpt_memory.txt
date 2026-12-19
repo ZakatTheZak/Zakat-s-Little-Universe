@@ -705,3 +705,12 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-19] Reversed the return animation order
 - Adjusted the Back transition so the artwork returns first, followed by the terminal line, Discover button, description, headline lines, interest rows, and finally the header brand/GitHub controls.
 - This mirrors the forward exit in exact reverse sequence. Re-fetched script.js and verified the new stagger order.
+
+
+[2026-12-19] Refined Discover hover and Home/Projects transition motion
+- Made the Discover halo a separate opacity-animated pseudo-element and shortened the button lift response to 130 ms.
+- Changed the header brand and GitHub exit to full off-screen slides without fading them out. Kept GitHub hidden in the Projects state so it no longer reappears after the forward transition.
+- Made the Back label enter from the left using the same 820 ms slide curve as the departing brand; the return state slides it away while the original avatar/brand and GitHub return from their respective off-screen sides.
+- Preserved the content exit order and stagger, but removed the long dead gap after the header: the first headline line now starts after 120 ms, then the second line, description, Discover, terminal, and artwork.
+- Increased word-stream acceleration from 3× to 12× over 1.1 s and began its fade while acceleration is still underway.
+- Updated cache keys to style.css?v=20261219-8 and script.js?v=20261219-6. Re-fetched and checked changed files, selector presence, timing values, cache references, and balanced CSS/JavaScript delimiters. Browser rendering and real animation feel still require testing.
