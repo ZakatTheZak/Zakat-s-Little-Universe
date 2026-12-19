@@ -200,9 +200,9 @@ if(terminalOutput){
     body.classList.add("is-leaving-home");
     const speedUp=rampWordStreams(12,1100);
     if(!reducedMotion){
-      await wait(850);
+      await wait(920);
       body.classList.add("is-stream-fading");
-      await wait(1000);
+      await wait(1900);
     }
     await speedUp;
     setInactive(home,true);
