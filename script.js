@@ -30,6 +30,27 @@ if(wordRows.length){
       group.innerHTML=groupItems.join("");
     });
   });
+  const updateWordStreamDistances=()=>{
+    wordRows.forEach(row=>{
+      const track=row.querySelector(".word-stream-track");
+      const group=track?.querySelector(".word-stream-group");
+      if(!track||!group)return;
+      const distance=group.getBoundingClientRect().width;
+      if(distance>0){
+        track.style.setProperty("--word-stream-distance",distance+"px");
+        track.classList.add("is-ready");
+      }
+    });
+  };
+  const startWordStreams=()=>{
+    updateWordStreamDistances();
+    window.addEventListener("resize",updateWordStreamDistances,{passive:true});
+  };
+  if(document.fonts?.ready){
+    document.fonts.ready.then(startWordStreams);
+  }else{
+    startWordStreams();
+  }
 }
 
 const menuToggle=document.querySelector(".menu-toggle");
