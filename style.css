@@ -596,32 +596,32 @@ body.is-leaving-home .word-stream{
 body.is-leaving-home .hero-first-line{
   transform:translateX(-125vw);
   opacity:0;
-  transition-delay:1.12s;
+  transition-delay:.12s;
 }
 body.is-leaving-home .hero-second-line{
   transform:translateX(-125vw);
   opacity:0;
-  transition-delay:1.3s;
+  transition-delay:.3s;
 }
 body.is-leaving-home .hero-text{
   transform:translateX(-125vw);
   opacity:0;
-  transition-delay:1.5s;
+  transition-delay:.48s;
 }
 body.is-leaving-home .discover-button{
   transform:translateX(-125vw);
   opacity:0;
-  transition-delay:1.64s;
+  transition-delay:.66s;
 }
 body.is-leaving-home .hero-footnote{
   transform:translateX(-125vw);
   opacity:0;
-  transition-delay:1.8s;
+  transition-delay:.84s;
 }
 body.is-leaving-home .hero-art{
   transform:scale(.08);
   opacity:0;
-  transition-delay:1.88s;
+  transition-delay:.12s;
 }
 body.is-stream-fading .word-stream{opacity:0}
 
@@ -785,22 +785,29 @@ body.is-leaving-home .word-stream{
   transition-delay:.92s;
 }
 body.is-leaving-home .hero-first-line{
-  transition-delay:1.12s;
+  transition-delay:.12s;
 }
 body.is-leaving-home .hero-second-line{
-  transition-delay:1.3s;
+  transition-delay:.3s;
 }
 body.is-leaving-home .hero-text{
-  transition-delay:1.5s;
+  transition-delay:.48s;
 }
 body.is-leaving-home .discover-button{
-  transition-delay:1.64s;
+  transition:transform .82s cubic-bezier(.7,0,.2,1),opacity .72s ease,background .18s ease,border-color .18s ease,box-shadow .42s ease;
+  transition-delay:.66s;
+  background:rgba(201,112,61,.08);
+  border-color:rgba(233,161,108,.48);
+  box-shadow:none;
+  pointer-events:none;
 }
+body.is-leaving-home .discover-button::before{opacity:0}
+body.is-leaving-home .discover-button span{transform:none}
 body.is-leaving-home .hero-footnote{
-  transition-delay:1.8s;
+  transition-delay:.84s;
 }
 body.is-leaving-home .hero-art{
-  transition-delay:1.88s;
+  transition-delay:.12s;
 }
 body.is-returning-home .hero-art{transition-delay:0ms}
 body.is-returning-home .hero-footnote{transition-delay:180ms}
