@@ -620,3 +620,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Bumped the stylesheet cache key to 20261218-7 so the browser requests the already-restored warm ambient gradient instead of the earlier cached CSS; bumped the script cache key to 20261218-5 so the corrected JavaScript is requested.
 - No animation timing, markup, layout, SVG artwork, gradient values, or other visual properties were changed.
 - Verify the updated files from GitHub and run a JavaScript syntax check; live browser rendering and GitHub Pages deployment still require confirmation.
+
+
+[2026-12-19] Replaced JavaScript-driven activity icon changes with a CSS-only sequence
+- Replaced the single changing activity image with six stacked local icon images in the existing upper hero shape; preloaded all six image assets in the document head.
+- Moved the existing 3-second icon entrance/hold/exit motion into a shared 18-second CSS sequence with 3-second staggered starts. Preserved the icon rotation, scale, opacity, size, white filter, and the separate starburst rotation animations.
+- Removed only the JavaScript activity-icon interval/event listener. Other JavaScript features remain unchanged.
+- Updated CSS and JavaScript cache keys to 20261219-1.
+- Verified the JavaScript parses, CSS braces balance, and the HTML contains all six icon elements. Live browser timing, visual rendering, and GitHub Pages deployment still require confirmation.
