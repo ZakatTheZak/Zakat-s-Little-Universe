@@ -436,6 +436,7 @@
 }
 @media(prefers-reduced-motion:reduce){
   .blob-mask-shape,.blob-outline,.activity-icon{animation:none!important}
+  .activity-icon:not(:first-of-type){display:none}
 }
 
 
