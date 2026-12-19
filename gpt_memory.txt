@@ -700,3 +700,8 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-19] Refreshed stylesheet cache after terminal spacing adjustment
 - Updated index.html to reference style.css?v=20261219-7 so the revised terminal spacing is requested by browsers.
 - Re-fetched index.html and verified the new stylesheet cache key.
+
+
+[2026-12-19] Reversed the return animation order
+- Adjusted the Back transition so the artwork returns first, followed by the terminal line, Discover button, description, headline lines, interest rows, and finally the header brand/GitHub controls.
+- This mirrors the forward exit in exact reverse sequence. Re-fetched script.js and verified the new stagger order.
