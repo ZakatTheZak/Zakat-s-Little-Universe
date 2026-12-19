@@ -676,3 +676,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added alternate header brand markup reserved for the Projects-state Back control, while preserving the original avatar and Zakat Workshop label.
 - Wrapped the first headline line for independent transition timing. Updated HTML asset cache keys to style.css 20261219-6 and script.js 20261219-5.
 - HTML was re-fetched and checked for all new elements and cache references. Transition styling and behavior are the next implementation step; browser rendering has not been tested.
+
+
+[2026-12-19] Added Discover styling and staged page-transition presentation
+- Styled Discover with the same warm orange accent as the rotating hero word and a restrained hover halo.
+- Added separate transition states for the header brand/GitHub link, five moving text rows, both headline lines, description, Discover button, terminal line, and shrinking hero artwork.
+- Added an initially hidden Projects view and the alternate Back header state; added reverse-entry states and reduced-motion overrides.
+- Kept the existing starburst rotation and central icon sequence rules untouched. CSS was re-fetched and checked for balanced braces and the required transition selectors. JavaScript orchestration and browser testing remain pending.
