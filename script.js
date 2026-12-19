@@ -198,11 +198,11 @@ if(terminalOutput){
     busy=true;
     discover.disabled=true;
     body.classList.add("is-leaving-home");
-    const speedUp=rampWordStreams(3,900);
+    const speedUp=rampWordStreams(12,1100);
     if(!reducedMotion){
-      await wait(920);
+      await wait(850);
       body.classList.add("is-stream-fading");
-      await wait(1900);
+      await wait(1000);
     }
     await speedUp;
     setInactive(home,true);
