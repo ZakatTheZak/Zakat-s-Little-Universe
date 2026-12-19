@@ -696,3 +696,119 @@ body.is-returning-home #projectsPage{opacity:0}
     transition:none!important;
   }
 }
+
+
+/* Discover transition refinements: responsive hover and consistent header motion */
+.discover-button{
+  transition:
+    transform .13s cubic-bezier(.2,.8,.2,1),
+    background .18s ease,
+    border-color .18s ease,
+    box-shadow .42s ease;
+}
+.discover-button::before{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:-8px;
+  border:1px solid rgba(233,161,108,.24);
+  border-radius:17px;
+  box-shadow:0 0 20px 4px rgba(233,129,72,.17);
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .38s ease;
+}
+.discover-button:hover::before{opacity:1}
+.discover-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 0 4px rgba(233,161,108,.045),0 0 22px 4px rgba(233,129,72,.16);
+}
+.discover-button span{transition:transform .13s ease-out}
+
+.brand-home,.brand-back{
+  transition:transform .82s cubic-bezier(.22,.72,.2,1),visibility 0s linear .82s;
+}
+.brand-home{opacity:1}
+.brand-back{
+  opacity:1;
+  transform:translateX(-140vw);
+}
+body.is-leaving-home .brand-home{
+  transform:translateX(-140vw);
+  opacity:1;
+  visibility:hidden;
+}
+body.is-leaving-home .github-button{
+  transform:translateX(140vw);
+  opacity:1;
+  visibility:hidden;
+  transition:transform .82s cubic-bezier(.22,.72,.2,1),visibility 0s linear .82s;
+}
+body.projects-active .brand-home{
+  visibility:hidden;
+  opacity:1;
+  transform:translateX(-140vw);
+  transition-delay:0s;
+}
+body.projects-active .brand-back{
+  visibility:visible;
+  opacity:1;
+  transform:translateX(0);
+  transition-delay:0s;
+}
+body.projects-active .github-button{
+  visibility:hidden;
+  opacity:1;
+  transform:translateX(140vw);
+  transition-delay:0s;
+}
+body.is-returning-home .brand-home{
+  visibility:visible;
+  opacity:1;
+  transform:translateX(-140vw);
+  transition-delay:1160ms;
+}
+body.is-returning-home .brand-back{
+  visibility:visible;
+  opacity:1;
+  transform:translateX(-140vw);
+  transition-delay:0s;
+}
+body.is-returning-home .github-button{
+  visibility:visible;
+  opacity:1;
+  transform:translateX(140vw);
+  transition-delay:1160ms;
+}
+body.is-leaving-home .word-stream{
+  opacity:0;
+  transition-delay:850ms;
+}
+body.is-leaving-home .hero-first-line{
+  transition-delay:120ms;
+}
+body.is-leaving-home .hero-second-line{
+  transition-delay:300ms;
+}
+body.is-leaving-home .hero-text{
+  transition-delay:500ms;
+}
+body.is-leaving-home .discover-button{
+  transition-delay:640ms;
+}
+body.is-leaving-home .hero-footnote{
+  transition-delay:800ms;
+}
+body.is-leaving-home .hero-art{
+  transition-delay:880ms;
+}
+body.is-returning-home .hero-art{transition-delay:0ms}
+body.is-returning-home .hero-footnote{transition-delay:180ms}
+body.is-returning-home .discover-button{transition-delay:340ms}
+body.is-returning-home .hero-text{transition-delay:480ms}
+body.is-returning-home .hero-second-line{transition-delay:640ms}
+body.is-returning-home .hero-first-line{transition-delay:800ms}
+body.is-returning-home .word-stream{transition-delay:980ms}
+@media(prefers-reduced-motion:reduce){
+  .discover-button::before{transition:none}
+}
