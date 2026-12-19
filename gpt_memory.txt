@@ -690,3 +690,8 @@ No source code is stored in this memory file; implementation lives in the files 
 - The two rotating starburst shapes and central icon artwork shrink and fade as one stage; their original rotation and icon-sequence CSS animations were not edited.
 - After the transition, the homepage is made inert/hidden and the empty Projects view becomes active. The header brand changes to a left-arrow + Back control; activating it restores the homepage in reverse staggered order and returns stream playback to normal speed.
 - Added a reduced-motion path that skips the long transitions. Re-fetched script.js and verified the forward/reverse handlers, playback-rate ramp, reduced-motion handling, and event bindings. Real browser execution, visual timing, and GitHub Pages deployment still need user-side testing.
+
+
+[2026-12-19] Fine-tuned terminal spacing after adding Discover
+- Reduced the terminal line's top margin to account for the new button while keeping the line slightly lower than before; desktop margin is 8 px and mobile margin is 4 px after the button.
+- Re-fetched style.css and verified both responsive margin rules. No other layout or animation rules changed.
