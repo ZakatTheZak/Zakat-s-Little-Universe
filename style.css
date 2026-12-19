@@ -565,6 +565,7 @@ body::before{opacity:.48}
 }
 .discover-button:hover span{transform:translate(2px,-2px)}
 .discover-button:focus-visible{outline:2px solid #e9a16c;outline-offset:4px}
+.hero-footnote{margin-top:8px}
 .hero-first-line{
   display:inline-block;
   color:var(--text)!important;
@@ -687,7 +688,7 @@ body.is-returning-home #projectsPage{opacity:0}
 @media(max-width:620px){
   .brand-back-arrow{width:24px;height:24px;flex-basis:24px}
   .discover-button{margin-top:19px;padding:10px 15px}
-  .hero-footnote{margin-top:34px}
+  .hero-footnote{margin-top:4px}
   .projects-page{min-height:calc(100vh - 70px)}
 }
 @media(prefers-reduced-motion:reduce){
