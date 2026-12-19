@@ -53,27 +53,6 @@ if(wordRows.length){
   }
 }
 
-const menuToggle=document.querySelector(".menu-toggle");
-const nav=document.querySelector(".main-nav");
-menuToggle?.addEventListener("click",()=>{
-  const open=nav.classList.toggle("show");
-  menuToggle.setAttribute("aria-expanded",String(open));
-  menuToggle.setAttribute("aria-label",open?"Close menu":"Open menu");
-});
-nav?.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>nav.classList.remove("show")));
-const sections=[...document.querySelectorAll("main section[id]")];
-const navLinks=[...document.querySelectorAll(".nav-link")];
-if("IntersectionObserver" in window){
-  const observer=new IntersectionObserver(entries=>{
-    entries.forEach(entry=>{
-      if(entry.isIntersecting){
-        navLinks.forEach(link=>link.classList.toggle("active",link.getAttribute("href")==="#"+entry.target.id));
-      }
-    });
-  },{rootMargin:"-35% 0px -55% 0px"});
-  sections.forEach(section=>observer.observe(section));
-}
-
 // Activity icons are sequenced entirely by CSS; no JavaScript timer or animation event is required.
 
 // Rotate the highlighted word; let the following word track its measured width.
