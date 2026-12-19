@@ -58,6 +58,7 @@ if("IntersectionObserver" in window){
 // Rotate the highlighted word; let the following word track its measured width.
 const rotatingWord=document.getElementById("rotatingWord");
 const rotatingWindow=rotatingWord?.parentElement;
+const projectsWord=rotatingWindow?.nextElementSibling;
 if(rotatingWord&&rotatingWindow){
   const rotatingWords=["good","great","bold","cool","big","fresh"];
   let rotatingIndex=0;
@@ -69,13 +70,23 @@ if(rotatingWord&&rotatingWindow){
     const rotateHeroWord=()=>{
       rotatingWord.classList.add("is-leaving");
       window.setTimeout(()=>{
+        const previousWidth=rotatingWindow.offsetWidth;
         rotatingIndex=(rotatingIndex+1)%rotatingWords.length;
         rotatingWord.textContent=rotatingWords[rotatingIndex];
-        setWordWidth();
+        const nextWidth=rotatingWord.scrollWidth;
+        rotatingWindow.style.width=nextWidth+"px";
+        if(projectsWord){
+          projectsWord.style.transition="none";
+          projectsWord.style.transform="translateX("+(previousWidth-nextWidth)+"px)";
+        }
         rotatingWord.classList.remove("is-leaving");
         rotatingWord.classList.add("is-entering");
         requestAnimationFrame(()=>requestAnimationFrame(()=>{
           rotatingWord.classList.remove("is-entering");
+          if(projectsWord){
+            projectsWord.style.transition="";
+            projectsWord.style.transform="";
+          }
         }));
       },650);
     };
