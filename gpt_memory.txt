@@ -628,3 +628,7 @@ No source code is stored in this memory file; implementation lives in the files 
 - Removed only the JavaScript activity-icon interval/event listener. Other JavaScript features remain unchanged.
 - Updated CSS and JavaScript cache keys to 20261219-1.
 - Verified the JavaScript parses, CSS braces balance, and the HTML contains all six icon elements. Live browser timing, visual rendering, and GitHub Pages deployment still require confirmation.
+
+[2026-12-19] Preserved reduced-motion fallback for layered activity icons
+- When reduced motion is enabled, stop the icon and starburst animations as before and display only the original first icon; hide the five sequenced layers so they do not overlap.
+- No standard-motion timing, artwork, or layout changes.
