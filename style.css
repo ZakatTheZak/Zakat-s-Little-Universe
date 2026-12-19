@@ -393,14 +393,20 @@
   pointer-events:none;
 }
 .activity-icon{
-  position:relative;
+  position:absolute;
   z-index:2;
   display:block;
   width:58px;height:58px;
   object-fit:contain;
   filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(130,68,38,.16));
-  animation:activity-icon-cycle 3s linear infinite;
+  animation:activity-icon-sequence 18s linear infinite both;
 }
+.activity-icon:nth-of-type(1){animation-delay:0s}
+.activity-icon:nth-of-type(2){animation-delay:3s}
+.activity-icon:nth-of-type(3){animation-delay:6s}
+.activity-icon:nth-of-type(4){animation-delay:9s}
+.activity-icon:nth-of-type(5){animation-delay:12s}
+.activity-icon:nth-of-type(6){animation-delay:15s}
 @keyframes blob-rotate-clockwise{
   from{transform:rotate(0deg)}
   to{transform:rotate(360deg)}
@@ -409,11 +415,11 @@
   from{transform:rotate(360deg)}
   to{transform:rotate(0deg)}
 }
-@keyframes activity-icon-cycle{
+@keyframes activity-icon-sequence{
   0%{transform:rotate(90deg) scale(.12);opacity:0;animation-timing-function:ease}
-  16.67%{transform:rotate(10deg) scale(1);opacity:1}
-  83.33%{transform:rotate(-10deg) scale(1);opacity:1;animation-timing-function:ease}
-  100%{transform:rotate(-90deg) scale(.12);opacity:0}
+  2.78%{transform:rotate(10deg) scale(1);opacity:1}
+  13.89%{transform:rotate(-10deg) scale(1);opacity:1;animation-timing-function:ease}
+  16.67%,100%{transform:rotate(-90deg) scale(.12);opacity:0}
 }
 .blob-surface,.blob-small .blob-surface{filter:brightness(.78) saturate(.9)}
 .blob-glow{
