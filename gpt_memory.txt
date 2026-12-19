@@ -632,3 +632,10 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-19] Preserved reduced-motion fallback for layered activity icons
 - When reduced motion is enabled, stop the icon and starburst animations as before and display only the original first icon; hide the five sequenced layers so they do not overlap.
 - No standard-motion timing, artwork, or layout changes.
+
+
+[2026-12-19] Removed per-frame CSS filtering from the rotating SVG artwork
+- Baked the existing `brightness(.78) saturate(.9)` appearance into the six SVG gradient stops and outline color, then removed the CSS filter from the rotating SVG surfaces.
+- Kept both starburst shapes, their paths, rotation directions, 23s/17s durations, icon sequence, glow, dimensions, and layout unchanged.
+- Updated the stylesheet cache key to `style.css?v=20261219-2`.
+- Source-level color/filter changes are recorded; exact browser pixel matching and real-device performance still require user-side verification.
