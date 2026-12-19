@@ -714,3 +714,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved the content exit order and stagger, but removed the long dead gap after the header: the first headline line now starts after 120 ms, then the second line, description, Discover, terminal, and artwork.
 - Increased word-stream acceleration from 3× to 12× over 1.1 s and began its fade while acceleration is still underway.
 - Updated cache keys to style.css?v=20261219-8 and script.js?v=20261219-6. Re-fetched and checked changed files, selector presence, timing values, cache references, and balanced CSS/JavaScript delimiters. Browser rendering and real animation feel still require testing.
+
+
+[2026-12-19] Restored individual Home/Projects transition timing
+- Restored the original per-element forward stagger: word stream 0.92 s, headline lines 1.12/1.30 s, description 1.50 s, Discover 1.64 s, terminal 1.80 s, and artwork 1.88 s.
+- Restored the original 0.82 s header slide easing curve. Kept the five word streams' requested 12× acceleration and 1.1 s ramp; did not alter their normal loop durations.
+- Restored the original transition handoff waits (920 ms before stream fade, then 1900 ms) so the staggered elements can finish before the Projects view is activated.
+- Kept the Discover hover halo and its current outline effect unchanged, as the user said it may remain for now.
+- Browser rendering and real animation timing still require user testing.
