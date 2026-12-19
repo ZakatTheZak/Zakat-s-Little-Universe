@@ -639,3 +639,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept both starburst shapes, their paths, rotation directions, 23s/17s durations, icon sequence, glow, dimensions, and layout unchanged.
 - Updated the stylesheet cache key to `style.css?v=20261219-2`.
 - Source-level color/filter changes are recorded; exact browser pixel matching and real-device performance still require user-side verification.
+
+
+[2026-12-19] Changed hero headline spacing animation from width interpolation to compositor translation
+- Removed the continuously animated width transition from the rotating-word window. Its width now updates instantly while the adjacent `projects.` label receives an equal-and-opposite transform, then slides to its new position using the same 0.62s easing and duration.
+- Preserved the word order, hold interval, exit/entry movement, colors, typography, spacing, and reduced-motion behavior; only the mechanism moving the adjacent label changed from layout interpolation to transform.
+- Updated stylesheet and script cache keys to `20261219-3` and `20261219-2`.
+- Source verification and JavaScript syntax checks are required after the edits; live browser smoothness and visual matching remain to be tested.
