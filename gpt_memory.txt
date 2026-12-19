@@ -722,3 +722,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Restored the original transition handoff waits (920 ms before stream fade, then 1900 ms) so the staggered elements can finish before the Projects view is activated.
 - Kept the Discover hover halo and its current outline effect unchanged, as the user said it may remain for now.
 - Browser rendering and real animation timing still require user testing.
+
+
+[2026-12-19] Corrected the Discover exit sequence and removed the long transition wait
+- Forward exit now starts the headline and artwork while the five interest rows are still accelerating, rather than waiting until the 1.1 s speed ramp has finished.
+- Preserved the requested order: first headline line, second headline line, description, Discover, then terminal typing line. Discover's exit uses the same 0.82 s slide duration as the other text elements.
+- On activation, Discover immediately loses focus, becomes disabled, and its hover halo/lift/highlight are reset before it slides away; it cannot be clicked a second time during the transition.
+- Kept the word-stream 12× acceleration and its delayed fade. Reduced the post-fade handoff wait from 1900 ms to 800 ms, while still allowing the terminal and stream fade transitions to finish before switching views.
+- Updated stylesheet/script cache keys. Browser runtime and visual timing have not been tested.
