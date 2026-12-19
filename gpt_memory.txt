@@ -695,3 +695,8 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-19] Fine-tuned terminal spacing after adding Discover
 - Reduced the terminal line's top margin to account for the new button while keeping the line slightly lower than before; desktop margin is 8 px and mobile margin is 4 px after the button.
 - Re-fetched style.css and verified both responsive margin rules. No other layout or animation rules changed.
+
+
+[2026-12-19] Refreshed stylesheet cache after terminal spacing adjustment
+- Updated index.html to reference style.css?v=20261219-7 so the revised terminal spacing is requested by browsers.
+- Re-fetched index.html and verified the new stylesheet cache key.
