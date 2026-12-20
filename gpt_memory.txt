@@ -743,3 +743,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added an early session-flag check immediately after `<body>`; when returning from Projects, it applies the existing `is-returning-home` entrance state before the Home content is rendered, then consumes the flag.
 - Removed the old in-document empty `#projectsPage` container; the separate `projects.html` is now the destination.
 - Updated the stylesheet/script cache keys for the transition-system migration. CSS and JavaScript navigation changes are still pending.
+
+[2026-12-20] Added shared-shell styling for the separate Projects document
+- Removed the old same-document `projects-active` layout rules that positioned Home and the word stream far off-screen and hid them inside the same document.
+- Kept the existing `is-returning-home` element entrance rules for the new page-load return animation.
+- Added page-specific Projects styling: full-viewport background, the Back label in the brand position, hidden GitHub control, and an empty content area sized below the header.
+- Added a short Back entrance state for the Projects page and updated its mobile content height. Existing Home exit timings, artwork, and button styling remain untouched.
+- CSS source-level checks and browser rendering are still pending.
