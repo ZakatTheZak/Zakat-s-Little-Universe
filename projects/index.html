@@ -61,7 +61,11 @@
         document.body.classList.remove("is-leaving-projects", "projects-entering");
       };
       window.addEventListener("pageshow", event => {
-        if (event.persisted) restoreProjectsState();
+        // A non-BFCache history return can create a fresh document with persisted=false.
+        // Always clear the outgoing state, but preserve the first-load entrance animation.
+        leaving = false;
+        document.body.classList.remove("is-leaving-projects");
+        if (event.persisted) document.body.classList.remove("projects-entering");
       });
       // Some browsers dispatch popstate during history traversal even when BFCache
       // restoration details differ; use it as a second restoration path.
