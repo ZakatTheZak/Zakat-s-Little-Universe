@@ -796,3 +796,6 @@ No source code is stored in this memory file; implementation lives in the files 
 
 [2026-12-20] Refreshed Home stylesheet cache key for the overflow fix
 - Updated `index.html` to request `style.css?v=20261220-2`, ensuring Home does not keep using a cached copy of the previous overflow rules.
+
+[2026-12-20] Refreshed Projects stylesheet cache key for the overflow fix
+- Updated `projects.html` to request the same `style.css?v=20261220-2` as Home, so both documents load the root overflow clipping rule.
