@@ -54,6 +54,13 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         document.body.classList.remove("projects-entering");
       }));
+
+      // Restore the stable Projects state when the browser revives this page from BFCache.
+      window.addEventListener("pageshow", event => {
+        if (!event.persisted) return;
+        leaving = false;
+        document.body.classList.remove("is-leaving-projects", "projects-entering");
+      });
     })();
   </script>
 </body>
