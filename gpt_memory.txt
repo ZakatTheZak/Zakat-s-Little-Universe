@@ -788,3 +788,8 @@ No source code is stored in this memory file; implementation lives in the files 
 - Verified both pages prefetch each other, the old same-document Projects container/controller and `left:-200vw` hiding rule are gone, the 12× stream ramp remains, the reverse stagger remains, and the Projects Back exit is wired.
 - Re-fetched the four files on `checkpoint/discover-transition-2026-12-19`; their SHA values still match the original checkpoint. The checkpoint was not modified.
 - GitHub source verification is complete. Live browser/device rendering, actual navigation timing, and mobile overflow behavior have not been tested and still require user-side confirmation.
+
+[2026-12-20] Prevented transition transforms from expanding the page's horizontal bounds
+- The Home exit and return animations intentionally translate hero text and header controls by 125vw/140vw. Those transformed elements can enlarge the document's scrollable overflow while moving beyond the viewport.
+- Changed the root `html` and `body` horizontal overflow handling from the body's `hidden` setting to `overflow-x: clip` on both. This clips horizontal visual/scroll overflow at the viewport without creating a horizontal scrolling container and leaves vertical scrolling available.
+- Next: update both page stylesheet cache keys and verify the CSS source. Actual Android/browser behavior still needs a visual check.
