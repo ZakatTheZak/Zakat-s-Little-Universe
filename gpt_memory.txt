@@ -776,3 +776,7 @@ No source code is stored in this memory file; implementation lives in the files 
 - Changed the Projects Back handler to prevent immediate navigation, block repeated clicks, set the return session flag, and let the Back label slide left for its existing 820 ms transition before loading `index.html`.
 - Users with reduced motion navigate immediately without the slide delay.
 - This gives the Projects-to-Home handoff its own visible outgoing motion before Home runs the staggered entrance.
+
+[2026-12-20] Added the outgoing Projects Back transition state
+- Added a Projects-only state that slides the Back control left and disables its pointer interaction while the page waits for Home navigation.
+- Reuses the same 820 ms easing curve already used by the brand controls; no Home layout or artwork rules changed.
