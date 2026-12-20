@@ -730,3 +730,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - On activation, Discover immediately loses focus, becomes disabled, and its hover halo/lift/highlight are reset before it slides away; it cannot be clicked a second time during the transition.
 - Kept the word-stream 12× acceleration and its delayed fade. Reduced the post-fade handoff wait from 1900 ms to 800 ms, while still allowing the terminal and stream fade transitions to finish before switching views.
 - Updated stylesheet/script cache keys. Browser runtime and visual timing have not been tested.
+
+
+[2026-12-20] Began separating Home and Projects into independent pages
+- Added `projects.html` as a separate Projects document with the existing site metadata, fonts, shared stylesheet, ambient background, and matching header structure.
+- The Projects page keeps the intended empty content area, shows the Back control in the brand position, and hides GitHub through page-specific styling to be added next.
+- Back navigates to `index.html` and sets a session flag for the reverse Home entrance; the Back label has a small entrance transition on page load.
+- This is the first step of the page split; Home navigation, shared CSS, transition orchestration, prefetching, and final verification remain to be completed.
