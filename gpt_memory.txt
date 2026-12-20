@@ -761,3 +761,8 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-20] Prefetched Home from the Projects document
 - Added a prefetch hint for `index.html` on `projects.html`, mirroring the Home-to-Projects prefetch so the return destination can be warmed before Back is activated.
 - No layout, content, or transition styling changed.
+
+[2026-12-20] Handled browser back-forward cache restoration
+- Added a `pageshow` handler for the case where the browser restores the existing Home document from its back-forward cache instead of parsing `index.html` again.
+- On a persisted restore, it clears the previous exit state, restores Discover, returns the five word-stream tracks from their accelerated playback rate to normal, and runs the same staggered Home entrance.
+- The normal full-load return path continues to use the early session flag. This prevents the return animation from being skipped if the browser reuses the prior document.
