@@ -737,3 +737,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - The Projects page keeps the intended empty content area, shows the Back control in the brand position, and hides GitHub through page-specific styling to be added next.
 - Back navigates to `index.html` and sets a session flag for the reverse Home entrance; the Back label has a small entrance transition on page load.
 - This is the first step of the page split; Home navigation, shared CSS, transition orchestration, prefetching, and final verification remain to be completed.
+
+[2026-12-20] Prepared Home document for separate Projects navigation
+- Added a prefetch hint for `projects.html` so the destination can be requested while the Home exit animation plays.
+- Added an early session-flag check immediately after `<body>`; when returning from Projects, it applies the existing `is-returning-home` entrance state before the Home content is rendered, then consumes the flag.
+- Removed the old in-document empty `#projectsPage` container; the separate `projects.html` is now the destination.
+- Updated the stylesheet/script cache keys for the transition-system migration. CSS and JavaScript navigation changes are still pending.
