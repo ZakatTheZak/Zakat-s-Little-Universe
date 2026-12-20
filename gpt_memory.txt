@@ -799,3 +799,10 @@ No source code is stored in this memory file; implementation lives in the files 
 
 [2026-12-20] Refreshed Projects stylesheet cache key for the overflow fix
 - Updated `projects.html` to request the same `style.css?v=20261220-2` as Home, so both documents load the root overflow clipping rule.
+
+
+[2026-12-20] Created the Projects page at its clean URL path
+- Added `projects/index.html` as a copy of the existing Projects document, preserving its markup, empty content area, header, Back animation, session flag, and reduced-motion behavior.
+- Adjusted only path-dependent references for the nested location: shared stylesheet uses `../style.css?v=20261220-3`, Home prefetch and Back navigation use `../`.
+- Kept the existing `projects.html` temporarily until Home navigation is switched and verified; the old file will be removed after the new route is wired.
+- No design, layout, copy, colors, or animation values were intentionally changed.
