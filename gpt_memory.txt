@@ -825,3 +825,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Home prefetch and Discover now target `projects/`; the Projects page returns to the repository root with `../`, allowing GitHub Pages to serve the root `index.html` without displaying its filename.
 - The root Home page remains at `index.html`; no extra Home directory was created.
 - Source-level verification and final SHA refresh are the next step. Live browser/device rendering and GitHub Pages deployment behavior still need to be checked.
+
+
+[2026-12-20] Refreshed the Home JavaScript cache key for the Projects clean URL
+- The Discover navigation code in `script.js` already targeted `projects/`, but Home still requested the unchanged URL `script.js?v=20261220-1`. Browsers could therefore continue executing a cached older script that navigated to `projects.html`.
+- Updated only the Home script reference to `script.js?v=20261220-2` so the browser requests the current navigation code.
+- No JavaScript logic, layout, styling, content, or animation values changed.
