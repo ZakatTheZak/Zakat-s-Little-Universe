@@ -190,7 +190,7 @@ if(terminalOutput){
       await wait(800);
     }
     await speedUp;
-    window.location.href="projects.html";
+    window.location.href="projects/";
   };
 
   discover.addEventListener("click",showProjects);
