@@ -845,3 +845,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Updated only the Home script URL to `script.js?v=20261220-3` so browsers request the updated script instead of reusing the previous cached response.
 - No JavaScript logic, page structure, visual styles, or animation timings changed.
 - Source verification and live browser testing remain separate; the deployed page still needs to be checked after GitHub Pages updates.
+
+
+[2026-12-20] Restored Projects controls after browser history navigation
+- The Projects document had no `pageshow` handler. When it was restored from the browser back-forward cache after the custom Back transition, the `is-leaving-projects` class and the `leaving` guard could remain active, keeping the Back control translated off-screen and preventing another click.
+- Added a persisted-`pageshow` handler in `projects/index.html` that clears `is-leaving-projects` and `projects-entering` and resets `leaving=false`.
+- The normal first-load entrance and 820 ms Back transition are unchanged. No CSS, layout, text, or animation timing was changed.
+- Live browser/device testing remains pending.
