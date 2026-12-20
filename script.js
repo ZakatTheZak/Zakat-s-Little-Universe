@@ -142,33 +142,17 @@ if(terminalOutput){
 }
 
 
-// Switch between the homepage and the reserved Projects view without reloading.
+// Navigate between separate Home and Projects documents with a seamless visual handoff.
 (()=>{
   const body=document.body;
   const discover=document.getElementById("discoverButton");
-  const brand=document.getElementById("brandControl");
-  const brandHome=brand?.querySelector(".brand-home");
-  const brandBack=brand?.querySelector(".brand-back");
-  const github=document.querySelector(".github-button");
-  const home=document.getElementById("home");
   const wordStream=document.querySelector(".word-stream");
-  const projects=document.getElementById("projectsPage");
-  const firstLine=document.querySelector(".hero-first-line");
-  const secondLine=document.querySelector(".hero-second-line");
-  const heroText=document.querySelector(".hero-text");
-  const terminal=document.querySelector(".hero-footnote");
-  const heroArt=document.querySelector(".hero-art");
   const reducedMotion=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let busy=false;
 
-  if(!discover||!brand||!home||!wordStream||!projects)return;
+  if(!discover||!wordStream)return;
 
   const wait=ms=>new Promise(resolve=>window.setTimeout(resolve,ms));
-  const setInactive=(element,inactive)=>{
-    if(!element)return;
-    element.inert=inactive;
-    element.setAttribute("aria-hidden",String(inactive));
-  };
   const rampWordStreams=(targetRate,duration)=>{
     if(reducedMotion)return Promise.resolve();
     const animations=[...wordStream.querySelectorAll(".word-stream-track")]
@@ -194,7 +178,7 @@ if(terminalOutput){
   };
 
   const showProjects=async()=>{
-    if(busy||body.classList.contains("projects-active"))return;
+    if(busy)return;
     busy=true;
     discover.blur();
     discover.disabled=true;
@@ -206,56 +190,16 @@ if(terminalOutput){
       await wait(800);
     }
     await speedUp;
-    setInactive(home,true);
-    setInactive(wordStream,true);
-    setInactive(projects,false);
-    brandHome?.setAttribute("aria-hidden","true");
-    brandBack?.setAttribute("aria-hidden","false");
-    body.classList.remove("is-leaving-home","is-stream-fading");
-    body.classList.add("projects-active");
-    busy=false;
-  };
-
-  const returnHome=async()=>{
-    if(busy||!body.classList.contains("projects-active"))return;
-    busy=true;
-    const returnDelays=[
-      [heroArt,0],[terminal,180],[discover,340],[heroText,480],
-      [secondLine,640],[firstLine,800],[wordStream,980],
-      [brandHome,1160],[brandBack,1160],[github,1160]
-    ];
-    returnDelays.forEach(([element,delay])=>{
-      if(element)element.style.transitionDelay=delay+"ms";
-    });
-    body.classList.add("is-returning-home");
-    setInactive(home,false);
-    setInactive(wordStream,false);
-    setInactive(projects,true);
-    brandHome?.setAttribute("aria-hidden","false");
-    brandBack?.setAttribute("aria-hidden","true");
-    body.classList.remove("projects-active");
-    const slowDown=rampWordStreams(1,900);
-    if(!reducedMotion){
-      await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
-      body.classList.remove("is-returning-home");
-      await wait(2100);
-    }else{
-      body.classList.remove("is-returning-home");
-    }
-    await slowDown;
-    returnDelays.forEach(([element])=>{
-      if(element)element.style.transitionDelay="";
-    });
-    body.classList.remove("is-leaving-home","is-stream-fading");
-    discover.disabled=false;
-    busy=false;
+    window.location.href="projects.html";
   };
 
   discover.addEventListener("click",showProjects);
-  brand.addEventListener("click",event=>{
-    if(body.classList.contains("projects-active")){
-      event.preventDefault();
-      returnHome();
-    }
-  });
+
+  // The early inline session check sets this class before Home content is painted.
+  // Remove it on the next frame so the existing staggered reverse entrance can play.
+  if(body.classList.contains("is-returning-home")){
+    requestAnimationFrame(()=>requestAnimationFrame(()=>{
+      body.classList.remove("is-returning-home");
+    }));
+  }
 })();
