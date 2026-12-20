@@ -36,8 +36,20 @@
   <script>
     (() => {
       const brand = document.getElementById("brandControl");
-      brand?.addEventListener("click", () => {
+      let leaving = false;
+      brand?.addEventListener("click", event => {
+        event.preventDefault();
+        if (leaving) return;
+        leaving = true;
         try { sessionStorage.setItem("zakat-return-home", "1"); } catch {}
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          window.location.href = "index.html";
+          return;
+        }
+        document.body.classList.add("is-leaving-projects");
+        window.setTimeout(() => {
+          window.location.href = "index.html";
+        }, 820);
       });
       requestAnimationFrame(() => requestAnimationFrame(() => {
         document.body.classList.remove("projects-entering");
