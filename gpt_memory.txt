@@ -812,3 +812,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Changed only the Home document's prefetch target from `projects.html` to `projects/`.
 - Discover navigation remains to be switched in `script.js`; the legacy Projects file is retained until that change is verified.
 - No Home layout, styling, content, or animation behavior changed.
+
+
+[2026-12-20] Switched Discover navigation to the Projects clean URL
+- Changed the final Home navigation target in `script.js` from `projects.html` to `projects/`, retaining the existing exit animation, stream acceleration, fade, and handoff timing.
+- The new destination page and Home prefetch now use the clean route. The old `projects.html` remains temporarily as a fallback until the new page and links are verified.
+- No animation timing or visual styles changed.
