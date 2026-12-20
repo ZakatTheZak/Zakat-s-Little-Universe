@@ -831,3 +831,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - The Discover navigation code in `script.js` already targeted `projects/`, but Home still requested the unchanged URL `script.js?v=20261220-1`. Browsers could therefore continue executing a cached older script that navigated to `projects.html`.
 - Updated only the Home script reference to `script.js?v=20261220-2` so the browser requests the current navigation code.
 - No JavaScript logic, layout, styling, content, or animation values changed.
+
+
+[2026-12-20] Fixed Discover after browser Back restoration
+- The Home page's Discover handler kept its closure variable `busy=true` after navigating to Projects. When the browser restored Home from the back-forward cache, the `pageshow` handler re-enabled the button but did not reset that guard, so subsequent clicks returned immediately.
+- Reset `busy=false` in the persisted-pageshow restoration path before re-enabling Discover.
+- No visual styles, animation timings, navigation URLs, or page structure were changed.
+- Re-fetched `script.js` after the edit and verified the reset is present. Browser runtime testing is still pending.
