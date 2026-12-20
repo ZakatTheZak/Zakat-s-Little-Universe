@@ -15,9 +15,18 @@
   <link rel="preload" as="image" href="icons/joystick.png">
   <link rel="preload" as="image" href="icons/terminal.png">
   <link rel="preload" as="image" href="icons/text.png">
-  <link rel="stylesheet" href="style.css?v=20261219-10">
+  <link rel="stylesheet" href="style.css?v=20261220-1">
+  <link rel="prefetch" href="projects.html">
 </head>
 <body>
+  <script>
+    try {
+      if (sessionStorage.getItem("zakat-return-home") === "1") {
+        sessionStorage.removeItem("zakat-return-home");
+        document.body.classList.add("is-returning-home");
+      }
+    } catch {}
+  </script>
   <div class="ambient ambient-one"></div>
   <header class="topbar">
     <a class="brand" id="brandControl" href="#home" aria-label="Zakat Workshop home">
@@ -112,7 +121,6 @@
       </div>
     </section>
   </main>
-  <main id="projectsPage" class="projects-page" aria-hidden="true" inert></main>
-  <script src="script.js?v=20261219-8"></script>
+  <script src="script.js?v=20261220-1"></script>
 </body>
 </html>
