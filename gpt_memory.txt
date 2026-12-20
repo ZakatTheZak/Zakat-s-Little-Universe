@@ -780,3 +780,11 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-20] Added the outgoing Projects Back transition state
 - Added a Projects-only state that slides the Back control left and disables its pointer interaction while the page waits for Home navigation.
 - Reuses the same 820 ms easing curve already used by the brand controls; no Home layout or artwork rules changed.
+
+[2026-12-20] Completed source-level verification of the separate-page transition migration
+- Re-fetched `gpt_memory.txt`, `index.html`, `style.css`, `script.js`, and `projects.html` from `main` after the edits.
+- JavaScript parsed successfully; all inline HTML scripts parsed successfully; CSS braces and JavaScript delimiters are balanced.
+- Verified Home has one main element, one Discover button, five word-stream rows, and six icon layers; Projects has one empty main element and one Back link.
+- Verified both pages prefetch each other, the old same-document Projects container/controller and `left:-200vw` hiding rule are gone, the 12× stream ramp remains, the reverse stagger remains, and the Projects Back exit is wired.
+- Re-fetched the four files on `checkpoint/discover-transition-2026-12-19`; their SHA values still match the original checkpoint. The checkpoint was not modified.
+- GitHub source verification is complete. Live browser/device rendering, actual navigation timing, and mobile overflow behavior have not been tested and still require user-side confirmation.
