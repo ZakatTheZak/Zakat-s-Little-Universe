@@ -771,3 +771,8 @@ No source code is stored in this memory file; implementation lives in the files 
 - Restored the explicit per-element transition-delay schedule used by the former same-document Back handler: artwork, terminal, Discover, description, headline lines, word stream, then header controls.
 - The delays are applied before the initial hidden state is removed, and cleared after the transition window so later interactions use the normal CSS timings.
 - Applied the same setup to both a fresh Home load and a back-forward cache restoration. This keeps the reverse sequence rather than relying on CSS delays that would disappear with the temporary state class.
+
+[2026-12-20] Animated the Back control before navigating to Home
+- Changed the Projects Back handler to prevent immediate navigation, block repeated clicks, set the return session flag, and let the Back label slide left for its existing 820 ms transition before loading `index.html`.
+- Users with reduced motion navigate immediately without the slide delay.
+- This gives the Projects-to-Home handoff its own visible outgoing motion before Home runs the staggered entrance.
