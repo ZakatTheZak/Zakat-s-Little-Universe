@@ -793,3 +793,6 @@ No source code is stored in this memory file; implementation lives in the files 
 - The Home exit and return animations intentionally translate hero text and header controls by 125vw/140vw. Those transformed elements can enlarge the document's scrollable overflow while moving beyond the viewport.
 - Changed the root `html` and `body` horizontal overflow handling from the body's `hidden` setting to `overflow-x: clip` on both. This clips horizontal visual/scroll overflow at the viewport without creating a horizontal scrolling container and leaves vertical scrolling available.
 - Next: update both page stylesheet cache keys and verify the CSS source. Actual Android/browser behavior still needs a visual check.
+
+[2026-12-20] Refreshed Home stylesheet cache key for the overflow fix
+- Updated `index.html` to request `style.css?v=20261220-2`, ensuring Home does not keep using a cached copy of the previous overflow rules.
