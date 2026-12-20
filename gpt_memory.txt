@@ -859,3 +859,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Extended Projects state restoration: persisted `pageshow` still restores the stable state, and a `popstate` handler now also clears `is-leaving-projects` / `projects-entering` and resets the `leaving` guard when browser history returns to Projects.
 - Preserved the normal initial entrance, custom Back navigation, and its 820 ms delay. No CSS, page content, layout, or animation timing was changed.
 - Source-level verification passed after re-fetch. Browser runtime and live GitHub Pages behavior still require user confirmation.
+
+
+[2026-12-20] Made Projects header restoration independent of BFCache status
+- The previous handler restored the Back control only when `pageshow.persisted` was true. A history return that creates/shows a non-BFCache document could therefore skip the cleanup of the outgoing state.
+- Updated the Projects `pageshow` handler to always reset the `leaving` guard and remove `is-leaving-projects`; it removes `projects-entering` only for a persisted BFCache restore, preserving the normal first-load entrance animation.
+- Kept the existing `popstate` fallback, Back link, 820 ms outgoing transition, page structure, CSS, and visual design unchanged.
+- Re-fetched `projects/index.html` and verified the unconditional state reset, persisted-only entrance cleanup, initial two-frame entrance cleanup, Back link, 820 ms delay, and popstate handler. Live browser testing is still required; the fix is not yet confirmed in the deployed site.
