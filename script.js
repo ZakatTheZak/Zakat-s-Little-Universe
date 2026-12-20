@@ -234,6 +234,7 @@ if(terminalOutput){
     try{sessionStorage.removeItem("zakat-return-home")}catch{}
     body.classList.remove("is-leaving-home","is-stream-fading");
     body.classList.add("is-returning-home");
+    busy=false;
     discover.disabled=false;
     rampWordStreams(1,900);
     finishReturnEntrance();
