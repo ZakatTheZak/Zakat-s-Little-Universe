@@ -818,3 +818,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Changed the final Home navigation target in `script.js` from `projects.html` to `projects/`, retaining the existing exit animation, stream acceleration, fade, and handoff timing.
 - The new destination page and Home prefetch now use the clean route. The old `projects.html` remains temporarily as a fallback until the new page and links are verified.
 - No animation timing or visual styles changed.
+
+
+[2026-12-20] Removed the legacy Projects HTML file after wiring the clean route
+- Deleted the root-level `projects.html` after confirming the replacement `projects/index.html` uses the parent-relative stylesheet, Home prefetch, and Back navigation.
+- Home prefetch and Discover now target `projects/`; the Projects page returns to the repository root with `../`, allowing GitHub Pages to serve the root `index.html` without displaying its filename.
+- The root Home page remains at `index.html`; no extra Home directory was created.
+- Source-level verification and final SHA refresh are the next step. Live browser/device rendering and GitHub Pages deployment behavior still need to be checked.
