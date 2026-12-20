@@ -196,10 +196,30 @@ if(terminalOutput){
   discover.addEventListener("click",showProjects);
 
   // The early inline session check sets this class before Home content is painted.
-  // Remove it on the next frame so the existing staggered reverse entrance can play.
+  // Apply the original stagger schedule before revealing the Home elements.
+  const returnDelays=[
+    [document.querySelector(".hero-art"),0],
+    [document.querySelector(".hero-footnote"),180],
+    [discover,340],
+    [document.querySelector(".hero-text"),480],
+    [document.querySelector(".hero-second-line"),640],
+    [document.querySelector(".hero-first-line"),800],
+    [wordStream,980],
+    [document.querySelector(".brand-home"),1160],
+    [document.querySelector(".brand-back"),1160],
+    [document.querySelector(".github-button"),1160]
+  ];
   const finishReturnEntrance=()=>{
+    returnDelays.forEach(([element,delay])=>{
+      if(element)element.style.transitionDelay=delay+"ms";
+    });
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       body.classList.remove("is-returning-home");
+      window.setTimeout(()=>{
+        returnDelays.forEach(([element])=>{
+          if(element)element.style.transitionDelay="";
+        });
+      },2100);
     }));
   };
   if(body.classList.contains("is-returning-home")){
@@ -207,7 +227,7 @@ if(terminalOutput){
     finishReturnEntrance();
   }
 
-  // A browser may restore Home from the back-forward cache instead of loading it again.
+  // A browser may restore Home from its back-forward cache instead of loading it again.
   // Recreate the same reverse entrance and restore the word-stream speed in that case.
   window.addEventListener("pageshow",event=>{
     if(!event.persisted)return;
