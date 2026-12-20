@@ -625,41 +625,6 @@ body.is-leaving-home .hero-art{
 }
 body.is-stream-fading .word-stream{opacity:0}
 
-.projects-page{
-  display:none;
-  min-height:calc(100vh - 82px);
-  width:100%;
-  opacity:1;
-}
-body.projects-active #projectsPage{display:block}
-body.projects-active #home,
-body.projects-active .word-stream{
-  position:absolute;
-  left:-200vw;
-  top:0;
-  width:100%;
-  visibility:hidden;
-  pointer-events:none;
-}
-body.projects-active .brand-home{
-  visibility:hidden;
-  opacity:0;
-  transform:translateX(-140vw);
-}
-body.projects-active .brand-back{
-  visibility:visible;
-  opacity:1;
-  transform:translateX(0);
-}
-body.is-returning-home #home,
-body.is-returning-home .word-stream{
-  position:relative;
-  left:auto;
-  top:auto;
-  width:100%;
-  visibility:visible;
-  pointer-events:auto;
-}
 body.is-returning-home .brand-home{
   visibility:visible;
   opacity:0;
@@ -684,12 +649,11 @@ body.is-returning-home .hero-footnote{
   transform:translateX(-125vw);
 }
 body.is-returning-home .hero-art{opacity:0;transform:scale(.08)}
-body.is-returning-home #projectsPage{opacity:0}
 @media(max-width:620px){
   .brand-back-arrow{width:24px;height:24px;flex-basis:24px}
   .discover-button{margin-top:19px;padding:10px 15px}
   .hero-footnote{margin-top:4px}
-  .projects-page{min-height:calc(100vh - 70px)}
+  body.projects-document .projects-page{min-height:calc(100vh - 70px)}
 }
 @media(prefers-reduced-motion:reduce){
   .brand-home,.brand-back,.github-button,.word-stream,.hero-first-line,.hero-second-line,.hero-text,.discover-button,.hero-footnote,.hero-art{
@@ -697,6 +661,26 @@ body.is-returning-home #projectsPage{opacity:0}
   }
 }
 
+
+
+/* Separate Projects document: keep the shared shell without Home-only controls. */
+body.projects-document{min-height:100vh}
+body.projects-document .brand-home{display:none}
+body.projects-document .brand-back{
+  visibility:visible;
+  opacity:1;
+  transform:translateX(0);
+  transition:transform .82s cubic-bezier(.7,0,.2,1);
+}
+body.projects-document.projects-entering .brand-back{transform:translateX(-140vw)}
+body.projects-document .github-button{
+  visibility:hidden;
+  pointer-events:none;
+}
+body.projects-document .projects-page{
+  min-height:calc(100vh - 82px);
+  width:100%;
+}
 
 /* Discover transition refinements: responsive hover and consistent header motion */
 .discover-button{
