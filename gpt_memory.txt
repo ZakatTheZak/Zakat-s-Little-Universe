@@ -852,3 +852,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added a persisted-`pageshow` handler in `projects/index.html` that clears `is-leaving-projects` and `projects-entering` and resets `leaving=false`.
 - The normal first-load entrance and 820 ms Back transition are unchanged. No CSS, layout, text, or animation timing was changed.
 - Live browser/device testing remains pending.
+
+
+[2026-12-20] Added a history-traversal fallback for the Projects Back control
+- User clarified the failing sequence: Home → Discover → Projects → custom Back → Home → browser Back → Projects.
+- Extended Projects state restoration: persisted `pageshow` still restores the stable state, and a `popstate` handler now also clears `is-leaving-projects` / `projects-entering` and resets the `leaving` guard when browser history returns to Projects.
+- Preserved the normal initial entrance, custom Back navigation, and its 820 ms delay. No CSS, page content, layout, or animation timing was changed.
+- Source-level verification passed after re-fetch. Browser runtime and live GitHub Pages behavior still require user confirmation.
