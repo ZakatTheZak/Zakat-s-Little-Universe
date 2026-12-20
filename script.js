@@ -197,9 +197,25 @@ if(terminalOutput){
 
   // The early inline session check sets this class before Home content is painted.
   // Remove it on the next frame so the existing staggered reverse entrance can play.
-  if(body.classList.contains("is-returning-home")){
+  const finishReturnEntrance=()=>{
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       body.classList.remove("is-returning-home");
     }));
+  };
+  if(body.classList.contains("is-returning-home")){
+    discover.disabled=false;
+    finishReturnEntrance();
   }
+
+  // A browser may restore Home from the back-forward cache instead of loading it again.
+  // Recreate the same reverse entrance and restore the word-stream speed in that case.
+  window.addEventListener("pageshow",event=>{
+    if(!event.persisted)return;
+    try{sessionStorage.removeItem("zakat-return-home")}catch{}
+    body.classList.remove("is-leaving-home","is-stream-fading");
+    body.classList.add("is-returning-home");
+    discover.disabled=false;
+    rampWordStreams(1,900);
+    finishReturnEntrance();
+  });
 })();
