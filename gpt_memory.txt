@@ -866,3 +866,8 @@ No source code is stored in this memory file; implementation lives in the files 
 - Updated the Projects `pageshow` handler to always reset the `leaving` guard and remove `is-leaving-projects`; it removes `projects-entering` only for a persisted BFCache restore, preserving the normal first-load entrance animation.
 - Kept the existing `popstate` fallback, Back link, 820 ms outgoing transition, page structure, CSS, and visual design unchanged.
 - Re-fetched `projects/index.html` and verified the unconditional state reset, persisted-only entrance cleanup, initial two-frame entrance cleanup, Back link, 820 ms delay, and popstate handler. Live browser testing is still required; the fix is not yet confirmed in the deployed site.
+
+
+[2026-12-21] Created a new Projects design checkpoint
+- Created checkpoint branch `checkpoint/projects-design-2026-12-21` from the current `main` state.
+- Existing checkpoint branches were left unchanged during creation; deletion of the previous checkpoint is pending because the available GitHub actions do not expose branch deletion.
