@@ -838,3 +838,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Reset `busy=false` in the persisted-pageshow restoration path before re-enabling Discover.
 - No visual styles, animation timings, navigation URLs, or page structure were changed.
 - Re-fetched `script.js` after the edit and verified the reset is present. Browser runtime testing is still pending.
+
+
+[2026-12-20] Refreshed Home JavaScript cache key after browser Back fix
+- The `pageshow` handler already resets the Discover transition guard (`busy=false`), but Home still referenced the same `script.js?v=20261220-2` URL used before that code change.
+- Updated only the Home script URL to `script.js?v=20261220-3` so browsers request the updated script instead of reusing the previous cached response.
+- No JavaScript logic, page structure, visual styles, or animation timings changed.
+- Source verification and live browser testing remain separate; the deployed page still needs to be checked after GitHub Pages updates.
