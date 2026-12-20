@@ -673,6 +673,7 @@ body.projects-document .brand-back{
   transition:transform .82s cubic-bezier(.7,0,.2,1);
 }
 body.projects-document.projects-entering .brand-back{transform:translateX(-140vw)}
+body.projects-document.is-leaving-projects .brand-back{transform:translateX(-140vw);pointer-events:none}
 body.projects-document .github-button{
   visibility:hidden;
   pointer-events:none;
