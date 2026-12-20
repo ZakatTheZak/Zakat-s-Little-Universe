@@ -750,3 +750,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added page-specific Projects styling: full-viewport background, the Back label in the brand position, hidden GitHub control, and an empty content area sized below the header.
 - Added a short Back entrance state for the Projects page and updated its mobile content height. Existing Home exit timings, artwork, and button styling remain untouched.
 - CSS source-level checks and browser rendering are still pending.
+
+[2026-12-20] Switched Discover and Back to real page navigation
+- Replaced the same-document Projects activation/return controller with a two-document flow.
+- Discover still disables and resets itself before the existing staggered exit; the five word-stream tracks still accelerate to 12× over 1.1 seconds and fade at the same point. After the exit completes, the browser navigates to `projects.html`.
+- The return entrance is now triggered on Home load by the early session flag prepared in `index.html`; the existing reverse stagger removes its initial hidden state on the next animation frames.
+- Projects-to-Home navigation and session-flag handling live in `projects.html`. Reduced-motion users skip the long exit wait.
+- Source-level checks and live browser/device behavior remain to be verified.
