@@ -757,3 +757,7 @@ No source code is stored in this memory file; implementation lives in the files 
 - The return entrance is now triggered on Home load by the early session flag prepared in `index.html`; the existing reverse stagger removes its initial hidden state on the next animation frames.
 - Projects-to-Home navigation and session-flag handling live in `projects.html`. Reduced-motion users skip the long exit wait.
 - Source-level checks and live browser/device behavior remain to be verified.
+
+[2026-12-20] Prefetched Home from the Projects document
+- Added a prefetch hint for `index.html` on `projects.html`, mirroring the Home-to-Projects prefetch so the return destination can be warmed before Back is activated.
+- No layout, content, or transition styling changed.
