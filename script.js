@@ -198,13 +198,13 @@ if(terminalOutput){
   // The early inline session check sets this class before Home content is painted.
   // Apply the original stagger schedule before revealing the Home elements.
   const returnDelays=[
-    [document.querySelector(".hero-art"),0],
-    [document.querySelector(".hero-footnote"),180],
-    [discover,3380],
-    [document.querySelector(".hero-text"),480],
-    [document.querySelector(".hero-second-line"),640],
-    [document.querySelector(".hero-first-line"),800],
-    [wordStream,980],
+    [wordStream,0],
+    [document.querySelector(".hero-footnote"),80],
+    [discover,260],
+    [document.querySelector(".hero-text"),440],
+    [document.querySelector(".hero-second-line"),620],
+    [document.querySelector(".hero-first-line"),740],
+    [document.querySelector(".hero-art"),740],
     [document.querySelector(".brand-home"),1160],
     [document.querySelector(".brand-back"),1160],
     [document.querySelector(".github-button"),1160]
