@@ -923,3 +923,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Outgoing order/timing in style.css: hero-art and first line 120 ms, second line 300 ms, hero text 480 ms, Discover 660 ms, footnote 840 ms, word stream 920 ms.
 - Return now runs in reverse order with corresponding offsets from the first returning element: word stream 0 ms, footnote 80 ms, Discover 260 ms, hero text 440 ms, second line 620 ms, first line and hero art 740 ms. Header elements retain their existing 1160 ms timing.
 - Discover entrance speed remains 0.82 s transform / 0.72 s opacity. Removed the incorrect 3380 ms delay. Refreshed CSS/JS cache keys in index.html.
+
+
+[2026-12-21] Reset temporary return delays before starting the next Home-to-Projects transition
+- Fixed repeated Discover navigation after returning Home: the return entrance assigns inline transition-delay values, which could remain active if Discover was clicked before the 4.5-second cleanup.
+- Added a shared clearReturnDelays() helper and call it at the start of showProjects(), before adding is-leaving-home. This restores the stylesheet's original outgoing stagger instead of reusing the return stagger.
+- Updated index.html's script cache key to script.js?v=20261221-4.
+- Preserved all existing outgoing/return timing values, transition durations, page structure, and CSS.
+- Runtime/browser animation still requires visual confirmation.
