@@ -213,13 +213,16 @@ if(terminalOutput){
     returnDelays.forEach(([element,delay])=>{
       if(element)element.style.transitionDelay=delay+"ms";
     });
+    if(discover){
+      discover.style.transition="transform .82s cubic-bezier(.7,0,.2,1),opacity .72s ease,background .18s ease,border-color .18s ease,box-shadow .42s ease";
+    }
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       body.classList.remove("is-returning-home");
       window.setTimeout(()=>{
         returnDelays.forEach(([element])=>{
           if(element)element.style.transitionDelay="";
         });
-      },2100);
+      },4500);
     }));
   };
   if(body.classList.contains("is-returning-home")){
