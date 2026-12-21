@@ -210,12 +210,12 @@ if(terminalOutput){
     [document.querySelector(".github-button"),1160]
   ];
   const finishReturnEntrance=()=>{
-    returnDelays.forEach(([element,delay])=>{
-      if(element)element.style.transitionDelay=delay+"ms";
-    });
     if(discover){
       discover.style.transition="transform .82s cubic-bezier(.7,0,.2,1),opacity .72s ease,background .18s ease,border-color .18s ease,box-shadow .42s ease";
     }
+    returnDelays.forEach(([element,delay])=>{
+      if(element)element.style.transitionDelay=delay+"ms";
+    });
     requestAnimationFrame(()=>requestAnimationFrame(()=>{
       body.classList.remove("is-returning-home");
       window.setTimeout(()=>{
