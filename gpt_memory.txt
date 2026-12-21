@@ -877,3 +877,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Changed the Home return entrance schedule for Discover from 340 ms to 3500 ms. The initial terminal message starts after 2000 ms and its 15 characters are typed at 92 ms each (about 1380 ms), so the button now starts after that initial typing completes.
 - Re-fetched script.js and verified the Discover return delay is 3500 ms. Matching entrance duration is being aligned in style.css as part of the same requested adjustment.
 - Browser runtime and visual behavior have not yet been tested.
+
+
+[2026-12-21] Matched Discover entrance speed to the hero headline
+- Updated the returning-home Discover transition to use the same transform duration and easing as the "Good place for" line (0.82 s cubic-bezier(.7,0,.2,1)) and the same opacity duration (0.72 s).
+- Set its CSS transition delay to 3500 ms, matching the JavaScript entrance schedule after the initial terminal typing sequence.
+- Re-fetched style.css and verified the returning-home Discover transition and delay. Browser runtime and visual behavior have not yet been tested.
