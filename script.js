@@ -182,6 +182,7 @@ if(terminalOutput){
     busy=true;
     discover.blur();
     discover.disabled=true;
+    clearReturnDelays();
     body.classList.add("is-leaving-home");
     const speedUp=rampWordStreams(12,1100);
     if(!reducedMotion){
@@ -209,6 +210,11 @@ if(terminalOutput){
     [document.querySelector(".brand-back"),1160],
     [document.querySelector(".github-button"),1160]
   ];
+  const clearReturnDelays=()=>{
+    returnDelays.forEach(([element])=>{
+      if(element)element.style.transitionDelay="";
+    });
+  };
   const finishReturnEntrance=()=>{
     if(discover){
       discover.style.transition="transform .82s cubic-bezier(.7,0,.2,1),opacity .72s ease,background .18s ease,border-color .18s ease,box-shadow .42s ease";
