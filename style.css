@@ -798,7 +798,7 @@ body.is-returning-home .hero-art{transition-delay:0ms}
 body.is-returning-home .hero-footnote{transition-delay:180ms}
 body.is-returning-home .discover-button{
   transition:transform .82s cubic-bezier(.7,0,.2,1),opacity .72s ease,background .18s ease,border-color .18s ease,box-shadow .42s ease;
-  transition-delay:3380ms;
+  transition-delay:260ms;
 }
 body.is-returning-home .hero-text{transition-delay:480ms}
 body.is-returning-home .hero-second-line{transition-delay:640ms}
