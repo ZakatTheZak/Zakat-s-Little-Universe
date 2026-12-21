@@ -871,3 +871,9 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-21] Created a new Projects design checkpoint
 - Created checkpoint branch `checkpoint/projects-design-2026-12-21` from the current `main` state.
 - Existing checkpoint branches were left unchanged during creation; deletion of the previous checkpoint is pending because the available GitHub actions do not expose branch deletion.
+
+
+[2026-12-21] Delayed Discover entrance until after the terminal typing animation
+- Changed the Home return entrance schedule for Discover from 340 ms to 3500 ms. The initial terminal message starts after 2000 ms and its 15 characters are typed at 92 ms each (about 1380 ms), so the button now starts after that initial typing completes.
+- Re-fetched script.js and verified the Discover return delay is 3500 ms. Matching entrance duration is being aligned in style.css as part of the same requested adjustment.
+- Browser runtime and visual behavior have not yet been tested.
