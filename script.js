@@ -200,7 +200,7 @@ if(terminalOutput){
   const returnDelays=[
     [document.querySelector(".hero-art"),0],
     [document.querySelector(".hero-footnote"),180],
-    [discover,340],
+    [discover,3500],
     [document.querySelector(".hero-text"),480],
     [document.querySelector(".hero-second-line"),640],
     [document.querySelector(".hero-first-line"),800],
