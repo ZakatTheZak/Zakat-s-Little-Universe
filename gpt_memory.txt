@@ -906,3 +906,9 @@ No source code is stored in this memory file; implementation lives in the files 
 [2026-12-21] Refreshed JavaScript cache key after Discover delay fix
 - Updated index.html to request script.js?v=20261221-2 so the corrected return animation code is not hidden behind a cached previous script.
 - Re-fetched index.html and verified the new script cache key. No other HTML references or page structure changed.
+
+
+[2026-12-21] Corrected Discover delay to match the exact initial terminal typing duration
+- Reduced the Discover return delay from 3500 ms to 3380 ms in both the JavaScript entrance schedule and the returning-home CSS rule.
+- Timing basis: terminal typing starts after 2000 ms, then types the 15-character initial message at 92 ms per character (15 × 92 = 1380 ms); total = 3380 ms. Discover therefore starts immediately after that initial typing sequence rather than waiting an extra 120 ms.
+- Kept the existing 0.82 s transform / 0.72 s opacity entrance speed and all other element delays unchanged.
