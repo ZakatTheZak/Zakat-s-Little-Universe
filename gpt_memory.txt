@@ -894,3 +894,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Applied the 0.82 s transform / 0.72 s opacity transition inline during the return entrance, so it remains active after the temporary `is-returning-home` class is removed.
 - Extended the temporary inline-transition cleanup from 2100 ms to 4500 ms, allowing the 3500 ms delay plus the 0.82 s entrance to finish before normal hover transitions are restored.
 - Re-fetched script.js and verified the inline transition and cleanup timing. Browser runtime and visual behavior have not yet been tested.
+
+
+[2026-12-21] Fixed Discover return entrance delay being reset by transition shorthand
+- Root cause: finishReturnEntrance() set the inline transition-delay first, then assigned the inline transition shorthand. The shorthand reset transition-delay to 0s, so Discover appeared immediately despite the 3500 ms schedule.
+- Reordered the setup: assign Discover's entrance transition first, then apply all per-element transition delays. The 3500 ms delay now remains in effect when is-returning-home is removed.
+- Kept the existing 0.82 s transform easing, 0.72 s opacity duration, terminal typing timing, and all other entrance delays unchanged.
+- Re-fetched script.js after the update; browser runtime still requires user-side confirmation.
