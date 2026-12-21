@@ -883,3 +883,8 @@ No source code is stored in this memory file; implementation lives in the files 
 - Updated the returning-home Discover transition to use the same transform duration and easing as the "Good place for" line (0.82 s cubic-bezier(.7,0,.2,1)) and the same opacity duration (0.72 s).
 - Set its CSS transition delay to 3500 ms, matching the JavaScript entrance schedule after the initial terminal typing sequence.
 - Re-fetched style.css and verified the returning-home Discover transition and delay. Browser runtime and visual behavior have not yet been tested.
+
+
+[2026-12-21] Refreshed homepage animation asset cache keys
+- Updated index.html to reference style.css?v=20261221-1 and script.js?v=20261221-1 so the adjusted return animation is requested as a fresh asset by browsers/CDN.
+- Re-fetched index.html and verified both cache references. No page structure, copy, or unrelated animation settings were changed.
