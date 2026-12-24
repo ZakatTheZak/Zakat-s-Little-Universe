@@ -946,3 +946,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Matched Back's existing 0.82-second duration and cubic-bezier(.7,0,.2,1) easing; did not alter Back or page navigation behavior.
 - Added reduced-motion handling for the search field and updated the Projects stylesheet cache key to style.css?v=20261224-2.
 - Browser runtime animation still requires user-side visual confirmation.
+
+
+[2026-12-24] Animated the Projects search field out with the Back control
+- Added an exit transform for the search field when the Projects document receives `is-leaving-projects`: it moves left off-screen together with the Back control.
+- Matched Back's existing 0.82-second cubic-bezier(.7,0,.2,1) transition; the existing Projects navigation already waits 820 ms before leaving, so no JavaScript or navigation timing changes were needed.
+- Preserved the search field's top-down entrance animation and added pointer-event suppression during exit. Updated the Projects stylesheet cache key to `style.css?v=20261224-3`.
+- Re-fetched the changed files and checked the exit selector, matching transition timing, navigation class/timer, and cache key. Browser runtime animation still requires user-side visual confirmation.
