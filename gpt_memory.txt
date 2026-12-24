@@ -939,3 +939,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Added a white search icon and centered “Search...” placeholder at 40% opacity. The input uses DM Sans at 14px, matching the homepage hero description typography.
 - Updated the Projects document stylesheet cache key to style.css?v=20261224-1.
 - This is currently a visual/input-only search field; no project filtering behavior was added because the Projects content is still empty.
+
+
+[2026-12-24] Animated the Projects search field into the header
+- Added an entrance transform that starts the search field above the viewport and moves it down to its centered header position at the same time as the Back control.
+- Matched Back's existing 0.82-second duration and cubic-bezier(.7,0,.2,1) easing; did not alter Back or page navigation behavior.
+- Added reduced-motion handling for the search field and updated the Projects stylesheet cache key to style.css?v=20261224-2.
+- Browser runtime animation still requires user-side visual confirmation.
