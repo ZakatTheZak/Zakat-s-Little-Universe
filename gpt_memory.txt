@@ -953,3 +953,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Matched Back's existing 0.82-second cubic-bezier(.7,0,.2,1) transition; the existing Projects navigation already waits 820 ms before leaving, so no JavaScript or navigation timing changes were needed.
 - Preserved the search field's top-down entrance animation and added pointer-event suppression during exit. Updated the Projects stylesheet cache key to `style.css?v=20261224-3`.
 - Re-fetched the changed files and checked the exit selector, matching transition timing, navigation class/timer, and cache key. Browser runtime animation still requires user-side visual confirmation.
+
+
+[2026-12-24] Corrected the Projects search exit direction and clear-button spacing
+- Changed the search field's `is-leaving-projects` transform so it exits upward beyond the viewport, rather than moving left; it keeps the same 0.82-second easing as the Back control.
+- Reduced the search input's horizontal padding from 42px to 14px on desktop and from 32px to 12px on mobile. This gives the browser-native search clear control room to sit near the right edge instead of being pulled inward by the large right padding, while keeping the text centered.
+- Updated the Projects stylesheet cache key to `style.css?v=20261224-4`. No navigation timing, Back animation, search icon, or other layout behavior was changed.
+- Re-fetched the changed files and checked the upward exit transform, desktop/mobile padding, and cache key. Exact native clear-button rendering still needs browser visual confirmation.
