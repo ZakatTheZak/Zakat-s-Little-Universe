@@ -839,7 +839,7 @@ body.projects-document .projects-search-icon{
 body.projects-document .projects-search input{
   width:100%;
   height:100%;
-  padding:0 42px;
+  padding:0 14px;
   border:0;
   outline:0;
   background:transparent;
@@ -863,7 +863,7 @@ body.projects-document .projects-search:focus-within{
     height:38px;
   }
   body.projects-document .projects-search-icon{left:11px;width:15px;height:15px}
-  body.projects-document .projects-search input{font-size:12px;padding:0 32px}
+  body.projects-document .projects-search input{font-size:12px;padding:0 12px}
 }
 
 
@@ -875,7 +875,7 @@ body.projects-document.projects-entering .projects-search{
   transform:translate(-50%,-140vh);
 }
 body.projects-document.is-leaving-projects .projects-search{
-  transform:translate(calc(-50% - 140vw),-50%);
+  transform:translate(-50%,-140vh);
   pointer-events:none;
 }
 @media(prefers-reduced-motion:reduce){
