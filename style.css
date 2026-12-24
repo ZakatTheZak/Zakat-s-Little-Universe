@@ -865,3 +865,15 @@ body.projects-document .projects-search:focus-within{
   body.projects-document .projects-search-icon{left:11px;width:15px;height:15px}
   body.projects-document .projects-search input{font-size:12px;padding:0 32px}
 }
+
+
+/* Match the Back entrance timing while dropping the search field from above. */
+body.projects-document .projects-search{
+  transition:transform .82s cubic-bezier(.7,0,.2,1);
+}
+body.projects-document.projects-entering .projects-search{
+  transform:translate(-50%,-140vh);
+}
+@media(prefers-reduced-motion:reduce){
+  body.projects-document .projects-search{transition:none}
+}
