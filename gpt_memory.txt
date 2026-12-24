@@ -931,3 +931,11 @@ No source code is stored in this memory file; implementation lives in the files 
 - Updated index.html's script cache key to script.js?v=20261221-4.
 - Preserved all existing outgoing/return timing values, transition durations, page structure, and CSS.
 - Runtime/browser animation still requires visual confirmation.
+
+
+[2026-12-24] Added a centered search field to the Projects header
+- Added a rounded rectangular search input centered in the top header above the existing divider, leaving the Back control and all existing navigation behavior unchanged.
+- Desktop width is 80vw with a 620px maximum; the mobile layout narrows/repositions the field to avoid overlapping Back.
+- Added a white search icon and centered “Search...” placeholder at 40% opacity. The input uses DM Sans at 14px, matching the homepage hero description typography.
+- Updated the Projects document stylesheet cache key to style.css?v=20261224-1.
+- This is currently a visual/input-only search field; no project filtering behavior was added because the Projects content is still empty.
