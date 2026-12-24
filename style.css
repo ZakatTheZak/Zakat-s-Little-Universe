@@ -874,6 +874,10 @@ body.projects-document .projects-search{
 body.projects-document.projects-entering .projects-search{
   transform:translate(-50%,-140vh);
 }
+body.projects-document.is-leaving-projects .projects-search{
+  transform:translate(calc(-50% - 140vw),-50%);
+  pointer-events:none;
+}
 @media(prefers-reduced-motion:reduce){
   body.projects-document .projects-search{transition:none}
 }
