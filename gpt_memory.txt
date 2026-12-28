@@ -960,3 +960,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Reduced the search input's horizontal padding from 42px to 14px on desktop and from 32px to 12px on mobile. This gives the browser-native search clear control room to sit near the right edge instead of being pulled inward by the large right padding, while keeping the text centered.
 - Updated the Projects stylesheet cache key to `style.css?v=20261224-4`. No navigation timing, Back animation, search icon, or other layout behavior was changed.
 - Re-fetched the changed files and checked the upward exit transform, desktop/mobile padding, and cache key. Exact native clear-button rendering still needs browser visual confirmation.
+
+
+[2026-12-28] Centered the Projects search placeholder relative to the full field
+- Adjusted the search input's left padding to compensate for the browser-native search clear control, which reserves space on the right and shifts the centered placeholder slightly left.
+- Desktop input padding is now 34px left / 14px right; mobile is 32px left / 12px right. The search icon, native clear control, field dimensions, and all animations/navigation remain unchanged.
+- Refreshed the Projects stylesheet cache key to style.css?v=20261228-1.
+- Pending verification: re-fetch changed files and inspect the resulting diff. Browser rendering is not directly verified.
