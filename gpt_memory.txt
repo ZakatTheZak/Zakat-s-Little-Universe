@@ -1000,3 +1000,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Connected the category slider to filter the visible project entries; All restores the complete list.
 - Kept the project list hidden on desktop and did not change the existing search behavior or navigation.
 - Updated the Projects stylesheet cache key to style.css?v=20261229-4. Browser/device visual verification remains pending.
+
+
+[2026-12-29] Locked page scrolling on mobile Projects
+- Prevented the mobile Projects document itself from scrolling by fixing the page body to the viewport and disabling overflow/overscroll.
+- Kept the inner project-list panel independently scrollable, so only the list contents move.
+- Updated the Projects stylesheet cache key to style.css?v=20261229-5.
+- Re-fetched the changed files and verified the mobile-only page lock and the inner list's overflow-y:auto rule. Browser/device runtime verification remains pending.
