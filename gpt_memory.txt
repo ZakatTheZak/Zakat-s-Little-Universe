@@ -967,3 +967,12 @@ No source code is stored in this memory file; implementation lives in the files 
 - Desktop input padding is now 34px left / 14px right; mobile is 32px left / 12px right. The search icon, native clear control, field dimensions, and all animations/navigation remain unchanged.
 - Refreshed the Projects stylesheet cache key to style.css?v=20261228-1.
 - Pending verification: re-fetch changed files and inspect the resulting diff. Browser rendering is not directly verified.
+
+
+[2026-12-29] Added the mobile Projects category selector
+- Added a compact “Categories” label and a full-width rounded category rail directly below the Projects header divider, with 5 px side margins on mobile.
+- Added All, Games, Programs, and Experiments buttons. All is selected by default; the other buttons have transparent backgrounds.
+- Added a rounded active slider that measures the selected button and smoothly animates both its horizontal position and width when another category is selected. The selection is exposed through aria-pressed.
+- Kept the selector hidden above the mobile breakpoint; no project filtering was added because the Projects content is still empty.
+- Updated the Projects stylesheet cache key to style.css?v=20261229-1. Search, header, and navigation behavior were not changed.
+- Browser visual/runtime verification remains pending.
