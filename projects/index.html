@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css?v=20261228-1">
+  <link rel="stylesheet" href="../style.css?v=20261229-1">
   <link rel="prefetch" href="../">
 </head>
 <body class="projects-document projects-entering">
@@ -36,7 +36,18 @@
       </a>
     </div>
   </header>
-  <main class="projects-page" aria-label="Projects"></main>
+  <main class="projects-page" aria-label="Projects">
+    <section class="projects-categories" aria-label="Project categories">
+      <span class="projects-categories-label">Categories</span>
+      <div class="category-slider" role="group" aria-label="Choose project category">
+        <span class="category-slider-thumb" aria-hidden="true"></span>
+        <button class="category-slider-button" type="button" data-category="all" aria-pressed="true">All</button>
+        <button class="category-slider-button" type="button" data-category="games" aria-pressed="false">Games</button>
+        <button class="category-slider-button" type="button" data-category="programs" aria-pressed="false">Programs</button>
+        <button class="category-slider-button" type="button" data-category="experiments" aria-pressed="false">Experiments</button>
+      </div>
+    </section>
+  </main>
   <script>
     (() => {
       const brand = document.getElementById("brandControl");
@@ -58,6 +69,30 @@
       requestAnimationFrame(() => requestAnimationFrame(() => {
         document.body.classList.remove("projects-entering");
       }));
+
+      const categorySlider = document.querySelector(".category-slider");
+      if (categorySlider) {
+        const thumb = categorySlider.querySelector(".category-slider-thumb");
+        const categoryButtons = [...categorySlider.querySelectorAll(".category-slider-button")];
+        const moveThumb = button => {
+          const sliderRect = categorySlider.getBoundingClientRect();
+          const buttonRect = button.getBoundingClientRect();
+          thumb.style.width = buttonRect.width + "px";
+          thumb.style.transform = "translateX(" + (buttonRect.left - sliderRect.left - 3) + "px)";
+        };
+        categoryButtons.forEach(button => {
+          button.addEventListener("click", () => {
+            categoryButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
+            moveThumb(button);
+          });
+        });
+        const activeCategory = categoryButtons.find(button => button.getAttribute("aria-pressed") === "true");
+        if (activeCategory) requestAnimationFrame(() => moveThumb(activeCategory));
+        window.addEventListener("resize", () => {
+          const selected = categoryButtons.find(button => button.getAttribute("aria-pressed") === "true");
+          if (selected) moveThumb(selected);
+        });
+      }
 
       // Restore the stable Projects state whenever browser history returns to this document.
       const restoreProjectsState = () => {
