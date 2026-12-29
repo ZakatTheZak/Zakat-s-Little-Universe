@@ -1020,3 +1020,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Corrected the previous cache oversight: changed the Projects page stylesheet URL from `../style.css?v=20261229-5` to `../style.css?v=20261229-6` so the browser requests the stylesheet containing the 180 px panel offset.
 - No other HTML or CSS behavior was changed.
 - Browser/device rendering and Pages deployment still require visual confirmation.
+
+
+[2026-12-29] Moved the mobile Projects list panel up another 20 px
+- Changed the mobile `.projects-list-panel` top offset from 180 px to 160 px; the panel is now 30 px higher than its original 190 px position.
+- Preserved its bottom offset, width, side margins, corner radius, internal scrolling, category controls, and page scroll lock.
+- Refreshed the Projects stylesheet URL to `../style.css?v=20261229-7` to bypass the previous cached CSS.
+- Re-fetch the changed files to verify saved values; browser/device rendering remains untested.
