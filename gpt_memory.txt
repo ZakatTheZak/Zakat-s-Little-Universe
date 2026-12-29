@@ -1014,3 +1014,9 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved its bottom offset, width, side margins, corner radius, internal scrolling, category controls, and page scroll lock.
 - No stylesheet cache-key change was needed for this adjustment.
 - Re-fetch the stylesheet and memory file to verify the saved values and resulting commits.
+
+
+[2026-12-29] Refreshed Projects stylesheet cache after moving the mobile list panel
+- Corrected the previous cache oversight: changed the Projects page stylesheet URL from `../style.css?v=20261229-5` to `../style.css?v=20261229-6` so the browser requests the stylesheet containing the 180 px panel offset.
+- No other HTML or CSS behavior was changed.
+- Browser/device rendering and Pages deployment still require visual confirmation.
