@@ -1027,3 +1027,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Preserved its bottom offset, width, side margins, corner radius, internal scrolling, category controls, and page scroll lock.
 - Refreshed the Projects stylesheet URL to `../style.css?v=20261229-7` to bypass the previous cached CSS.
 - Re-fetch the changed files to verify saved values; browser/device rendering remains untested.
+
+
+[2026-12-29] Corrected mobile category-slider thumb alignment
+- Replaced the mixed CSS-left and JavaScript translateX calculation with direct positioning from the selected button's measured left edge relative to the slider's inner border edge.
+- The thumb now animates its measured left position and width, removing the hard-coded 3 px correction.
+- Updated the Projects stylesheet cache key to style.css?v=20261229-8.
+- Re-fetched all changed files and verified the saved code, cache key, and memory note. Browser/device runtime appearance still requires confirmation.
