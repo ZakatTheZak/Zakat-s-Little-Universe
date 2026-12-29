@@ -1007,3 +1007,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Kept the inner project-list panel independently scrollable, so only the list contents move.
 - Updated the Projects stylesheet cache key to style.css?v=20261229-5.
 - Re-fetched the changed files and verified the mobile-only page lock and the inner list's overflow-y:auto rule. Browser/device runtime verification remains pending.
+
+
+[2026-12-29] Moved the mobile Projects list panel up 10 px
+- Changed only the mobile `.projects-list-panel` top offset from 190 px to 180 px.
+- Preserved its bottom offset, width, side margins, corner radius, internal scrolling, category controls, and page scroll lock.
+- No stylesheet cache-key change was needed for this adjustment.
+- Re-fetch the stylesheet and memory file to verify the saved values and resulting commits.
