@@ -976,7 +976,7 @@ textarea,
 @media(max-width:620px){
   body.projects-document .projects-list-panel{
     position:fixed;
-    top:180px;
+    top:160px;
     bottom:5px;
     left:5px;
     width:calc(100% - 10px);
