@@ -984,3 +984,10 @@ No source code is stored in this memory file; implementation lives in the files 
 - Disabled the mobile browser's blue tap-highlight effect on category buttons with `-webkit-tap-highlight-color: transparent`.
 - Updated the Projects stylesheet cache key to style.css?v=20261229-2. No category labels, selection behavior, or navigation logic changed.
 - Re-fetch and inspect the changed files and commit diffs; browser visual verification remains pending.
+
+
+[2026-12-29] Disabled mobile tap highlight across the website
+- Added a shared CSS rule disabling the browser's blue tap-highlight effect on links, buttons, form controls, and elements with role="button" across both Home and Projects.
+- Preserved the existing category-specific rule and all visual/interaction styling.
+- Updated both page stylesheet cache keys to style.css?v=20261229-3 so the shared rule is requested freshly.
+- Re-fetch all changed files and inspect commit diffs; browser/device runtime verification remains pending.
