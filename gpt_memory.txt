@@ -1034,3 +1034,13 @@ No source code is stored in this memory file; implementation lives in the files 
 - The thumb now animates its measured left position and width, removing the hard-coded 3 px correction.
 - Updated the Projects stylesheet cache key to style.css?v=20261229-8.
 - Re-fetched all changed files and verified the saved code, cache key, and memory note. Browser/device runtime appearance still requires confirmation.
+
+
+[2026-12-29] Redesigned mobile project list rows
+- Increased each project row's minimum height to 82 px and added a 58×58 px rounded thumbnail area on the left.
+- Used the existing `icons/image.png` asset as the placeholder icon inside a softly filled thumbnail background for entries without project photos.
+- Removed the visible numbered indices from all 20 sample entries.
+- Moved each category label below its project title and restyled it as smaller, semi-transparent text without a badge.
+- Preserved all 20 project names, category assignments, filtering data attributes, and the existing scroll panel.
+- Updated the Projects stylesheet cache key to style.css?v=20261229-9.
+- Re-fetch and verify the updated HTML, CSS, asset reference, and memory note; browser/device rendering remains to be checked.
