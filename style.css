@@ -1043,6 +1043,38 @@ textarea,
     font-size:10px;
     line-height:1.3;
   }
+  body.projects-document .project-list-progress{
+    display:flex;
+    flex:0 0 58px;
+    width:58px;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+    align-self:center;
+  }
+  body.projects-document .project-list-progress-value{
+    width:100%;
+    color:rgba(255,255,255,.68);
+    font-size:10px;
+    line-height:1;
+    text-align:center;
+    font-variant-numeric:tabular-nums;
+  }
+  body.projects-document .project-list-progress-track{
+    display:block;
+    width:100%;
+    height:4px;
+    overflow:hidden;
+    border-radius:999px;
+    background:rgba(255,255,255,.12);
+  }
+  body.projects-document .project-list-progress-fill{
+    display:block;
+    height:100%;
+    border-radius:inherit;
+    background:rgba(233,161,108,.78);
+  }
   body.projects-document .project-list-item[hidden],
   body.projects-document .projects-list-empty[hidden]{display:none}
   body.projects-document .projects-list-empty{
