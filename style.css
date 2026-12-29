@@ -959,3 +959,14 @@ body.projects-document.is-leaving-projects .projects-search{
   body.projects-document .category-slider-thumb,
   body.projects-document .category-slider-button{transition:none!important}
 }
+
+
+/* Remove the mobile browser tap highlight from all interactive controls and links. */
+a,
+button,
+input,
+select,
+textarea,
+[role="button"]{
+  -webkit-tap-highlight-color:transparent;
+}
